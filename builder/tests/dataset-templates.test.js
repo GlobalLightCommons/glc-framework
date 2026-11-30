@@ -11,6 +11,7 @@ function declaration(name) {
 const context = vm.createContext({
   console, fields: {schemaVersion: {value: '3.2.0'}}, PROJECT_FIELD_KEYS: [],
   document: {querySelector: () => ({scrollIntoView() {}})},
+  downloadText: () => {}, getDeviceIds: () => ['D001'],
   state: {activeStep: 'templates', datasets: [], datasetTemplates: [], activeDatasetIndex: 0, activeGroupIndex: 0,
     studyGroups: [], summaryStatistics: [], contributors: [], participants: [], characteristics: [], devices: [], datasheets: [], datasheetImportedFiles: []},
   datasetTemplateName: {value: 'Light and activity'}, datasetTemplateSelect: {value: ''},
@@ -29,6 +30,7 @@ for (const name of ['activeDataset', 'syncDatasetControlsIfNeeded', 'isBlank', '
   'reusableTemplateSnapshot', 'propagateTemplateValue', 'applyTemplateUpdateToDataset',
   'saveActiveDatasetAsTemplate', 'createLinkedDatasetFromTemplate', 'detachActiveDatasetFromTemplate',
   'removeFileGroup',
+  'buildDatasetTemplateFile', 'downloadDatasetTemplate', 'datasetTemplateFromFile', 'validateTemplateFieldTypes',
   'normalizeBuilderSchemaVersion', 'normalizeProjectDataset', 'buildBuilderProject', 'restoreBuilderProject']) {
   vm.runInContext(declaration(name), context);
 }
@@ -126,6 +128,36 @@ run('createLinkedDatasetFromTemplate()');
 assert.equal(context.state.datasets.length, 1, 'No selected participant creates one unassigned record');
 assert.equal(context.state.datasets[0].participantId, '');
 assert.equal(context.state.datasets[0].includeRecordings, false, 'Metadata-only templates retain their recording choice');
+
+run(`var templateFile = buildDatasetTemplateFile(previous); state.datasetTemplates.push(cloneJson(previous));`);
+assert.equal(context.templateFile.dataset.studyId, '', 'Portable templates do not keep a source study ID');
+assert(context.templateFile.dataset.fileGroups.every(group => !group.files.length && !group.collectionDatetime));
+const originalDatasets = json(context.state.datasets);
+const originalTemplates = json(context.state.datasetTemplates);
+context.getStudyId = () => 'CURRENT-STUDY';
+run(`templateFile.dataset.fileGroups[0].deviceId = 'D001';
+  templateFile.dataset.fileGroups[1].deviceId = 'MISSING';
+  var importedTemplate = datasetTemplateFromFile(templateFile);`);
+assert.equal(context.importedTemplate.dataset.studyId, 'CURRENT-STUDY');
+assert.equal(context.importedTemplate.dataset.fileGroups[0].deviceId, 'D001');
+assert.equal(context.importedTemplate.dataset.fileGroups[1].deviceId, '');
+assert.notEqual(context.importedTemplate.templateId, context.state.datasetTemplates.at(-1).templateId);
+assert.notEqual(context.importedTemplate.dataset.fileGroups[0].templateGroupId, context.state.datasetTemplates.at(-1).dataset.fileGroups[0].templateGroupId);
+assert.equal(context.importedTemplate.name, `${context.templateFile.name} (2)`);
+assert.deepEqual(json(context.state.datasets), originalDatasets, 'Parsing a standalone template keeps dataset records');
+assert.deepEqual(json(context.state.datasetTemplates), originalTemplates, 'Parsing does not mutate existing templates');
+for (const invalid of [
+  {}, {...json(context.templateFile), builder_template_version: '9.0.0'},
+  {...json(context.templateFile), schema_version: '2.0.0'},
+  {...json(context.templateFile), name: ''},
+  {...json(context.templateFile), dataset: {fileGroups: [{columns: [null]}]}},
+  {...json(context.templateFile), dataset: {fileGroups: [{preprocessingDesc: 42}]}},
+  {...json(context.templateFile), dataset: {fileGroups: [{variableState: {timestamp: null}}]}},
+]) {
+  context.invalidTemplate = invalid;
+  assert.throws(() => run('datasetTemplateFromFile(invalidTemplate)'));
+}
+console.log('Standalone template portability, reference handling, duplicate isolation and invalid-file checks passed.');
 console.log('Template generation, overrides, exclusions, detach, draft recovery and invalid-import checks passed.');
 
 for (const name of ['escapeRegExp', 'detectDelimiter', 'parseDelimitedLine', 'normalizeHeader', 'findHeaderRow']) {

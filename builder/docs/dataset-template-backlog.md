@@ -16,6 +16,7 @@ Templates were previously disabled while the schema workflow and builder persist
 
 ## Persistence
 
+- Standalone version 1.0.0 `.glc-template.json` files preserve one reusable structure. Saving downloads the file; Datasets can import it into an existing project without replacing records or inventories. Imports use the current study, create fresh template/group IDs, disambiguate names, clear unavailable device references, and reject malformed or unsupported files. Whole-project backups remain separate.
 - Browser autosave and the portable `glc-builder-project.json` include saved templates, dataset links, overrides, exclusions, the active template editor, its unfinished draft, and the template name being entered.
 - Template-only work counts as meaningful content and survives refresh.
 - Project imports warn before replacing existing work. Unsupported versions, invalid template references, duplicate template IDs and malformed dataset/file-group structures are rejected before replacing the project.

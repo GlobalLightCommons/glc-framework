@@ -238,6 +238,8 @@ const addTermButton = document.querySelector("#add-term");
 const addDatasetRecordButton = document.querySelector("#add-dataset-record");
 const addFileGroupButton = document.querySelector("#add-file-group");
 const datasetTemplateName = document.querySelector("#dataset-template-name");
+const datasetTemplateImport = document.querySelector("#dataset-template-import");
+const datasetTemplateImportStatus = document.querySelector("#dataset-template-import-status");
 const datasetTemplateSelect = document.querySelector("#dataset-template-select");
 const datasetTemplateStatus = document.querySelector("#dataset-template-status");
 const datasetTemplateSaveStatus = document.querySelector("#dataset-template-save-status");
@@ -447,6 +449,11 @@ document.querySelector("#update-dataset-template").addEventListener("click", upd
 document.querySelector("#detach-dataset-template").addEventListener("click", detachActiveDatasetFromTemplate);
 document.querySelector("#restore-template-group").addEventListener("click", restoreExcludedTemplateGroup);
 datasetTemplateSelect.addEventListener("change", renderDatasetTemplateTools);
+datasetTemplateImport.addEventListener("change", importDatasetTemplateFile);
+document.querySelector("#download-dataset-template").addEventListener("click", () => downloadDatasetTemplate(datasetTemplateSelect.value));
+document.querySelector("#download-active-dataset-template").addEventListener("click", () => downloadDatasetTemplate(
+  state.activeStep === "templates" ? state.activeTemplateEditorId : activeDataset()?.templateId,
+));
 datasetTemplateName.addEventListener("input", scheduleDraftAutosave);
 templateEditorSelect.addEventListener("change", () => {
   if (templateEditorSelect.value) loadTemplateDraft(templateEditorSelect.value);
@@ -3462,8 +3469,100 @@ function saveActiveDatasetAsTemplate() {
   renderTemplateEditorControls();
   renderDatasetTemplateTools();
   updatePreview();
+  downloadDatasetTemplate(template.templateId);
   if (state.activeStep === "datasets") {
     document.querySelector("#dataset-template-tools").scrollIntoView({behavior: "smooth", block: "start"});
+  }
+}
+
+function buildDatasetTemplateFile(template) {
+  const dataset = reusableTemplateSnapshot(template.dataset);
+  dataset.studyId = "";
+  return {
+    builder_template_version: "1.0.0",
+    schema_version: "3.2.0",
+    name: template.name,
+    dataset,
+  };
+}
+
+function downloadDatasetTemplate(templateId) {
+  const template = state.datasetTemplates.find(entry => entry.templateId === templateId);
+  if (!template) return;
+  const name = template.name.trim().replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^[.-]+|[.-]+$/g, "") || "dataset";
+  downloadText(`${name}.glc-template.json`, JSON.stringify(buildDatasetTemplateFile(template), null, 2), "application/json");
+}
+
+function datasetTemplateFromFile(payload) {
+  if (!payload || payload.builder_template_version !== "1.0.0") {
+    throw new Error("Choose a supported standalone dataset template downloaded from Datasets.");
+  }
+  if (payload.schema_version !== "3.2.0") {
+    throw new Error("This template uses an unsupported metadata schema version.");
+  }
+  if (typeof payload.name !== "string" || !payload.name.trim()) {
+    throw new Error("The template must have a name.");
+  }
+  const dataset = normalizeProjectDataset(payload.dataset);
+  validateTemplateFieldTypes(dataset, createDatasetRecord(), new Set(["fileGroups", "excludedTemplateGroupIds"]));
+  dataset.fileGroups.forEach(group => {
+    validateTemplateFieldTypes(group, createFileGroup(), new Set(["files", "columns", "modalities", "terms", "variableState"]));
+    for (const key of ["files", "columns", "modalities"]) {
+      if (group[key].some(value => typeof value !== "string")) throw new Error(`Invalid template ${key}.`);
+    }
+    if (group.terms.some(term => !term || typeof term.term !== "string"
+      || (term.label != null && typeof term.label !== "string"))) throw new Error("Invalid template variable terms.");
+    Object.values(group.variableState).forEach(variable => {
+      if (!variable || typeof variable !== "object" || Array.isArray(variable)
+        || Object.entries(variable).some(([key, value]) => key === "primary" ? typeof value !== "boolean" : typeof value !== "string")) {
+        throw new Error("Invalid template variable metadata.");
+      }
+    });
+  });
+  const reusable = reusableTemplateSnapshot(dataset);
+  reusable.studyId = getStudyId();
+  const deviceIds = new Set(getDeviceIds());
+  if (!deviceIds.has(reusable.deviceId)) reusable.deviceId = "";
+  reusable.fileGroups.forEach(group => {
+    group.templateGroupId = createBuilderId("group");
+    if (!deviceIds.has(group.deviceId)) group.deviceId = "";
+  });
+  const baseName = payload.name.trim();
+  let name = baseName;
+  let suffix = 2;
+  while (state.datasetTemplates.some(template => template.name === name)) name = `${baseName} (${suffix++})`;
+  return {templateId: createBuilderId("template"), name, dataset: reusable};
+}
+
+function validateTemplateFieldTypes(value, defaults, excluded) {
+  Object.entries(defaults).forEach(([key, fallback]) => {
+    if (excluded.has(key)) return;
+    const field = value[key];
+    const valid = typeof fallback === "boolean" ? typeof field === "boolean"
+      : typeof field === "string" || (["samplingInterval", "headerRow", "recordingDuration", "latitude", "longitude"].includes(key)
+        && typeof field === "number" && Number.isFinite(field))
+        || (["auxiliary", "preprocessingBol"].includes(key) && typeof field === "boolean");
+    if (!valid) throw new Error(`Invalid template field: ${key}.`);
+  });
+}
+
+async function importDatasetTemplateFile(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  try {
+    const template = datasetTemplateFromFile(JSON.parse(await file.text()));
+    syncDatasetControlsIfNeeded();
+    state.datasetTemplates.push(template);
+    renderDatasetTemplateTools();
+    datasetTemplateSelect.value = template.templateId;
+    renderDatasetTemplateTools();
+    updatePreview();
+    datasetTemplateImportStatus.textContent = `Loaded ${template.name}. Review device references, then select the participants below. Your existing project is kept.`;
+    if (state.activeStep === "datasets") document.querySelector("#dataset-template-tools").scrollIntoView({behavior: "smooth", block: "start"});
+  } catch (error) {
+    datasetTemplateImportStatus.textContent = `Could not load template: ${error.message}`;
+  } finally {
+    datasetTemplateImport.value = "";
   }
 }
 
@@ -3571,6 +3670,7 @@ function renderDatasetTemplateTools() {
     || state.activeStep !== "datasets" || !state.datasetTemplates.length;
   document.querySelector("#dataset-template-save-tools").hidden = !DATASET_TEMPLATES_ENABLED || !schema3
     || !["datasets", "templates"].includes(state.activeStep);
+  document.querySelector("#dataset-template-import-tools").hidden = !DATASET_TEMPLATES_ENABLED || !schema3;
   const selected = datasetTemplateSelect.value;
   const selectedParticipants = new Set(Array.from(datasetTemplateParticipants.querySelectorAll("input[type='checkbox']:checked"))
     .map((input) => input.value));
@@ -3612,6 +3712,9 @@ function renderDatasetTemplateTools() {
       ? `${state.datasetTemplates.length} template(s) available. Select one to create a linked dataset.`
       : "No templates created yet. Configure the current dataset below, then save its structure at the end of this page.";
   document.querySelector("#create-linked-dataset").disabled = !datasetTemplateSelect.value;
+  document.querySelector("#download-dataset-template").disabled = !datasetTemplateSelect.value;
+  document.querySelector("#download-active-dataset-template").hidden = !state.datasetTemplates.some(template => template.templateId
+    === (state.activeStep === "templates" ? state.activeTemplateEditorId : dataset?.templateId));
 }
 
 function renderDatasetRecords() {

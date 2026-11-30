@@ -174,7 +174,7 @@ http://localhost:8766
 If changes do not appear immediately, hard refresh the browser.
 ## Dataset templates
 
-Start on **Datasets** after Devices and configure one dataset with its file groups. If other participants use the same structure, enter a template name under **Reuse this dataset for other participants (optional)** and select **Save as template**. The builder keeps your configured dataset and takes you to participant selection. If you do not need a template, proceed directly to Export.
+Start on **Datasets** after Devices and configure one dataset with its file groups. If other participants use the same structure, enter a template name under **Reuse this dataset for other participants (optional)** and select **Save and download template**. The builder downloads a standalone `.glc-template.json` file, keeps your configured dataset, and takes you to participant selection. If you do not need a template, proceed directly to Export.
 
 On **Datasets**, select the saved template under **Create datasets from a template**, check the participants, and select **Create dataset records from template**. One linked record is created per selected participant. If an example already represents the first participant, select only the remaining participants. Leaving all participants unchecked creates one unassigned record.
 
@@ -182,11 +182,15 @@ Templates reuse shared metadata, including file-group structure and variable def
 
 Select **Manage saved templates** on Datasets to edit a saved template. Templates are a dataset tool, not a separate numbered step. **Update selected template** applies inherited changes to linked records while preserving local overrides and excluded groups. On **Datasets**, an excluded group can be restored and a record can be detached from its template. Detaching keeps its metadata but stops later template updates.
 
-Browser autosave and **Save builder draft (.json)** preserve saved templates, links, exclusions, and unfinished template editor work. The portable backup can be imported under **Project setup**. Scientific metadata and the exported metadata ZIP contain only the generated records; templates are stored in the separate builder draft. Backups retain selected filenames but cannot retain access to original recording files.
+To reuse only a template later, open **Load a saved template (optional)** directly on **Datasets** and choose the downloaded template JSON file. It adds the shared structure without replacing your current study, participants, devices, or dataset records. Select participants to create new records, then fill in their IDs, filenames, collection dates/times, and other differences. The imported structure uses the current study ID; device references absent from the current inventory are cleared and must be reviewed. Repeated imports receive distinct template IDs and names.
+
+**Download selected template (.json)** downloads the saved template again. When editing a template, use **Update selected template** before downloading if you want those shared edits included. Template files contain shared metadata and variable definitions, without source study/participant/dataset IDs, filenames, or fixed collection dates/times. They do not include device inventories or original recordings.
+
+Browser autosave and **Save builder draft (.json)** still preserve the entire editable project, including saved templates, links, exclusions, and unfinished template editor work. Restore a whole project under **Project setup**; use the Datasets template loader for template-only reuse. Scientific metadata and the exported metadata ZIP contain only generated records, without builder template state.
 
 ### Template regression checks
 
-From `builder/`, run `node tests/dataset-templates.test.js` for generation, inheritance, exclusions, draft persistence, legacy backups, and invalid-import checks. To run desktop and mobile browser journeys:
+From `builder/`, run `node tests/dataset-templates.test.js` for generation, inheritance, exclusions, draft persistence, legacy backups, and invalid-import checks, including standalone template portability. To run desktop and mobile browser journeys:
 
 ```sh
 npm install --no-save --package-lock=false playwright@1.57.0
