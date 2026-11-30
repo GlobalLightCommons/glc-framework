@@ -101,6 +101,9 @@ async function main() {
         await page.waitForFunction(() => !!state.entitySchemas.dataset);
         assert.equal(await page.locator('[data-step-link="templates"]').count(), 0, 'Templates are not a separate workflow step');
         await step('datasets');
+        assert(await page.locator('#dataset-template-import').isVisible(), 'Template loading is visible without expanding a section');
+        assert(await page.getByRole('heading', {name: 'Load a dataset template', exact: true}).isVisible());
+        assert(await page.getByRole('heading', {name: 'Import existing dataset records', exact: true}).isVisible());
         assert(!(await page.locator('#dataset-template-tools').isVisible()), 'Configure a dataset before offering template generation');
         await page.locator('[data-step="datasets"] [data-next-step="export"]').click();
         await check(() => state.activeStep === 'export', 'Export is reachable without templates');
@@ -211,7 +214,6 @@ async function main() {
         await reusePage.locator('[data-step-link="datasets"]').click();
         const projectBefore = await reusePage.evaluate(() => JSON.stringify({study: fields.studyInternalId.value,
           participants: state.participants, devices: state.devices, datasets: state.datasets}));
-        await reusePage.locator('#dataset-template-import-tools summary').click();
         await reusePage.locator('#dataset-template-import').setInputFiles(templateFile);
         await reusePage.waitForFunction(() => state.datasetTemplates.length === 1);
         assert.equal(await reusePage.evaluate(() => JSON.stringify({study: fields.studyInternalId.value,

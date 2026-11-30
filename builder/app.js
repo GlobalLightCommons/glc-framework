@@ -428,7 +428,7 @@ importDatasheetsButton.addEventListener("click", () => {
   }
   importDatasheetsFiles(files);
 });
-datasetImport.addEventListener("change", () => handleMetadataFileSelection(datasetImport, datasetImportFile, datasetImportSummary, "dataset file", "Import selected dataset file"));
+datasetImport.addEventListener("change", () => handleMetadataFileSelection(datasetImport, datasetImportFile, datasetImportSummary, "dataset records file", "Import dataset records"));
 importDatasetButton.addEventListener("click", () => {
   const file = datasetImport.files?.[0];
   if (!file) {

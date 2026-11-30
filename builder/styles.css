@@ -1879,6 +1879,49 @@ code {
   border-bottom: 1px solid var(--line, #d8d4c8);
 }
 
+.dataset-import-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.dataset-import-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+}
+
+.dataset-template-import-card {
+  border-top: 4px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.dataset-import-card h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.dataset-import-card p {
+  margin: 0 0 12px;
+}
+
+.dataset-import-card input {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dataset-import-card button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .dataset-import-options {
+    grid-template-columns: 1fr;
+  }
+}
+
 .template-actions {
   display: flex;
   flex-wrap: wrap;

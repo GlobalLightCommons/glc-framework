@@ -634,14 +634,29 @@
                 </p>
                 <p><a href="https://docs.globallightcommons.org/organizing-datasets/" target="_blank" rel="noopener noreferrer">Organizing datasets and file groups: read the guide before adding records</a>.</p>
               </div>
-              <div class="file-drop compact-upload">
-                <input id="dataset-import" type="file" accept=".json,application/json" />
-                <p id="dataset-import-file" class="import-file-label" hidden></p>
-                <p id="dataset-import-summary">
-                  Optional: import an existing <code>datasets.json</code>. Multiple dataset records are imported as separate participant-level records.
-                </p>
-                <button type="button" class="small-button primary-import-button" id="import-dataset-button">Import selected dataset file</button>
-                <button type="button" class="secondary-button small-button" id="remove-dataset-import">Remove imported dataset file</button>
+              <div class="dataset-import-options">
+                <section id="dataset-template-import-tools" class="dataset-import-card dataset-template-import-card" aria-labelledby="dataset-template-import-heading">
+                  <h3 id="dataset-template-import-heading">Load a dataset template</h3>
+                  <p>Reuse shared file groups, columns, units, and other metadata to create <strong>new participant records</strong>.</p>
+                  <p class="field-help">Keeps your current study, participants, devices, and dataset records. You select participants and supply their individual IDs and files.</p>
+                  <label>Saved template (.glc-template.json)
+                    <input id="dataset-template-import" type="file" accept=".json,application/json" />
+                  </label>
+                  <p class="field-help">The template loads when you choose a file.</p>
+                  <p id="dataset-template-import-status" class="field-help" role="status"></p>
+                </section>
+                <section class="dataset-import-card" aria-labelledby="dataset-record-import-heading">
+                  <h3 id="dataset-record-import-heading">Import existing dataset records</h3>
+                  <p>Restore records from <code>datasets.json</code>, including their existing participant IDs, filenames, and metadata.</p>
+                  <p class="field-help">Replaces the current dataset record list. Use this to continue working with existing records.</p>
+                  <label>Dataset records (datasets.json)
+                    <input id="dataset-import" type="file" accept=".json,application/json" />
+                  </label>
+                  <p id="dataset-import-file" class="import-file-label" hidden></p>
+                  <p id="dataset-import-summary" class="field-help">Choose an existing datasets.json file, then import its records.</p>
+                  <button type="button" class="small-button primary-import-button" id="import-dataset-button">Import dataset records</button>
+                  <button type="button" class="secondary-button small-button" id="remove-dataset-import">Remove imported records</button>
+                </section>
               </div>
 
               <div class="subsection-heading">
@@ -654,15 +669,6 @@
                 <div id="dataset-records-list" class="file-groups-list"></div>
                 <button type="button" class="secondary-button" id="add-dataset-record">Add dataset record</button>
               </div>
-
-              <details id="dataset-template-import-tools" class="template-tools">
-                <summary>Load a saved template (optional)</summary>
-                <p>Load a template JSON file downloaded from the Builder. It adds a reusable structure to this project; your current study, participants, devices, and dataset records are kept.</p>
-                <label>Template file (.json)
-                  <input id="dataset-template-import" type="file" accept=".json,application/json" />
-                </label>
-                <p id="dataset-template-import-status" class="field-help" role="status"></p>
-              </details>
 
               <section id="dataset-template-tools" class="template-tools" hidden>
                 <div class="subsection-heading">
