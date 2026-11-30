@@ -1,0 +1,139 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync('app.js', 'utf8');
+function declaration(name) {
+  const start = source.indexOf(`function ${name}(`);
+  assert(start >= 0, `Missing ${name}`);
+  const next = /\n(?:async )?function /.exec(source.slice(start + 1));
+  return source.slice(start, next ? start + 1 + next.index : undefined);
+}
+const context = vm.createContext({
+  console, fields: {schemaVersion: {value: '3.2.0'}}, PROJECT_FIELD_KEYS: [],
+  state: {activeStep: 'templates', datasets: [], datasetTemplates: [], activeDatasetIndex: 0, activeGroupIndex: 0,
+    studyGroups: [], summaryStatistics: [], contributors: [], participants: [], characteristics: [], devices: [], datasheets: [], datasheetImportedFiles: []},
+  datasetTemplateName: {value: 'Light and activity'}, datasetTemplateSelect: {value: ''},
+  datasetTemplateStatus: {}, datasetTemplateSaveStatus: {},
+  datasetTemplateParticipants: {querySelectorAll: () => Array.from({length: 20}, (_, i) => ({value: `P${i + 1}`}))},
+  syncActiveDatasetFromControls: () => {}, syncControlsFromActiveDataset: () => {},
+  renderTemplateEditorControls: () => {}, renderDatasetTemplateTools: () => {}, renderDatasetRecords: () => {},
+  renderAllMetadataSections: () => {}, updateCrossrefOptions: () => {}, loadSchemaHelp: () => {},
+  syncControlsFromActiveGroup: () => {}, renderTerms: () => {}, renderFileGroups: () => {}, renderVariables: () => {},
+  setStep: step => { context.state.activeStep = step; }, updatePreview: () => {},
+  getStudyId: () => 'STUDY', restoringDraft: false,
+});
+vm.runInContext(source.slice(0, source.indexOf('const FALLBACK_TIME_ZONES')), context);
+for (const name of ['activeDataset', 'syncDatasetControlsIfNeeded', 'isBlank', 'hasAnyValue',
+  'fileGroupHasUserContent', 'datasetHasUserContent', 'builderHasMeaningfulContent', 'projectSnapshotHasMeaningfulContent',
+  'reusableTemplateSnapshot', 'propagateTemplateValue', 'applyTemplateUpdateToDataset',
+  'saveActiveDatasetAsTemplate', 'createLinkedDatasetFromTemplate', 'detachActiveDatasetFromTemplate',
+  'removeFileGroup',
+  'normalizeBuilderSchemaVersion', 'normalizeProjectDataset', 'buildBuilderProject', 'restoreBuilderProject']) {
+  vm.runInContext(declaration(name), context);
+}
+const run = code => vm.runInContext(code, context);
+const json = value => JSON.parse(JSON.stringify(value));
+run(`state.templateDraft = createDatasetRecord();
+  state.templateDraft.studyId = 'STUDY';
+  state.templateDraft.fileGroups = ['light', 'accelerometry'].map(modality => ({...createFileGroup(),
+    modalities: [modality], role: 'primary', dataState: 'raw', columns: ['timestamp', 'value'],
+    files: ['original.csv'], datetimeSource: 'collection', collectionDatetime: '2026-01-01'}));
+  saveActiveDatasetAsTemplate();
+  datasetTemplateSelect.value = state.datasetTemplates[0].templateId;
+  state.datasets = [createDatasetRecord()]; state.datasets[0].studyId = 'STUDY';
+  createLinkedDatasetFromTemplate();`);
+assert.equal(context.state.datasets.length, 20, 'Replace only the untouched placeholder');
+assert.equal(new Set(context.state.datasets.map(d => d.participantId)).size, 20);
+for (const dataset of context.state.datasets) {
+  assert.equal(dataset.fileGroups.length, 2);
+  assert(dataset.fileGroups.every(group => group.files.length === 0 && group.collectionDatetime === ''));
+}
+context.state.datasets[0].fileGroups[0].instructions = 'Local override';
+context.state.datasets[0].fileGroups[0].files = ['P1-light.csv'];
+assert.equal(context.state.datasets[1].fileGroups[0].files.length, 0, 'Generated records must be independent');
+run(`var previous = cloneJson(state.datasetTemplates[0]); var updated = cloneJson(previous);
+  updated.dataset.fileGroups[0].instructions = 'Shared update';
+  state.datasets.forEach(d => applyTemplateUpdateToDataset(d, previous, updated));`);
+assert.equal(context.state.datasets[0].fileGroups[0].instructions, 'Local override');
+assert.equal(context.state.datasets[0].fileGroups[0].files[0], 'P1-light.csv');
+assert.equal(context.state.datasets[1].fileGroups[0].instructions, 'Shared update');
+run(`var deleted = propagateTemplateValue({timestamp: {primary: true}}, {timestamp: {primary: false}}, {});`);
+assert.deepEqual(json(context.deleted), {}, 'Preserve a locally removed variable without creating undefined metadata');
+run(`var excluded = cloneJson(state.datasets[1]);
+  excluded.excludedTemplateGroupIds = [excluded.fileGroups[1].templateGroupId];
+  excluded.fileGroups.pop(); applyTemplateUpdateToDataset(excluded, previous, updated);`);
+assert.equal(context.excluded.fileGroups.length, 1);
+run(`state.templateDraft = cloneJson(previous.dataset); state.templateDraft.templateId = previous.templateId;
+  state.fileGroups = state.templateDraft.fileGroups; removeFileGroup(1);
+  var reducedTemplate = reusableTemplateSnapshot(state.templateDraft, previous);`);
+assert.equal(context.reducedTemplate.fileGroups.length, 1, 'Removing a group in the template editor must remove it from the template');
+assert.equal(context.state.templateDraft.excludedTemplateGroupIds.length, 0, 'A template edit is not a participant exclusion');
+run(`var addedTemplate = cloneJson(previous); addedTemplate.dataset.fileGroups.push({...createFileGroup(), templateGroupId: 'new-group'});
+  var linked = cloneJson(state.datasets[1]); applyTemplateUpdateToDataset(linked, previous, addedTemplate);`);
+assert.equal(context.linked.fileGroups.length, 3, 'New inherited groups propagate');
+run(`var removedTemplate = {...previous, dataset: reducedTemplate}; applyTemplateUpdateToDataset(linked, addedTemplate, removedTemplate);`);
+assert.equal(context.linked.fileGroups.length, 1, 'Removed inherited groups are removed from linked records');
+run(`state.activeStep = 'datasets'; state.activeDatasetIndex = 2; detachActiveDatasetFromTemplate();`);
+assert.equal(context.state.datasets[2].templateId, '');
+assert(context.state.datasets[2].fileGroups.every(group => !group.templateGroupId));
+
+let syncCount = 0;
+context.syncActiveDatasetFromControls = () => { syncCount++; };
+run(`state.activeStep = 'templates'; state.templateDraft.instructions = 'Unsaved editor change';
+  datasetTemplateName.value = 'Unsaved name'; var backup = buildBuilderProject();`);
+assert.equal(syncCount, 1, 'Backups must synchronize template controls');
+assert.equal(context.backup.template_draft.instructions, 'Unsaved editor change');
+assert.equal(context.backup.template_name_draft, 'Unsaved name');
+run(`state.templateDraft = createDatasetRecord(); state.activeTemplateEditorId = '';
+  state.datasetTemplates = []; state.datasets = []; restoreBuilderProject(backup);`);
+assert.equal(context.state.datasets.length, 20);
+assert.equal(context.state.templateDraft.instructions, 'Unsaved editor change');
+assert.equal(context.state.activeTemplateEditorId, context.backup.active_template_editor_id);
+assert.equal(context.state.fileGroups, context.state.templateDraft.fileGroups);
+assert.equal(context.datasetTemplateName.value, 'Unsaved name');
+
+for (const version of ['1.0.0', '2.0.0']) {
+  context.legacy = {...json(context.backup), builder_project_version: version};
+  delete context.legacy.template_draft;
+  delete context.legacy.active_template_editor_id;
+  run('restoreBuilderProject(legacy)');
+  assert.equal(context.state.datasets.length, 20);
+}
+const unchanged = json(context.state);
+for (const invalid of [
+  {...json(context.backup), builder_project_version: '999.0.0'},
+  {...json(context.backup), datasets: [{}]},
+  {...json(context.backup), template_draft: {fileGroups: []}},
+  {...json(context.backup), active_template_editor_id: 'missing'},
+  {...json(context.backup), dataset_templates: [...json(context.backup.dataset_templates), ...json(context.backup.dataset_templates)]},
+  {...json(context.backup), participants: {}},
+]) {
+  context.invalid = invalid;
+  assert.throws(() => run('restoreBuilderProject(invalid)'));
+  assert.deepEqual(json(context.state), unchanged, 'Invalid imports must leave current work intact');
+}
+run(`state.datasets = [createDatasetRecord()]; state.datasetTemplates = [];
+  state.templateDraft = createDatasetRecord(); state.templateDraft.fileGroups[0].modalities = ['light'];`);
+assert(run('builderHasMeaningfulContent()'), 'Template-only work must be autosaved');
+assert(run('projectSnapshotHasMeaningfulContent(buildBuilderProject())'));
+run(`state.activeStep = 'templates'; state.templateDraft = createDatasetRecord(); state.templateDraft.includeRecordings = false;
+  datasetTemplateName.value = 'Metadata only'; saveActiveDatasetAsTemplate();
+  datasetTemplateSelect.value = state.datasetTemplates.at(-1).templateId;
+  state.datasets = [createDatasetRecord()];`);
+context.datasetTemplateParticipants.querySelectorAll = () => [];
+run('createLinkedDatasetFromTemplate()');
+assert.equal(context.state.datasets.length, 1, 'No selected participant creates one unassigned record');
+assert.equal(context.state.datasets[0].participantId, '');
+assert.equal(context.state.datasets[0].includeRecordings, false, 'Metadata-only templates retain their recording choice');
+console.log('Template generation, overrides, exclusions, detach, draft recovery and invalid-import checks passed.');
+
+for (const name of ['escapeRegExp', 'detectDelimiter', 'parseDelimitedLine', 'normalizeHeader', 'findHeaderRow']) {
+  vm.runInContext(declaration(name), context);
+}
+vm.runInContext(source.slice(source.indexOf('async function readFileHeader('), source.indexOf('async function handleFileSelection(')), context);
+context.file = {text: async () => 'Device export,Example\nGenerated,test\ntimestamp,light\n2026-01-01,123\n'};
+vm.runInContext("readFileHeader(file, ['timestamp', 'light'])", context).then(header => {
+  assert.equal(header.headerRow, 3);
+  assert.deepEqual(json(header.columns), ['timestamp', 'light']);
+  console.log('Template header matching skips same-width device preambles.');
+}).catch(error => {console.error(error); process.exitCode = 1;});

@@ -21,6 +21,7 @@ The builder helps data owners create a draft GLC metadata package by guiding the
 - participants and participant characteristics
 - devices
 - device and sensor datasheets
+- reusable dataset templates (optional)
 - participant-level datasets
 - dataset file groups and variables
 - export and soft validation
@@ -173,4 +174,30 @@ http://localhost:8766
 If changes do not appear immediately, hard refresh the browser.
 ## Dataset templates
 
-Dataset templates are deferred while schema 3.2.0 metadata creation and validation are stabilized. The current testing build creates dataset records manually and does not expose template controls or include builder-specific project state in exported packages. The preserved implementation and remaining work are documented in `docs/dataset-template-backlog.md`.
+Use **Dataset templates** between Devices and Datasets to configure a reusable dataset and its file groups, then enter a name and select **Save as new template**. Alternatively, configure an example on **Datasets** and use **Save this dataset structure as a template** at the end of that editor.
+
+On **Datasets**, select the saved template under **Create datasets from a template**, check the participants, and select **Create dataset records from template**. One linked record is created per selected participant. If an example already represents the first participant, select only the remaining participants. Leaving all participants unchecked creates one unassigned record.
+
+Templates reuse shared metadata, including file-group structure and variable definitions. Dataset IDs, participant IDs, filenames, and fixed collection dates/times are not copied. Complete a unique dataset ID, select the recording files for each group, supply any fixed collection dates/times, and review device references and other participant-specific differences. When selecting a file, the builder looks for the template's existing header before falling back to automatic header detection.
+
+Select a saved template on **Dataset templates** to edit it. **Update selected template** applies inherited changes to linked records while preserving local overrides and excluded groups. On **Datasets**, an excluded group can be restored and a record can be detached from its template. Detaching keeps its metadata but stops later template updates.
+
+Browser autosave and **Save builder draft (.json)** preserve saved templates, links, exclusions, and unfinished template editor work. The portable backup can be imported under **Project setup**. Scientific metadata and the exported metadata ZIP contain only the generated records; templates are stored in the separate builder draft. Backups retain selected filenames but cannot retain access to original recording files.
+
+### Template regression checks
+
+From `builder/`, run `node tests/dataset-templates.test.js` for generation, inheritance, exclusions, draft persistence, legacy backups, and invalid-import checks. To run desktop and mobile browser journeys:
+
+```sh
+npm install --no-save --package-lock=false playwright@1.57.0
+npx playwright install chromium
+TEMPLATE_TEST_OUTPUT=/tmp/glc-template-browser node tests/dataset-templates.browser.js
+```
+
+From the repository root, using a Python environment with `validator/requirements.txt` installed, validate both browser-exported ZIPs with their synthetic recording files:
+
+```sh
+python builder/tests/validate-template-export.py /tmp/glc-template-browser
+```
+
+These checks also run in framework CI. The browser tests use 20 synthetic participants with separate light and activity groups and check template saving, file selection, updates, overrides, exclusions/restoration, detaching, refresh recovery, portable backups, malformed backups, and ZIP export. Implementation notes are in `docs/dataset-template-backlog.md`.
