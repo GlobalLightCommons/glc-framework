@@ -119,7 +119,6 @@
                 <li><button type="button" data-subsection-step="devices" data-subsection-target="device-datasheets">Datasheets</button></li>
               </ul>
             </li>
-            <li data-step-link="templates" hidden>Dataset templates</li>
             <li data-step-link="datasets">Datasets</li>
             <li data-step-link="export">Export package</li>
           </ol>
@@ -609,42 +608,19 @@
                 <button type="button" class="secondary-button" data-prev-step="participants">Back</button>
                 <button type="button" class="secondary-button danger-button" id="clear-devices-page">Clear device inventory</button>
                 <button type="button" class="secondary-button danger-button" id="clear-datasheets-page">Clear datasheets section</button>
-                <button type="button" data-next-step="templates">Next: Dataset templates</button>
-              </div>
-            </section>
-
-            <section class="form-section builder-step" data-step="templates" hidden>
-              <div class="section-heading">
-                <span>5</span>
-                <div>
-                  <h2>Dataset templates</h2>
-                  <p>Define reusable dataset and file-group structure, or skip this step and create datasets manually.</p>
-                </div>
-              </div>
-              <div class="template-editor-toolbar">
-                <label>
-                  Start with
-                  <select id="template-editor-select">
-                    <option value="">Create a new template</option>
-                  </select>
-                </label>
-              </div>
-              <p id="template-editor-status" class="field-help"><strong>Creating a new template.</strong> Configure it below and save it at the end of this page, or select a saved template to edit.</p>
-              <div id="template-editor-host"></div>
-              <div class="actions inline-actions">
-                <button type="button" class="secondary-button" data-prev-step="devices">Back</button>
-                <button type="button" data-next-step="datasets">Skip templates / Next: Datasets</button>
+                <button type="button" data-next-step="datasets">Next: Datasets</button>
               </div>
             </section>
 
             <section class="form-section builder-step" data-step="datasets">
               <div class="section-heading">
-                <span>6</span>
+                <span>5</span>
                 <div>
                   <h2 title="A dataset record is one participant-level measurement dataset, with primary and supporting file groups collected in the same context.">
                     Dataset record <span class="help-marker" title="Create a new dataset record for a different participant or measurement context. Within the same participant measurement context, use separate file groups for different devices, body/device locations, modalities, or file structures.">?</span>
                   </h2>
                   <p>One dataset record represents one participant dataset. Cross-reference fields use earlier pages.</p>
+                  <p>Configure one dataset first. If other participants use the same structure, save it as a template below and generate their records.</p>
                 </div>
               </div>
               <div class="concept-card">
@@ -682,7 +658,7 @@
               <section id="dataset-template-tools" class="template-tools" hidden>
                 <div class="subsection-heading">
                   <h3>Create datasets from a template <span class="help-marker" title="Select a saved template and one or more participants. The builder creates a linked dataset record for each selected participant. You can also leave all participants unchecked to create one unassigned dataset.">?</span></h3>
-                  <p>Select a saved template and the participants for whom dataset records should be created.</p>
+                  <p>Your configured dataset is kept. Select the remaining participants who use the same structure, then complete their individual IDs, files, and any differences.</p>
                 </div>
                 <div class="grid">
                   <label>
@@ -699,6 +675,7 @@
                 </div>
                 <div class="inline-actions template-actions">
                   <button type="button" class="secondary-button" id="create-linked-dataset">Create dataset records from template</button>
+                  <button type="button" class="secondary-button" id="manage-dataset-templates" data-next-step="templates">Manage saved templates</button>
                 </div>
                 <p id="dataset-template-status" class="field-help">No templates created yet.</p>
               </section>
@@ -1021,8 +998,8 @@
               </div>
               <section id="dataset-template-save-tools" class="template-tools" hidden>
                 <div class="subsection-heading">
-                  <h3>Save this dataset structure as a template</h3>
-                  <p>Finish configuring this dataset and its file groups first. Saving captures the reusable structure, not the dataset ID, participant ID, file names, or fixed collection datetime values.</p>
+                  <h3>Reuse this dataset for other participants (optional)</h3>
+                  <p>If other participants use the same file-group structure, save this configured dataset as a template. Dataset IDs, participant IDs, file names, and fixed collection dates/times are not copied.</p>
                 </div>
                 <div class="grid">
                   <label>
@@ -1031,7 +1008,7 @@
                   </label>
                 </div>
                 <div class="inline-actions template-actions">
-                  <button type="button" id="save-dataset-template">Save as new template</button>
+                  <button type="button" id="save-dataset-template">Save as template</button>
                   <button type="button" class="secondary-button" id="update-dataset-template">Update selected template</button>
                   <button type="button" class="secondary-button" id="detach-dataset-template">Detach current dataset from template</button>
                 </div>
@@ -1065,9 +1042,32 @@
               </div>
             </section>
 
+            <section class="form-section builder-step" data-step="templates" hidden>
+              <div class="section-heading">
+                <span>↳</span>
+                <div>
+                  <h2>Manage saved templates</h2>
+                  <p>Edit reusable structures saved from your datasets. Return to Datasets to create participant records from a template.</p>
+                </div>
+              </div>
+              <div class="template-editor-toolbar">
+                <label>
+                  Start with
+                  <select id="template-editor-select">
+                    <option value="">Create a new template</option>
+                  </select>
+                </label>
+              </div>
+              <p id="template-editor-status" class="field-help"><strong>Creating a new template.</strong> Configure it below and save it at the end of this page, or select a saved template to edit.</p>
+              <div id="template-editor-host"></div>
+              <div class="actions inline-actions">
+                <button type="button" data-next-step="datasets">Back to Datasets</button>
+              </div>
+            </section>
+
             <section class="form-section builder-step" data-step="export">
               <div class="section-heading">
-                <span>7</span>
+                <span>6</span>
                 <div>
                   <h2>Export package</h2>
                   <p>Download individual metadata files or a metadata package zip.</p>

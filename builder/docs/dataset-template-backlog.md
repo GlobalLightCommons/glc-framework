@@ -24,8 +24,8 @@ Templates were previously disabled while the schema workflow and builder persist
 
 ## Interface
 
-- The optional Dataset templates step follows Devices. Its selector distinguishes a new draft from editing a saved template.
-- A configured dataset can also be saved as a template directly from Datasets.
+- The main flow goes from Devices to Datasets to Export. Templates are an optional dataset tool, not a numbered step. Configure a dataset, save its reusable structure, then select the remaining participants. Manage saved templates is available after saving a template.
+- Saving a configured dataset as a template is the primary template workflow. The creation panel is hidden until a template exists.
 - Datasets exposes participant selection and generation, restoration of excluded groups, and detaching a record.
 - Generation replaces an untouched initial placeholder, but retains configured example datasets. When an example represents the first participant, select only the other participants.
 - The template preview shows the current template structure. Template creation is also available for metadata-only records.

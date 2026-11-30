@@ -10,6 +10,7 @@ function declaration(name) {
 }
 const context = vm.createContext({
   console, fields: {schemaVersion: {value: '3.2.0'}}, PROJECT_FIELD_KEYS: [],
+  document: {querySelector: () => ({scrollIntoView() {}})},
   state: {activeStep: 'templates', datasets: [], datasetTemplates: [], activeDatasetIndex: 0, activeGroupIndex: 0,
     studyGroups: [], summaryStatistics: [], contributors: [], participants: [], characteristics: [], devices: [], datasheets: [], datasheetImportedFiles: []},
   datasetTemplateName: {value: 'Light and activity'}, datasetTemplateSelect: {value: ''},

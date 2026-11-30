@@ -689,7 +689,8 @@ function setStep(step) {
     section.classList.toggle("active", section.dataset.step === step);
   });
   document.querySelectorAll("[data-step-link]").forEach((item) => {
-    item.classList.toggle("active", item.dataset.stepLink === step);
+    item.classList.toggle("active", item.dataset.stepLink === step
+      || (step === "templates" && item.dataset.stepLink === "datasets"));
   });
   placeDatasetEditor(step);
   updateCrossrefOptions();
@@ -3461,6 +3462,9 @@ function saveActiveDatasetAsTemplate() {
   renderTemplateEditorControls();
   renderDatasetTemplateTools();
   updatePreview();
+  if (state.activeStep === "datasets") {
+    document.querySelector("#dataset-template-tools").scrollIntoView({behavior: "smooth", block: "start"});
+  }
 }
 
 function createLinkedDatasetFromTemplate() {
@@ -3561,10 +3565,10 @@ function restoreExcludedTemplateGroup() {
 }
 
 function renderDatasetTemplateTools() {
-  document.querySelector('[data-step-link="templates"]').hidden = !DATASET_TEMPLATES_ENABLED;
   document.querySelector('[data-step="templates"]').hidden = !DATASET_TEMPLATES_ENABLED;
   const schema3 = String(fields.schemaVersion.value || "3.2.0").startsWith("3.");
-  document.querySelector("#dataset-template-tools").hidden = !DATASET_TEMPLATES_ENABLED || !schema3 || state.activeStep !== "datasets";
+  document.querySelector("#dataset-template-tools").hidden = !DATASET_TEMPLATES_ENABLED || !schema3
+    || state.activeStep !== "datasets" || !state.datasetTemplates.length;
   document.querySelector("#dataset-template-save-tools").hidden = !DATASET_TEMPLATES_ENABLED || !schema3
     || !["datasets", "templates"].includes(state.activeStep);
   const selected = datasetTemplateSelect.value;
