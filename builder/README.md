@@ -68,7 +68,7 @@ Additional supporting resources, such as scripts, README files, raw-data folders
 
 ## Key features
 
-For a metadata-only 3.2.0 package, turn off **Include recording files for this dataset**
+For a metadata-only 3.2.0 package, turn off **Describe recording files for this dataset**
 for every dataset. The builder omits `dataset_file` and its variable-term
 vocabulary from metadata, while preserving file-group edits in local drafts.
 Every listed recording must be added at its exported path before validator

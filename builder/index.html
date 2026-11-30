@@ -739,7 +739,6 @@
                 <label>Recording contiguity
                   <select id="recording-contiguity"><option value="">Not specified</option><option value="contiguous">Contiguous</option><option value="noncontiguous">Noncontiguous</option></select>
                 </label>
-                <p class="hint">Supply duration, unit, and contiguity together or omit all three. Count cumulative usable data, excluding gaps and invalid recordings. Two usable two-week seasonal sessions equal 4 weeks, noncontiguous. Ordinary missing samples within a session do not break contiguity. Explain session timing in the file group description, or the study short description when shared across the study.</p>
                 <label>
                   Dataset location: latitude <span class="required">*</span>
                   <input id="latitude" name="latitude" type="number" step="any" placeholder="Example: 48.5216" required />
@@ -750,9 +749,11 @@
                 </label>
               </div>
 
-              <p class="hint"><strong>GLC prioritises openly shared recordings.</strong> Metadata-only packages are accepted where ethical, consent-related or legal constraints prevent public sharing. They support study discovery but do not provide openly reusable recordings. The registry labels them <strong>Metadata only</strong>; only metadata are validated, and registry inclusion requires maintainer review.</p>
-              <label><input id="include-recordings" type="checkbox" checked /> Include recording files for this dataset</label>
-              <p class="hint">Turn this off if you are supplying only metadata for this dataset. When on, the exported metadata list the files below; add every listed file to the package at its specified path. The downloaded zip contains metadata, not the original recordings. Turning this off keeps your file-group edits in the draft but leaves them out of exported metadata.</p>
+              <p class="hint"><strong>GLC encourages sharing both metadata and recording data whenever possible.</strong> Metadata-only submissions are accepted when ethical, consent-related, or legal restrictions prevent sharing the recordings. To request registry inclusion for a metadata-only package, you must explain why the recordings cannot be shared using the <a href="https://github.com/GlobalLightCommons/glc-framework/blob/main/.github/PULL_REQUEST_TEMPLATE/metadata-only-inclusion.md" target="_blank" rel="noopener noreferrer">metadata-only inclusion template</a>. A GLC maintainer will review your explanation.</p>
+              <label class="recording-files-toggle"><input id="include-recordings" type="checkbox" checked /> <span>Describe recording files for this dataset
+                <span class="help-marker" title="Leave checked to describe the recording files you will add to the package. Unchecking omits the file list and file-level metadata from export; your file-group edits remain in the builder draft. The registry uses a green badge for metadata + data packages and an orange badge for metadata-only packages. For metadata-only packages, only metadata are validated; the recordings are not available for reuse.">?</span>
+              </span></label>
+              <p class="hint">Leave checked if you will add the recordings to your package. Uncheck to export dataset-level metadata without a recording file list. The downloaded ZIP contains metadata only; add the original recording files separately.</p>
               <div id="recording-fields">
               <div class="section-heading compact-heading">
                 <span>5a</span>
