@@ -23,6 +23,9 @@ def main():
         datasets = json.loads((package / "data/datasets.json").read_text())
         assert len(datasets) == 20
         assert sum(len(record["dataset_file"]) for record in datasets) == 40
+        paths = [name for record in datasets for group in record["dataset_file"] for name in group["dataset_file_names"]]
+        assert len(set(paths)) == 40, "Distinct participant recordings must have distinct package paths"
+        assert "files/P002/light.csv" in paths, "Custom destination must survive ZIP export"
         assert len({record["dataset_crossref"]["dataset_crossref_participant_id"] for record in datasets}) == 20
         for record in datasets:
             for group in record["dataset_file"]:
