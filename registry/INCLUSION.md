@@ -1,7 +1,8 @@
 # Registry inclusion review
 
-GLC prioritises openly shared recordings. Metadata-only entries are accepted
-where ethical, consent-related or legal constraints prevent public sharing.
+GLC encourages sharing both metadata and recording data whenever possible.
+Metadata-only submissions are accepted when ethical, consent-related, or legal
+restrictions prevent sharing the recordings.
 They support discovery but do not provide openly reusable recordings.
 
 All contributors edit [datasets.yml](datasets.yml), not generated registry JSON.

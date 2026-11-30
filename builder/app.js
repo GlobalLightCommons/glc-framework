@@ -6487,8 +6487,9 @@ async function buildPackageZipFiles() {
         "This zip contains generated metadata files and the schema bundle referenced by datapackage.json.",
         "It does not include the original data files selected in the dataset file assistant.",
         "If recordings are declared in data/datasets.json, add EVERY referenced file at its declared path before validation. Missing declared files are errors, even when none are supplied.",
-        "GLC prioritises openly shared recordings. Metadata-only packages are accepted where ethical, consent-related or legal constraints prevent public sharing. Registry inclusion requires maintainer review.",
-        "For metadata-only validation, turn off Include recording files for this dataset for every dataset. This omits dataset_file; the exported metadata contain no validation-mode flag. Metadata-only entries support discovery but do not provide openly reusable recordings; only metadata are validated.",
+        "GLC encourages sharing both metadata and recording data whenever possible. Metadata-only submissions are accepted when ethical, consent-related, or legal restrictions prevent sharing the recordings.",
+        "For metadata-only registry inclusion, you must explain why recordings cannot be shared in the metadata-only inclusion template. A GLC maintainer will review the explanation: https://github.com/GlobalLightCommons/glc-framework/blob/main/.github/PULL_REQUEST_TEMPLATE/metadata-only-inclusion.md",
+        "For metadata-only validation, turn off Describe recording files for this dataset for every dataset. This omits dataset_file; the exported metadata contain no validation-mode flag. Metadata-only entries support discovery but do not provide openly reusable recordings; only metadata are validated.",
       ].join("\n"),
     },
   ];

@@ -941,6 +941,19 @@ label {
   background: var(--warning-soft);
 }
 
+.recording-files-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recording-files-toggle input {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
 .checkbox-options {
   display: flex;
   flex-wrap: wrap;
