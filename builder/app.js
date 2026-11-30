@@ -30,8 +30,7 @@ function omitEmptyOptionalProperties(value, schema) {
 const omitEmptyOptionalEntities = (rows, schema) => rows.map((row) => omitEmptyOptionalProperties(row, schema));
 const createBuilderId = (prefix) => `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 9)}`;
 
-// Deferred until the schema 3.2.0 metadata workflow is stable and fully tested.
-const DATASET_TEMPLATES_ENABLED = false;
+const DATASET_TEMPLATES_ENABLED = true;
 
 const createFileGroup = (name = "Primary file group") => ({
   templateGroupId: "",
@@ -448,6 +447,7 @@ document.querySelector("#update-dataset-template").addEventListener("click", upd
 document.querySelector("#detach-dataset-template").addEventListener("click", detachActiveDatasetFromTemplate);
 document.querySelector("#restore-template-group").addEventListener("click", restoreExcludedTemplateGroup);
 datasetTemplateSelect.addEventListener("change", renderDatasetTemplateTools);
+datasetTemplateName.addEventListener("input", scheduleDraftAutosave);
 templateEditorSelect.addEventListener("change", () => {
   if (templateEditorSelect.value) loadTemplateDraft(templateEditorSelect.value);
   else startNewTemplateDraft();
@@ -3270,10 +3270,17 @@ function findHeaderRow(lines) {
   return best;
 }
 
-async function readFileHeader(file) {
+async function readFileHeader(file, expectedColumns = []) {
   const text = await file.text();
   const lines = text.split(/\r?\n/).filter((line) => line.trim().length > 0);
-  const detected = findHeaderRow(lines);
+  let detected = findHeaderRow(lines);
+  // A template/import already knows the header. Prefer it over equally wide
+  // device preamble rows, which cannot be distinguished by column count alone.
+  if (expectedColumns.length) {
+    const expected = JSON.stringify(expectedColumns);
+    const index = lines.findIndex(line => JSON.stringify(parseDelimitedLine(line, detectDelimiter(line)).filter(Boolean)) === expected);
+    if (index >= 0) detected = {index, delimiter: detectDelimiter(lines[index])};
+  }
   const headerLine = lines[detected.index] || "";
   return {
     fileName: file.name,
@@ -3289,12 +3296,13 @@ async function handleFileSelection(event) {
     return;
   }
 
-  const headers = await Promise.all(files.map(readFileHeader));
+  const group = activeGroup();
+  const headers = await Promise.all(files.map(file => readFileHeader(file, group.columns)));
+  if (group !== activeGroup()) return;
   const first = headers[0];
   const mismatchedFiles = headers
     .filter((entry) => entry.columns.join("\u001f") !== first.columns.join("\u001f"))
     .map((entry) => entry.fileName);
-  const group = activeGroup();
 
   group.files = files.map((file) => file.name);
   group.columns = first.columns;
@@ -3392,6 +3400,7 @@ function propagateTemplateValue(oldValue, newValue, currentValue) {
   }
   const result = cloneJson(currentValue);
   Object.keys(newValue).forEach((key) => {
+    if (key in oldValue && !(key in currentValue)) return;
     result[key] = key in oldValue
       ? propagateTemplateValue(oldValue[key], newValue[key], currentValue[key])
       : cloneJson(newValue[key]);
@@ -3444,6 +3453,10 @@ function saveActiveDatasetAsTemplate() {
   dataset.fileGroups.forEach((group, index) => {
     group.templateGroupId = template.dataset.fileGroups[index].templateGroupId;
   });
+  if (state.activeStep !== "templates") {
+    state.templateDraft = cloneJson(template.dataset);
+    state.templateDraft.templateId = template.templateId;
+  }
   datasetTemplateName.value = "";
   renderTemplateEditorControls();
   renderDatasetTemplateTools();
@@ -3460,6 +3473,13 @@ function createLinkedDatasetFromTemplate() {
   const selectedParticipants = Array.from(datasetTemplateParticipants.querySelectorAll("input[type='checkbox']:checked"))
     .map((input) => input.value);
   const participants = selectedParticipants.length ? selectedParticipants : [""];
+  // Replace the untouched initial record rather than exporting an extra blank dataset.
+  if (state.datasets.length === 1
+    && !state.datasets[0].templateId
+    && state.datasets[0].includeRecordings !== false
+    && !datasetHasUserContent({ ...state.datasets[0], studyId: "" })) {
+    state.datasets = [];
+  }
   participants.forEach((participantId) => {
     const dataset = cloneJson(template.dataset);
     dataset.datasetId = "";
@@ -3541,9 +3561,12 @@ function restoreExcludedTemplateGroup() {
 }
 
 function renderDatasetTemplateTools() {
+  document.querySelector('[data-step-link="templates"]').hidden = !DATASET_TEMPLATES_ENABLED;
+  document.querySelector('[data-step="templates"]').hidden = !DATASET_TEMPLATES_ENABLED;
   const schema3 = String(fields.schemaVersion.value || "3.2.0").startsWith("3.");
   document.querySelector("#dataset-template-tools").hidden = !DATASET_TEMPLATES_ENABLED || !schema3 || state.activeStep !== "datasets";
-  document.querySelector("#dataset-template-save-tools").hidden = !DATASET_TEMPLATES_ENABLED || !schema3 || state.activeStep !== "templates";
+  document.querySelector("#dataset-template-save-tools").hidden = !DATASET_TEMPLATES_ENABLED || !schema3
+    || !["datasets", "templates"].includes(state.activeStep);
   const selected = datasetTemplateSelect.value;
   const selectedParticipants = new Set(Array.from(datasetTemplateParticipants.querySelectorAll("input[type='checkbox']:checked"))
     .map((input) => input.value));
@@ -3561,13 +3584,14 @@ function renderDatasetTemplateTools() {
     `)
     .join("");
   const dataset = activeDataset();
-  const templateReady = (dataset?.fileGroups || []).some((group) => (group.modalities || []).length > 0
+  const templateReady = dataset?.includeRecordings === false || (dataset?.fileGroups || []).some((group) => (group.modalities || []).length > 0
     && group.role
     && group.dataState
     && (group.columns || []).length > 0);
   document.querySelector("#save-dataset-template").disabled = !templateReady;
   document.querySelector("#update-dataset-template").disabled = !templateReady || !state.activeTemplateEditorId || state.activeStep !== "templates";
-  document.querySelector("#detach-dataset-template").hidden = state.activeStep === "templates";
+  document.querySelector("#update-dataset-template").hidden = state.activeStep !== "templates";
+  document.querySelector("#detach-dataset-template").hidden = state.activeStep === "templates" || !dataset?.templateId;
   datasetTemplateSaveStatus.textContent = templateReady
     ? state.activeTemplateEditorId && state.activeStep === "templates"
       ? "Edit the selected template, then update it or save it as a separate new template."
@@ -3583,12 +3607,23 @@ function renderDatasetTemplateTools() {
     : state.datasetTemplates.length
       ? `${state.datasetTemplates.length} template(s) available. Select one to create a linked dataset.`
       : "No templates created yet. Configure the current dataset below, then save its structure at the end of this page.";
+  document.querySelector("#create-linked-dataset").disabled = !datasetTemplateSelect.value;
 }
 
 function renderDatasetRecords() {
   if (!datasetRecordsList) {
     return;
   }
+
+  // Input change fires on blur, before a clicked record receives its click.
+  // Keep the buttons mounted when their labels/selection have not changed.
+  const renderKey = JSON.stringify([state.activeDatasetIndex,
+    state.datasets.map(dataset => [dataset.datasetId, dataset.participantId, dataset.templateId])]);
+  if (datasetRecordsList.dataset.renderKey === renderKey) {
+    renderDatasetTemplateTools();
+    return;
+  }
+  datasetRecordsList.dataset.renderKey = renderKey;
 
   datasetRecordsList.innerHTML = "";
   state.datasets.forEach((dataset, index) => {
@@ -3674,7 +3709,7 @@ function removeFileGroup(index) {
   }
   const [removed] = state.fileGroups.splice(index, 1);
   const dataset = activeDataset();
-  if (dataset?.templateId && removed?.templateGroupId) {
+  if (state.activeStep !== "templates" && dataset?.templateId && removed?.templateGroupId) {
     dataset.excludedTemplateGroupIds = Array.from(new Set([
       ...(dataset.excludedTemplateGroupIds || []),
       removed.templateGroupId,
@@ -4825,6 +4860,7 @@ function getPreviewPayload() {
     };
   }
   if (state.activeStep === "datasheets") return buildDatasheetsDraft({ includeEmpty: true });
+  if (state.activeStep === "templates") return buildDatasetRecordDraft(state.templateDraft);
   return buildDatasetDraft();
 }
 
@@ -4837,6 +4873,7 @@ function getPreviewTitle() {
     devices: "device files preview",
     datasheets: "device_datasheet.json preview",
     datasets: "datasets.json preview",
+    templates: "Template structure preview",
     export: "datapackage.json preview",
   };
   return titles[state.activeStep] || "Package preview";
@@ -5907,6 +5944,9 @@ async function importPackageFolder(files) {
     }
 
     state.datasetTemplates = [];
+    state.templateDraft = createDatasetRecord();
+    state.activeTemplateEditorId = "";
+    datasetTemplateName.value = "";
 
     if (imported.length === 0) {
       throw new Error("No recognized metadata files were found. Expected files at the folder root or inside data/.");
@@ -5967,6 +6007,9 @@ function clearPackageFolderImport() {
   state.datasheetImportedFiles = [];
   state.datasets = [createDatasetRecord()];
   state.datasetTemplates = [];
+  state.templateDraft = createDatasetRecord();
+  state.activeTemplateEditorId = "";
+  datasetTemplateName.value = "";
   state.activeDatasetIndex = 0;
   state.activeGroupIndex = 0;
   state.fileGroups = state.datasets[0].fileGroups;
@@ -6097,7 +6140,7 @@ function buildPackageZipFilename() {
 }
 
 function buildBuilderProject() {
-  if (state.activeStep === "datasets") syncActiveDatasetFromControls();
+  syncDatasetControlsIfNeeded();
   return {
     builder_project_version: "2.0.0",
     saved_at: new Date().toISOString(),
@@ -6115,6 +6158,9 @@ function buildBuilderProject() {
     datasheets: cloneJson(state.datasheets),
     datasheet_imported_files: cloneJson(state.datasheetImportedFiles),
     dataset_templates: cloneJson(state.datasetTemplates),
+    template_draft: cloneJson(state.templateDraft),
+    active_template_editor_id: state.activeTemplateEditorId,
+    template_name_draft: datasetTemplateName.value,
     datasets: cloneJson(state.datasets),
   };
 }
@@ -6125,6 +6171,32 @@ function restoreBuilderProject(project) {
   }
   if (!Array.isArray(project.datasets) || !Array.isArray(project.dataset_templates)) {
     throw new Error("The builder project file is missing dataset state.");
+  }
+
+  // Check editable structures before replacing any of the current project.
+  const datasets = project.datasets.map((dataset) => normalizeProjectDataset(dataset));
+  const templateIds = new Set();
+  const templates = project.dataset_templates.map((template) => {
+    if (!template || typeof template.templateId !== "string" || !template.templateId.trim()
+      || typeof template.name !== "string" || !template.name.trim() || templateIds.has(template.templateId)) {
+      throw new Error("The builder project contains an invalid or duplicate dataset template.");
+    }
+    templateIds.add(template.templateId);
+    return { ...cloneJson(template), dataset: normalizeProjectDataset(template.dataset) };
+  });
+  const editorId = project.active_template_editor_id || "";
+  if (typeof editorId !== "string" || (editorId && !templateIds.has(editorId))) {
+    throw new Error("The builder project refers to an unavailable template editor.");
+  }
+  const draft = normalizeProjectDataset(project.template_draft
+    || templates.find((template) => template.templateId === editorId)?.dataset || createDatasetRecord());
+  if (datasets.some((dataset) => dataset.templateId && !templateIds.has(dataset.templateId))) {
+    throw new Error("The builder project contains a dataset linked to an unavailable template.");
+  }
+  for (const key of ["study_groups", "summary_statistics", "contributors", "participants", "characteristics", "devices", "datasheets", "datasheet_imported_files"]) {
+    if (project[key] !== undefined && !Array.isArray(project[key])) {
+      throw new Error(`The builder project has invalid ${key}.`);
+    }
   }
 
   restoringDraft = true;
@@ -6144,13 +6216,17 @@ function restoreBuilderProject(project) {
   state.devices = cloneJson(project.devices || [createDevice()]);
   state.datasheets = cloneJson(project.datasheets || [createDatasheet()]);
   state.datasheetImportedFiles = cloneJson(project.datasheet_imported_files || []);
-  state.datasetTemplates = cloneJson(project.dataset_templates);
-  state.datasets = cloneJson(project.datasets.length ? project.datasets : [createDatasetRecord()]);
-  state.activeDatasetIndex = Math.min(Number(project.active_dataset_index) || 0, state.datasets.length - 1);
-  state.activeGroupIndex = Number(project.active_group_index) || 0;
-  state.fileGroups = state.datasets[state.activeDatasetIndex]?.fileGroups || [createFileGroup()];
+  state.datasetTemplates = templates;
+  state.templateDraft = draft;
+  state.activeTemplateEditorId = editorId;
+  datasetTemplateName.value = typeof project.template_name_draft === "string" ? project.template_name_draft : "";
+  state.datasets = datasets.length ? datasets : [createDatasetRecord()];
+  state.activeDatasetIndex = Math.max(0, Math.min(Math.trunc(Number(project.active_dataset_index)) || 0, state.datasets.length - 1));
+  state.activeGroupIndex = Math.max(0, Math.trunc(Number(project.active_group_index)) || 0);
+  state.activeStep = ["start", "project", "study", "participants", "devices", "datasheets", "templates", "datasets", "export"].includes(project.active_step)
+    ? project.active_step : "project";
+  state.fileGroups = activeDataset().fileGroups;
   state.activeGroupIndex = Math.min(state.activeGroupIndex, Math.max(0, state.fileGroups.length - 1));
-  state.activeStep = project.active_step || "project";
 
   renderAllMetadataSections();
   syncControlsFromActiveDataset();
@@ -6159,6 +6235,32 @@ function restoreBuilderProject(project) {
   setStep(state.activeStep);
   restoringDraft = false;
   updatePreview();
+}
+
+function normalizeProjectDataset(dataset) {
+  if (!dataset || typeof dataset !== "object" || Array.isArray(dataset)
+    || !Array.isArray(dataset.fileGroups) || !dataset.fileGroups.length) {
+    throw new Error("The builder project contains an invalid dataset or template file-group structure.");
+  }
+  const normalized = { ...createDatasetRecord(), ...cloneJson(dataset) };
+  if (!Array.isArray(normalized.excludedTemplateGroupIds)) {
+    throw new Error("The builder project contains invalid template exclusions.");
+  }
+  normalized.fileGroups = dataset.fileGroups.map((group) => {
+    if (!group || typeof group !== "object" || Array.isArray(group)) {
+      throw new Error("The builder project contains an invalid file group.");
+    }
+    const normalizedGroup = { ...createFileGroup(), ...cloneJson(group) };
+    for (const key of ["files", "columns", "modalities", "terms"]) {
+      if (!Array.isArray(normalizedGroup[key])) throw new Error(`The builder project contains invalid file-group ${key}.`);
+    }
+    if (!normalizedGroup.variableState || typeof normalizedGroup.variableState !== "object"
+      || Array.isArray(normalizedGroup.variableState)) {
+      throw new Error("The builder project contains invalid variable metadata.");
+    }
+    return normalizedGroup;
+  });
+  return normalized;
 }
 
 function downloadBuilderProjectBackup() {
@@ -6171,6 +6273,7 @@ async function importBuilderProjectFile(event) {
   if (!file) return;
   try {
     const project = JSON.parse(await file.text());
+    if (builderHasMeaningfulContent() && !window.confirm("Replace the current project with this builder backup? Download a backup first if you want to keep the current work.")) return;
     restoreBuilderProject(project);
     autosaveReady = true;
     localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(buildBuilderProject()));
@@ -6184,6 +6287,7 @@ async function importBuilderProjectFile(event) {
 }
 
 function builderHasMeaningfulContent() {
+  if (state.datasetTemplates.length || datasetHasUserContent(state.templateDraft) || datasetTemplateName.value.trim()) return true;
   if (PROJECT_FIELD_KEYS.some((key) => key !== "schemaVersion" && String(fields[key]?.value || "").trim())) return true;
   if (state.studyGroups.length || state.contributors.length || state.characteristics.length) return true;
   if (state.participants.some((row) => Object.values(row).some((value) => String(value || "").trim()))) return true;
@@ -6193,6 +6297,8 @@ function builderHasMeaningfulContent() {
 }
 
 function projectSnapshotHasMeaningfulContent(project) {
+  if (project?.dataset_templates?.length || project?.template_name_draft
+    || (project?.template_draft && datasetHasUserContent(project.template_draft))) return true;
   const values = project?.form_values || {};
   if (PROJECT_FIELD_KEYS.some((key) => key !== "schemaVersion" && String(values[key] || "").trim())) return true;
   const rowHasValue = (row) => row && Object.values(row).some((value) => (
