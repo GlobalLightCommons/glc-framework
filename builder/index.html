@@ -620,7 +620,7 @@
                     Dataset record <span class="help-marker" title="Create a new dataset record for a different participant or measurement context. Within the same participant measurement context, use separate file groups for different devices, body/device locations, modalities, or file structures.">?</span>
                   </h2>
                   <p>One dataset record represents one participant dataset. Cross-reference fields use earlier pages.</p>
-                  <p>Configure one dataset first. If other participants use the same structure, save it as a template below and generate their records.</p>
+                  <p>Configure one dataset, or load a saved template. If other participants use the same structure, save your dataset as a template below and generate their records.</p>
                 </div>
               </div>
               <div class="concept-card">
@@ -655,6 +655,15 @@
                 <button type="button" class="secondary-button" id="add-dataset-record">Add dataset record</button>
               </div>
 
+              <details id="dataset-template-import-tools" class="template-tools">
+                <summary>Load a saved template (optional)</summary>
+                <p>Load a template JSON file downloaded from the Builder. It adds a reusable structure to this project; your current study, participants, devices, and dataset records are kept.</p>
+                <label>Template file (.json)
+                  <input id="dataset-template-import" type="file" accept=".json,application/json" />
+                </label>
+                <p id="dataset-template-import-status" class="field-help" role="status"></p>
+              </details>
+
               <section id="dataset-template-tools" class="template-tools" hidden>
                 <div class="subsection-heading">
                   <h3>Create datasets from a template <span class="help-marker" title="Select a saved template and one or more participants. The builder creates a linked dataset record for each selected participant. You can also leave all participants unchecked to create one unassigned dataset.">?</span></h3>
@@ -676,6 +685,7 @@
                 <div class="inline-actions template-actions">
                   <button type="button" class="secondary-button" id="create-linked-dataset">Create dataset records from template</button>
                   <button type="button" class="secondary-button" id="manage-dataset-templates" data-next-step="templates">Manage saved templates</button>
+                  <button type="button" class="secondary-button" id="download-dataset-template">Download selected template (.json)</button>
                 </div>
                 <p id="dataset-template-status" class="field-help">No templates created yet.</p>
               </section>
@@ -999,7 +1009,7 @@
               <section id="dataset-template-save-tools" class="template-tools" hidden>
                 <div class="subsection-heading">
                   <h3>Reuse this dataset for other participants (optional)</h3>
-                  <p>If other participants use the same file-group structure, save this configured dataset as a template. Dataset IDs, participant IDs, file names, and fixed collection dates/times are not copied.</p>
+                  <p>If other participants use the same file-group structure, save this configured dataset as a template. A template JSON file is downloaded for reuse here in Datasets, including in another project or browser. Dataset IDs, participant IDs, file names, and fixed collection dates/times are not copied.</p>
                 </div>
                 <div class="grid">
                   <label>
@@ -1008,8 +1018,9 @@
                   </label>
                 </div>
                 <div class="inline-actions template-actions">
-                  <button type="button" id="save-dataset-template">Save as template</button>
+                  <button type="button" id="save-dataset-template">Save and download template</button>
                   <button type="button" class="secondary-button" id="update-dataset-template">Update selected template</button>
+                  <button type="button" class="secondary-button" id="download-active-dataset-template">Download saved template (.json)</button>
                   <button type="button" class="secondary-button" id="detach-dataset-template">Detach current dataset from template</button>
                 </div>
                 <p id="dataset-template-save-status" class="field-help">Configure at least one file group before saving a template.</p>

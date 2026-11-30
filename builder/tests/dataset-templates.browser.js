@@ -49,6 +49,14 @@ async function main() {
   await fs.writeFile(path.join(seed, 'data/participants.csv'),
     'participant_internal_id,participant_age,participant_sex,participant_gender\n'
     + Array.from({length: 20}, (_, i) => `P${String(i + 1).padStart(3, '0')},34,female,woman\n`).join(''));
+  const secondSeed = path.join(output, 'second-project');
+  await fs.cp(seed, secondSeed, {recursive: true});
+  const secondStudy = structuredClone(study);
+  secondStudy[0].study_internal_id = 'CURRENT-STUDY';
+  const secondDatasets = structuredClone(datasets);
+  secondDatasets[0].dataset_crossref.dataset_crossref_study_id = 'CURRENT-STUDY';
+  await fs.writeFile(path.join(secondSeed, 'data/study.json'), JSON.stringify(secondStudy));
+  await fs.writeFile(path.join(secondSeed, 'data/datasets.json'), JSON.stringify(secondDatasets));
 
   const server = http.createServer(async (req, res) => {
     try {
@@ -105,7 +113,11 @@ async function main() {
         await page.locator('[data-step="devices"] [data-next-step="datasets"]').click();
         await check(() => state.activeStep === 'datasets', 'Devices leads directly to Datasets');
         await page.locator('#dataset-template-name').fill('Light and activity');
-        await page.locator('#save-dataset-template').click();
+        const templateFile = await download('#save-dataset-template', 'template.json');
+        const portableTemplate = JSON.parse(await fs.readFile(templateFile, 'utf8'));
+        assert.equal(portableTemplate.builder_template_version, '1.0.0');
+        assert.equal(portableTemplate.dataset.studyId, '');
+        assert(portableTemplate.dataset.fileGroups.every(group => !group.files.length));
         await check(() => state.datasetTemplates.length === 1, 'Save a configured dataset as a template');
         for (let i = 2; i <= 20; i++) await page.locator(`#dataset-template-participants input[value="P${String(i).padStart(3, '0')}"]`).check();
         await page.locator('#create-linked-dataset').click();
@@ -185,6 +197,43 @@ async function main() {
         const issues = await page.evaluate(() => validateDatasetsForExport());
         assert.deepEqual(issues, [], 'All participant-specific dataset metadata are complete');
         await download('#download-package-zip', 'package.zip');
+
+        // Load only the template into a different project, without restoring a project backup.
+        const reuseContext = await browser.newContext({viewport, acceptDownloads: true});
+        const reusePage = await reuseContext.newPage();
+        reusePage.on('pageerror', error => errors.push(error.stack));
+        reusePage.on('dialog', dialog => dialog.accept());
+        await reusePage.goto(url);
+        await reusePage.locator('[data-step-link="project"]').click();
+        await reusePage.locator('#package-folder-import').setInputFiles(secondSeed);
+        await reusePage.locator('#import-package-folder-button').click();
+        await reusePage.waitForFunction(() => fields.studyInternalId.value === 'CURRENT-STUDY' && state.participants.length === 20);
+        await reusePage.locator('[data-step-link="datasets"]').click();
+        const projectBefore = await reusePage.evaluate(() => JSON.stringify({study: fields.studyInternalId.value,
+          participants: state.participants, devices: state.devices, datasets: state.datasets}));
+        await reusePage.locator('#dataset-template-import-tools summary').click();
+        await reusePage.locator('#dataset-template-import').setInputFiles(templateFile);
+        await reusePage.waitForFunction(() => state.datasetTemplates.length === 1);
+        assert.equal(await reusePage.evaluate(() => JSON.stringify({study: fields.studyInternalId.value,
+          participants: state.participants, devices: state.devices, datasets: state.datasets})), projectBefore,
+          'Template import must keep the current study, participants, devices and datasets');
+        assert(await reusePage.evaluate(() => state.datasetTemplates[0].dataset.studyId === 'CURRENT-STUDY'));
+        await reusePage.locator('#dataset-template-participants input[value="P002"]').check();
+        await reusePage.locator('#create-linked-dataset').click();
+        assert(await reusePage.evaluate(() => state.datasets.length === 2 && state.datasets[1].participantId === 'P002'
+          && state.datasets[1].studyId === 'CURRENT-STUDY' && state.datasets[1].fileGroups.length === 2
+          && state.datasets[1].fileGroups.every(group => !group.files.length)));
+        const invalidTemplate = {name: 'Invalid', builder_template_version: '999.0.0'};
+        await reusePage.locator('#dataset-template-import').setInputFiles({name: 'invalid.json', mimeType: 'application/json',
+          buffer: Buffer.from(JSON.stringify(invalidTemplate))});
+        await reusePage.waitForFunction(() => document.querySelector('#dataset-template-import-status').textContent.includes('Could not load'));
+        assert(await reusePage.evaluate(() => state.datasetTemplates.length === 1 && state.datasets.length === 2));
+        await reusePage.locator('#dataset-template-import').setInputFiles(templateFile);
+        await reusePage.waitForFunction(() => state.datasetTemplates.length === 2);
+        assert(await reusePage.evaluate(() => state.datasetTemplates[1].name === 'Light and activity (2)'
+          && state.datasetTemplates[0].templateId !== state.datasetTemplates[1].templateId && state.datasets.length === 2));
+        await reusePage.locator('#dataset-template-tools').screenshot({path: path.join(output, `${name}-loaded-template.png`)});
+        await reuseContext.close();
 
         // A global template deletion must differ from a participant exclusion.
         await step('templates');
