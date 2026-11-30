@@ -24,6 +24,7 @@ jobs:
           node tests/schema-ui-consistency.test.js
           node tests/summary-statistics.test.js
           node tests/dataset-recording.test.js
+          node tests/recording-paths.test.js
           node tests/dataset-templates.test.js
           node tests/metadata-only.test.js
           node tests/schema-links.test.js

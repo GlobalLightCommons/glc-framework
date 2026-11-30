@@ -36,6 +36,7 @@ const createFileGroup = (name = "Primary file group") => ({
   templateGroupId: "",
   name,
   files: [],
+  filePathsArePackageRelative: false,
   columns: [],
   modalities: [],
   modalityOther: "",
@@ -202,6 +203,8 @@ const state = {
 
 const fileInput = document.querySelector("#file-input");
 const fileSummary = document.querySelector("#file-summary");
+const recordingPathsInput = document.querySelector("#recording-paths");
+const resetRecordingPathsButton = document.querySelector("#reset-recording-paths");
 const fileWarning = document.querySelector("#file-warning");
 const timezoneOptions = document.querySelector("#timezone-options");
 const variablesTable = document.querySelector("#variables-table");
@@ -368,6 +371,8 @@ let draftDirtySinceBackup = false;
 let restoringDraft = false;
 
 fileInput.addEventListener("change", handleFileSelection);
+recordingPathsInput.addEventListener("input", handleRecordingPathsInput);
+resetRecordingPathsButton.addEventListener("click", resetRecordingPaths);
 studyImport.addEventListener("change", () => handleMetadataFileSelection(studyImport, studyImportFile, studyImportSummary, "study file", "Import selected study file"));
 importStudyButton.addEventListener("click", () => {
   const file = studyImport.files?.[0];
@@ -2449,8 +2454,9 @@ function fileGroupFromSchema(fileGroup, datasetTerms, fallbackName) {
   group.temporalResolutionUnit = temporalResolution?.unit || "";
   group.instructions = fileGroup.dataset_file_instructions || "";
   group.files = Array.isArray(fileGroup.dataset_file_names)
-    ? fileGroup.dataset_file_names.map((name) => pathBasename(name))
+    ? [...fileGroup.dataset_file_names]
     : [];
+  group.filePathsArePackageRelative = true;
   group.columns = Array.isArray(fileGroup.dataset_file_variables)
     ? fileGroup.dataset_file_variables.map((variable) => variable.dataset_file_variables_name).filter(Boolean)
     : [];
@@ -3312,7 +3318,11 @@ async function handleFileSelection(event) {
     .filter((entry) => entry.columns.join("\u001f") !== first.columns.join("\u001f"))
     .map((entry) => entry.fileName);
 
-  group.files = files.map((file) => file.name);
+  const previousPaths = group.filePathsArePackageRelative ? [...group.files] : [];
+  const matchingPaths = files.map(file => previousPaths.filter(path => pathBasename(path) === file.name));
+  const preservePaths = matchingPaths.every(matches => matches.length === 1);
+  group.files = preservePaths ? matchingPaths.map(matches => matches[0]) : files.map(file => file.name);
+  group.filePathsArePackageRelative = preservePaths;
   group.columns = first.columns;
   group.delimiter = first.delimiter;
   group.headerRow = first.headerRow;
@@ -3338,6 +3348,26 @@ async function handleFileSelection(event) {
 
 function formatDelimiter(delimiter) {
   return delimiter === "\t" ? "tab" : delimiter;
+}
+
+function handleRecordingPathsInput() {
+  const group = activeGroup();
+  if (!group) return;
+  group.files = recordingPathsInput.value.split(/\r?\n/).map(path => path.trim()).filter(Boolean);
+  group.filePathsArePackageRelative = true;
+  fileSummary.textContent = `${group.files.length} file path(s) listed for this group.`;
+  renderFileGroups();
+  updatePreview();
+}
+
+function resetRecordingPaths() {
+  const group = activeGroup();
+  if (!group) return;
+  group.files = group.files.map(pathBasename);
+  group.filePathsArePackageRelative = false;
+  syncControlsFromActiveGroup();
+  renderFileGroups();
+  updatePreview();
 }
 
 function renderFileGroups() {
@@ -3386,6 +3416,7 @@ function reusableTemplateSnapshot(dataset, existingTemplate = null) {
     const reusable = cloneJson(group);
     reusable.templateGroupId = reusable.templateGroupId || createBuilderId("group");
     reusable.files = [];
+    reusable.filePathsArePackageRelative = false;
     if (reusable.datetimeSource === "collection") reusable.collectionDatetime = "";
     return reusable;
   });
@@ -3433,7 +3464,9 @@ function applyTemplateUpdateToDataset(dataset, oldTemplate, newTemplate) {
     const current = currentGroups.find((group) => group.templateGroupId === newGroup.templateGroupId);
     if (!current) return [cloneJson(newGroup)];
     const previous = oldGroups.find((group) => group.templateGroupId === newGroup.templateGroupId) || {};
-    return [propagateTemplateValue(previous, newGroup, current)];
+    const updated = propagateTemplateValue(previous, newGroup, current);
+    updated.filePathsArePackageRelative = current.filePathsArePackageRelative;
+    return [updated];
   });
   const withoutGroups = { ...dataset, fileGroups: undefined };
   const previousDefaults = { ...oldTemplate.dataset, fileGroups: undefined };
@@ -3882,8 +3915,9 @@ function syncControlsFromActiveGroup() {
   fields.datetimeTime.value = group.datetimeTime || "";
   syncDatetimeControls();
   fileInput.value = "";
+  recordingPathsInput.value = datasetFilePaths(group, activeDataset()).join("\n");
   fileSummary.textContent = group.files.length
-    ? `${group.files.length} file(s) in active group: ${group.files.join(", ")}.`
+    ? `${group.files.length} file(s). Place recordings at these package paths: ${datasetFilePaths(group, activeDataset()).join(", ")}.`
     : "No file selected for this group yet.";
   fileWarning.hidden = true;
   fileWarning.textContent = "";
@@ -4426,14 +4460,53 @@ function getVariableMetadata(group, schemaVersion) {
   });
 }
 
-function buildDatasetFile(group, schemaVersion) {
+function datasetFilePaths(group, record = {}) {
+  if (group.filePathsArePackageRelative) return [...group.files];
+  // Older browser drafts only stored basenames. Give these and newly selected
+  // files a dataset namespace rather than flattening every participant's files.
+  const namespace = encodeURIComponent(record.datasetId || record.participantId || "unassigned")
+    .replace(/\./g, "%2E");
+  return group.files.map((name) => `data/recordings/${namespace}/${pathBasename(name)}`);
+}
+
+function recordingPathIssues(datasets) {
+  const owners = new Map();
+  const issues = [];
+  datasets.forEach((record) => {
+    if (record.includeRecordings === false) return;
+    (record.fileGroups || []).forEach((group) => {
+      datasetFilePaths(group, record).forEach((path) => {
+        if (/^(?:\/|[A-Za-z][A-Za-z\d+.-]*:)/.test(path)
+          || /[\\\u0000]/.test(path) || String(path).split("/").includes("..")) {
+          issues.push(validationIssue("Datasets", `Recording path '${path}' must be relative to datapackage.json, use forward slashes, and stay inside the package (no '..').`));
+        }
+        // Resolve harmless aliases so ./ and repeated slashes cannot hide a collision.
+        const parts = [];
+        String(path).replace(/\\/g, "/").split("/").forEach((part) => {
+          if (part === "..") parts.pop();
+          else if (part && part !== ".") parts.push(part);
+        });
+        const key = parts.join("/");
+        const label = record.datasetId || record.participantId || "unnamed dataset";
+        if (owners.has(key)) {
+          issues.push(validationIssue("Datasets", `Recording path '${path}' is referenced more than once (${owners.get(key)} and ${label}). Confirm this is intentionally the same file; distinct recordings need distinct paths.`));
+        } else {
+          owners.set(key, label);
+        }
+      });
+    });
+  });
+  return issues;
+}
+
+function buildDatasetFile(group, schemaVersion, record = {}) {
   const preprocessingDesc = group.preprocessingDesc
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter(Boolean);
 
   const datasetFile = {
-    dataset_file_names: group.files.map((fileName) => `data/datasets/${fileName}`),
+    dataset_file_names: datasetFilePaths(group, record),
     dataset_file_format: group.fileFormat || "",
     dataset_file_encoding: [group.encoding || ""],
     dataset_file_timezone: group.fileTimezone || "",
@@ -4556,7 +4629,7 @@ function buildDatasetRecordDraft(record) {
       : [record.latitude || "", record.longitude || ""],
     ...(schemaVersion === "3.2.0" && record.includeRecordings === false ? {} : {
       dataset_variable_terms: getDatasetVariableTerms(fileGroups),
-      dataset_file: fileGroups.map((group) => buildDatasetFile(group, schemaVersion)),
+      dataset_file: fileGroups.map((group) => buildDatasetFile(group, schemaVersion, record)),
     }),
   };
 
@@ -4990,6 +5063,10 @@ function updatePreview() {
   syncWorkspaceMode();
   refreshStudyGroupsForDatasetOptions();
   const payload = getPreviewPayload();
+  if ((state.activeStep === "datasets" || state.activeStep === "templates")
+    && !activeGroup().filePathsArePackageRelative) {
+    recordingPathsInput.value = datasetFilePaths(activeGroup(), activeDataset()).join("\n");
+  }
   previewTitle.textContent = getPreviewTitle();
   jsonPreview.textContent = JSON.stringify(payload, null, 2);
   schedulePreviewHeightSync();
@@ -5952,7 +6029,7 @@ function validateDatasetsForExport() {
     ));
   }
 
-  return issues;
+  return [...issues, ...recordingPathIssues(datasetsWithContent)];
 }
 
 function renderExportValidationPanel() {
@@ -6593,6 +6670,7 @@ async function buildPackageZipFiles() {
         "",
         "This zip contains generated metadata files and the schema bundle referenced by datapackage.json.",
         "It does not include the original data files selected in the dataset file assistant.",
+        "Newly selected recordings use data/recordings/<dataset ID>/<filename>; imported recording paths are preserved. Copy each file to the exact path listed in data/datasets.json, retaining all subfolders.",
         "If recordings are declared in data/datasets.json, add EVERY referenced file at its declared path before validation. Missing declared files are errors, even when none are supplied.",
         "GLC encourages sharing both metadata and recording data whenever possible. Metadata-only submissions are accepted when ethical, consent-related, or legal restrictions prevent sharing the recordings.",
         "For metadata-only registry inclusion, you must explain why recordings cannot be shared in the metadata-only inclusion template. A GLC maintainer will review the explanation: https://github.com/GlobalLightCommons/glc-framework/blob/main/.github/PULL_REQUEST_TEMPLATE/metadata-only-inclusion.md",

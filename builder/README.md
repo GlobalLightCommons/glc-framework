@@ -50,6 +50,22 @@ The zip contains:
 
 The zip does not include the original data files selected in the dataset file assistant. Those files still need to be added to the exported package before running the full validator.
 
+Newly selected recordings are referenced under `data/recordings/<dataset ID>/<filename>`
+(the dataset ID is URL-encoded as one folder name). Copy the original files to
+those exported paths before validation. Identical filenames in different datasets
+therefore remain separate. Imported recording paths are preserved exactly when
+metadata are exported again, including paths directly at the package root.
+Use **Recording paths in the package** in each file group to enter custom paths,
+one per line (for example, `files/S02/light.csv`). Paths must stay inside the
+package and use forward slashes. **Use default recording paths** restores the
+dataset-specific layout. Custom paths survive saved drafts and metadata imports;
+reselecting files with matching filenames keeps their custom paths. Reusable
+templates omit these participant-specific paths.
+The builder warns when a recording path is referenced more than once; review
+whether it is intentionally a shared file or needs a distinct path. Older drafts
+that retained only filenames receive the same dataset-specific folders on export;
+already flattened paths imported from metadata require correction at the source.
+
 ## Required resources
 
 The GLC datapackage profile requires these core resources:

@@ -115,6 +115,8 @@ async function main() {
         await step('devices');
         await page.locator('[data-step="devices"] [data-next-step="datasets"]').click();
         await check(() => state.activeStep === 'datasets', 'Devices leads directly to Datasets');
+        await check(() => buildDatasetDraft()[0].dataset_file[0].dataset_file_names[0] === 'data/datasets/P001_light.csv',
+          'Imported recording paths survive export');
         await page.locator('#dataset-template-name').fill('Light and activity');
         const templateFile = await download('#save-dataset-template', 'template.json');
         const portableTemplate = JSON.parse(await fs.readFile(templateFile, 'utf8'));
@@ -134,13 +136,23 @@ async function main() {
           await page.locator('#dataset-id').fill(`DS${String(i).padStart(3, '0')}`);
           for (const [j, kind, csv] of [[0, 'light', lightCsv], [1, 'activity', activityCsv]]) {
             await page.locator('#file-groups-list .file-group-button').nth(j).click();
-            await page.locator('#file-input').setInputFiles({name: `P${String(i).padStart(3, '0')}_${kind}.csv`, mimeType: 'text/csv', buffer: Buffer.from(csv)});
+            await page.locator('#file-input').setInputFiles({name: `${kind}.csv`, mimeType: 'text/csv', buffer: Buffer.from(csv)});
             await page.waitForFunction(expected => activeGroup().files[0] === expected,
-              `P${String(i).padStart(3, '0')}_${kind}.csv`);
+              `${kind}.csv`);
           }
         }
         await page.locator('#dataset-records-list .file-group-button').nth(1).click();
         await page.locator('#file-groups-list .file-group-button').first().click();
+        assert.equal(await page.locator('#recording-paths').inputValue(), 'data/recordings/DS002/light.csv');
+        await page.locator('#recording-paths').fill('../light.csv');
+        await check(() => validateDatasetsForExport().some(issue => issue.message.includes('must be relative')),
+          'Review warns about paths outside the package');
+        await page.locator('#recording-paths').fill('files/P002/light.csv');
+        await check(() => buildDatasetDraft()[1].dataset_file[0].dataset_file_names[0] === 'files/P002/light.csv',
+          'Custom paths reach metadata export');
+        await page.locator('#reset-recording-paths').click();
+        assert.equal(await page.locator('#recording-paths').inputValue(), 'data/recordings/DS002/light.csv');
+        await page.locator('#recording-paths').fill('files/P002/light.csv');
         await page.locator('#instructions').fill('P002 local override');
         await page.locator('#dataset-records-list .file-group-button').nth(2).click();
         await page.locator('#file-groups-list .remove-file-group').nth(1).click();
@@ -153,6 +165,8 @@ async function main() {
         const backup = await download('#download-builder-project-header', 'project.json');
         await page.reload();
         await page.waitForFunction(() => state.activeStep === 'templates' && state.datasets.length === 20);
+        await check(() => buildDatasetDraft()[1].dataset_file[0].dataset_file_names[0] === 'files/P002/light.csv',
+          'Custom paths survive browser draft restoration');
         assert.equal(await page.locator('#instructions').inputValue(), 'Updated shared instructions');
         assert.equal(await page.locator('#template-editor-select').inputValue(), templateId);
         assert.equal(await page.locator('#dataset-template-name').inputValue(), 'Unfinished new template name');
@@ -167,6 +181,8 @@ async function main() {
         await restored.locator('[data-step-link="project"]').click();
         await restored.locator('#builder-project-import').setInputFiles(backup);
         await restored.waitForFunction(() => state.activeStep === 'templates' && state.datasets.length === 20);
+        assert.equal(await restored.evaluate(() => buildDatasetDraft()[1].dataset_file[0].dataset_file_names[0]),
+          'files/P002/light.csv', 'Custom paths survive portable backup restoration');
         assert.equal(await restored.locator('#instructions').inputValue(), 'Updated shared instructions');
         assert.equal(await restored.locator('#template-editor-select').inputValue(), templateId);
         await restored.locator('[data-step-link="project"]').click();
