@@ -73,7 +73,12 @@ async function main() {
       const errors = [];
       page.on('pageerror', error => errors.push(error.stack));
       page.on('dialog', dialog => dialog.accept());
-      const step = id => page.locator(`[data-step-link="${id}"]`).click();
+      const step = async id => {
+        if (id === 'templates') {
+          await page.locator('[data-step-link="datasets"]').click();
+          await page.locator('#manage-dataset-templates').click();
+        } else await page.locator(`[data-step-link="${id}"]`).click();
+      };
       const check = async (fn, message) => assert(await page.evaluate(fn), message);
       const download = async (selector, filename) => {
         const pending = page.waitForEvent('download');
@@ -86,17 +91,19 @@ async function main() {
       try {
         await page.goto(url);
         await page.waitForFunction(() => !!state.entitySchemas.dataset);
-        assert(await page.locator('[data-step-link="templates"]').isVisible());
+        assert.equal(await page.locator('[data-step-link="templates"]').count(), 0, 'Templates are not a separate workflow step');
         await step('datasets');
+        assert(!(await page.locator('#dataset-template-tools').isVisible()), 'Configure a dataset before offering template generation');
+        await page.locator('[data-step="datasets"] [data-next-step="export"]').click();
+        await check(() => state.activeStep === 'export', 'Export is reachable without templates');
         assert(await page.locator('#create-linked-dataset').isDisabled(), 'No-template state must disable generation');
         await step('project');
         await page.locator('#package-folder-import').setInputFiles(seed);
         await page.locator('#import-package-folder-button').click();
         await page.waitForFunction(() => state.participants.length === 20 && state.datasets[0].fileGroups.length === 2);
         await step('devices');
-        await page.locator('[data-next-step="templates"]').click();
-        assert(await page.locator('#template-editor-host #dataset-editor-workspace').isVisible());
-        await step('datasets');
+        await page.locator('[data-step="devices"] [data-next-step="datasets"]').click();
+        await check(() => state.activeStep === 'datasets', 'Devices leads directly to Datasets');
         await page.locator('#dataset-template-name').fill('Light and activity');
         await page.locator('#save-dataset-template').click();
         await check(() => state.datasetTemplates.length === 1, 'Save a configured dataset as a template');
@@ -152,7 +159,8 @@ async function main() {
           buffer: Buffer.from(JSON.stringify({builder_project_version: '2.0.0', datasets: [{}], dataset_templates: []}))});
         await restored.waitForFunction(() => document.querySelector('#builder-project-import-status').textContent.includes('Could not restore'));
         assert.equal(await restored.evaluate(() => state.datasets.length), 20, 'Malformed backup leaves current work intact');
-        await restored.locator('[data-step-link="templates"]').click();
+        await restored.locator('[data-step-link="datasets"]').click();
+        await restored.locator('#manage-dataset-templates').click();
         assert.equal(await restored.locator('#instructions').inputValue(), 'Updated shared instructions');
         await fresh.close();
 
@@ -192,20 +200,24 @@ async function main() {
         metadataPage.on('pageerror', error => errors.push(error.stack));
         metadataPage.on('dialog', dialog => dialog.accept());
         await metadataPage.goto(url);
-        await metadataPage.locator('[data-step-link="templates"]').click();
+        await metadataPage.locator('[data-step-link="datasets"]').click();
+        await metadataPage.locator('#dataset-id').fill('Metadata-example');
         await metadataPage.locator('#include-recordings').uncheck();
         await metadataPage.locator('#dataset-template-name').fill('Metadata only');
         await metadataPage.locator('#save-dataset-template').click();
         await metadataPage.waitForFunction(() => JSON.parse(localStorage.getItem(DRAFT_STORAGE_KEY))?.dataset_templates?.length === 1);
+        await metadataPage.locator('#manage-dataset-templates').click();
+        await metadataPage.waitForFunction(() => JSON.parse(localStorage.getItem(DRAFT_STORAGE_KEY))?.active_step === 'templates');
         await metadataPage.reload();
         await metadataPage.waitForFunction(() => state.datasetTemplates.length === 1 && state.activeStep === 'templates');
         assert.equal(await metadataPage.locator('#template-editor-select option:checked').textContent(), 'Metadata only');
         await metadataPage.locator('[data-step-link="datasets"]').click();
         await metadataPage.locator('#dataset-template-select').selectOption({label: 'Metadata only'});
         await metadataPage.locator('#create-linked-dataset').click();
-        assert(await metadataPage.evaluate(() => state.datasets.length === 1
-          && state.datasets[0].includeRecordings === false && !state.datasets[0].participantId
-          && !Object.hasOwn(buildDatasetDraft()[0], 'dataset_file')));
+        assert(await metadataPage.evaluate(() => state.datasets.length === 2
+          && state.datasets[0].datasetId === 'Metadata-example'
+          && state.datasets.every(d => d.includeRecordings === false && !d.participantId)
+          && buildDatasetDraft().every(d => !Object.hasOwn(d, 'dataset_file'))));
         await metadataContext.close();
         assert.deepEqual(errors, [], 'No browser script errors');
         results.push({viewport: name, status: 'pass', datasets: 20, file_groups: 40});
