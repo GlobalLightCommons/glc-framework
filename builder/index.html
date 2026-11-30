@@ -769,6 +769,12 @@
                 <div id="file-warning" class="file-warning" hidden></div>
               </div>
 
+              <label for="recording-paths">Recording paths in the package
+                <textarea id="recording-paths" rows="3" spellcheck="false" aria-describedby="recording-paths-help" placeholder="files/S02/light.csv"></textarea>
+              </label>
+              <p id="recording-paths-help" class="hint">Enter one path per file, relative to datapackage.json. Keep your existing folders, for example <code>files/S02/light.csv</code>. These paths describe where you will place the files; editing them does not move or include the originals in the downloaded ZIP.</p>
+              <button type="button" class="secondary-button small-button" id="reset-recording-paths">Use default recording paths</button>
+
               <div class="grid">
                 <fieldset id="file-modality-field" class="wide modality-options" hidden>
                   <legend>

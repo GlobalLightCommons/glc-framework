@@ -18,7 +18,7 @@ const context = vm.createContext({
   getStudyId: () => 'study', validationIssue: (section, message) => ({section, message}),
   isRecognizedTimeZone: () => true, isFiniteNumberValue: value => Number.isFinite(Number(value)),
 });
-['isBlank', 'normalizeBuilderSchemaVersion', 'datasetRecordFromSchema', 'buildDatasetRecordDraft', 'validateDatasetsForExport'].forEach(name => vm.runInContext(declaration(name), context));
+['isBlank', 'normalizeBuilderSchemaVersion', 'datasetRecordFromSchema', 'buildDatasetRecordDraft', 'recordingPathIssues', 'validateDatasetsForExport'].forEach(name => vm.runInContext(declaration(name), context));
 context.metadata = {
   schema_version: '3.2.0', dataset_internal_id: 'metadata-only',
   dataset_participant_associated: false,

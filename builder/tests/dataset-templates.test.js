@@ -53,12 +53,15 @@ for (const dataset of context.state.datasets) {
 }
 context.state.datasets[0].fileGroups[0].instructions = 'Local override';
 context.state.datasets[0].fileGroups[0].files = ['P1-light.csv'];
+context.state.datasets[0].fileGroups[0].filePathsArePackageRelative = true;
 assert.equal(context.state.datasets[1].fileGroups[0].files.length, 0, 'Generated records must be independent');
 run(`var previous = cloneJson(state.datasetTemplates[0]); var updated = cloneJson(previous);
   updated.dataset.fileGroups[0].instructions = 'Shared update';
   state.datasets.forEach(d => applyTemplateUpdateToDataset(d, previous, updated));`);
 assert.equal(context.state.datasets[0].fileGroups[0].instructions, 'Local override');
 assert.equal(context.state.datasets[0].fileGroups[0].files[0], 'P1-light.csv');
+assert.equal(context.state.datasets[0].fileGroups[0].filePathsArePackageRelative, true,
+  'Template updates must preserve imported-path semantics with participant files');
 assert.equal(context.state.datasets[1].fileGroups[0].instructions, 'Shared update');
 run(`var deleted = propagateTemplateValue({timestamp: {primary: true}}, {timestamp: {primary: false}}, {});`);
 assert.deepEqual(json(context.deleted), {}, 'Preserve a locally removed variable without creating undefined metadata');
@@ -91,6 +94,8 @@ run(`state.templateDraft = createDatasetRecord(); state.activeTemplateEditorId =
   state.datasetTemplates = []; state.datasets = []; restoreBuilderProject(backup);`);
 assert.equal(context.state.datasets.length, 20);
 assert.equal(context.state.templateDraft.instructions, 'Unsaved editor change');
+assert.equal(context.state.datasets[0].fileGroups[0].filePathsArePackageRelative, true,
+  'Draft backups must preserve imported-path semantics');
 assert.equal(context.state.activeTemplateEditorId, context.backup.active_template_editor_id);
 assert.equal(context.state.fileGroups, context.state.templateDraft.fileGroups);
 assert.equal(context.datasetTemplateName.value, 'Unsaved name');
