@@ -1,4 +1,4 @@
-current_schema_version: 3.1.0
+current_schema_version: 3.2.0
 
 datasets:
   - id: melidos-iztech-glc-dataset
