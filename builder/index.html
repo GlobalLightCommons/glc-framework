@@ -295,7 +295,7 @@
               <div class="existing-work-options">
                 <section class="existing-work-option">
                   <h4>Open an existing GLC package</h4>
-                  <p>Select a package folder containing separate GLC metadata files.</p>
+                  <p>Select the unzipped package folder. The builder reads the metadata locally. Recording files stay on your computer.</p>
                   <div class="file-drop compact-upload package-folder-upload">
                     <input id="package-folder-import" type="file" webkitdirectory directory multiple />
                     <p id="package-folder-import-file" class="import-file-label" hidden></p>
@@ -510,6 +510,10 @@
                 <button type="button" class="secondary-button small-button" id="remove-characteristics-import">Remove imported characteristics file</button>
               </div>
               <div class="table-builder">
+                <label id="characteristics-page-control" hidden>
+                  Characteristic rows
+                  <select id="characteristics-page"></select>
+                </label>
                 <div id="characteristics-list"></div>
                 <div class="row-actions">
                   <button type="button" class="secondary-button" id="add-characteristic">Add characteristic</button>
@@ -1182,6 +1186,6 @@
 
     <datalist id="timezone-options"></datalist>
     <script src="datetime-metadata.js"></script>
-    <script src="app.js?v=20261127-calibration-help-text"></script>
+    <script src="app.js?v=20261202-characteristics-pagination"></script>
   </body>
 </html>
