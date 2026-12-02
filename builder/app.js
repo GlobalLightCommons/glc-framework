@@ -178,6 +178,7 @@ const FALLBACK_TIME_ZONES = [
 ];
 
 const initialDataset = createDatasetRecord();
+const CHARACTERISTICS_PAGE_SIZE = 25;
 
 const state = {
   activeStep: "start",
@@ -188,6 +189,7 @@ const state = {
   contributors: [],
   participants: [createParticipant()],
   characteristics: [],
+  characteristicsPage: 0,
   devices: [createDevice()],
   datasheets: [createDatasheet()],
   datasheetImportedFiles: [],
@@ -271,6 +273,8 @@ const characteristicsImportFile = document.querySelector("#characteristics-impor
 const characteristicsImportSummary = document.querySelector("#characteristics-import-summary");
 const participantsList = document.querySelector("#participants-list");
 const characteristicsList = document.querySelector("#characteristics-list");
+const characteristicsPageControl = document.querySelector("#characteristics-page-control");
+const characteristicsPage = document.querySelector("#characteristics-page");
 const devicesImport = document.querySelector("#devices-import");
 const importDevicesButton = document.querySelector("#import-devices-button");
 const devicesImportFile = document.querySelector("#devices-import-file");
@@ -472,6 +476,10 @@ document.querySelector("#add-participant").addEventListener("click", addParticip
 document.querySelector("#clear-all-participants").addEventListener("click", () => clearAllParticipants());
 document.querySelector("#remove-participants-import").addEventListener("click", () => clearAllParticipants("Imported participants file removed. Add rows manually or import another file."));
 document.querySelector("#add-characteristic").addEventListener("click", addCharacteristic);
+characteristicsPage.addEventListener("change", () => {
+  state.characteristicsPage = Number(characteristicsPage.value);
+  renderCharacteristics();
+});
 document.querySelector("#clear-all-characteristics").addEventListener("click", () => clearAllCharacteristics());
 document.querySelector("#remove-characteristics-import").addEventListener("click", () => clearAllCharacteristics("Imported characteristics file removed. Add rows manually or import another file."));
 document.querySelector("#clear-participants-page").addEventListener("click", clearParticipantsPage);
@@ -1851,6 +1859,7 @@ async function handleCharacteristicsImport(event) {
     state.characteristics = isJsonFile(file)
       ? characteristicsFromJson(text)
       : characteristicsFromTable(text);
+    state.characteristicsPage = 0;
 
     renderCharacteristics();
     updatePreview();
@@ -2611,11 +2620,24 @@ function addParticipant() {
 }
 
 function renderCharacteristics() {
+  const total = state.characteristics.length;
+  const pageCount = Math.max(1, Math.ceil(total / CHARACTERISTICS_PAGE_SIZE));
+  state.characteristicsPage = Math.min(state.characteristicsPage, pageCount - 1);
+  const start = state.characteristicsPage * CHARACTERISTICS_PAGE_SIZE;
+  characteristicsPageControl.hidden = pageCount === 1;
+  characteristicsPage.replaceChildren(...Array.from({ length: pageCount }, (_, page) => {
+    const first = page * CHARACTERISTICS_PAGE_SIZE + 1;
+    const last = Math.min(total, first + CHARACTERISTICS_PAGE_SIZE - 1);
+    return new Option(total ? `${first}–${last} of ${total}` : "No characteristics", page);
+  }));
+  characteristicsPage.value = String(state.characteristicsPage);
   characteristicsList.innerHTML = "";
   const characteristicPrimaryKey = new Set(
     normalizeStringArray(state.entitySchemas.characteristics?.primaryKey)
   );
-  state.characteristics.forEach((characteristic, index) => {
+  const participantIds = getParticipantIds();
+  state.characteristics.slice(start, start + CHARACTERISTICS_PAGE_SIZE).forEach((characteristic, offset) => {
+    const index = start + offset;
     const row = document.createElement("div");
     row.className = "participant-card";
     const help = state.characteristicHelp || {};
@@ -2651,7 +2673,7 @@ function renderCharacteristics() {
       </div>
     `;
     const select = row.querySelector("select");
-    setSelectOptions(select, getParticipantIds(), "Select participant");
+    setSelectOptions(select, participantIds, "Select participant");
     select.value = characteristic.participantId;
     row.querySelectorAll("input, select").forEach((input) => {
       input.addEventListener("input", () => {
@@ -2674,6 +2696,7 @@ function renderCharacteristics() {
 
 function addCharacteristic() {
   state.characteristics.push(createCharacteristic());
+  state.characteristicsPage = Math.floor((state.characteristics.length - 1) / CHARACTERISTICS_PAGE_SIZE);
   renderCharacteristics();
   updateCrossrefOptions();
   updatePreview();
@@ -6056,8 +6079,8 @@ function handlePackageFolderSelection(event) {
   }
 
   const folderName = getFolderSelectionName(files);
-  showSelectedFile(packageFolderImportFile, `${folderName} (${files.length} file(s))`);
-  packageFolderImportSummary.textContent = "Folder selected. Click Import selected metadata folder to load recognized metadata files.";
+  showSelectedFile(packageFolderImportFile, `${folderName} (${files.length} files in folder)`);
+  packageFolderImportSummary.textContent = "Click Open selected package folder to load its metadata.";
   packageFolderImportSummary.className = "import-summary";
 }
 
@@ -6098,6 +6121,7 @@ async function importPackageFolder(files) {
     } else {
       state.characteristics = [];
     }
+    state.characteristicsPage = 0;
 
     if (found.devices) {
       state.devices = devicesFromJson(await found.devices.text());
@@ -6397,6 +6421,7 @@ function restoreBuilderProject(project) {
   state.contributors = cloneJson(project.contributors || []);
   state.participants = cloneJson(project.participants || [createParticipant()]);
   state.characteristics = cloneJson(project.characteristics || []);
+  state.characteristicsPage = 0;
   state.devices = cloneJson(project.devices || [createDevice()]);
   state.datasheets = cloneJson(project.datasheets || [createDatasheet()]);
   state.datasheetImportedFiles = cloneJson(project.datasheet_imported_files || []);
