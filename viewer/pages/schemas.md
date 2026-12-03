@@ -16,6 +16,14 @@ structured resources use JSON Schema. The tables below show required fields
 
 Resources marked with `*` are required.
 
+`participant_age` accepts an integer age (`35`), an inclusive integer range
+(`26-30`, including ages 26 and 30), or a one-sided inclusive range (`65-inf`,
+meaning age 65 or older). Finite ages/endpoints must be integers from 0 to 120,
+with the lower endpoint no greater than the upper endpoint. Use lowercase `inf`
+only as the upper endpoint. Preserve age bands without estimating midpoints.
+This extension requires an updated validator and builder; historical releases
+may still require an exact integer age.
+
 <a class="glc-download-button" href="{{ '/assets/downloads/glc-schemas-3.2.0.zip' | relative_url }}" download>
   Download the GLC 3.2.0 schema bundle (.zip)
 </a>
