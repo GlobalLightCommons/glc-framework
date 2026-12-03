@@ -37,3 +37,6 @@ datasets:
     name: MeLiDos MPI - Tübingen, Germany
     repo: tscnlab/melidos-mpi-glc-dataset
     branch: main
+  - name: MeLiDos Kyushu - Fukuoka, Japan
+    repo: Pan-Yuheng/melidos-kyushu-glc-dataset
+    branch: main
