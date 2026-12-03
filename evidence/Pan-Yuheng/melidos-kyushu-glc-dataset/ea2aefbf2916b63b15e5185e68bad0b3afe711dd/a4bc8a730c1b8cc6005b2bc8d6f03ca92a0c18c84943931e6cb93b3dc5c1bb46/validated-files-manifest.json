@@ -1,0 +1,1485 @@
+{
+  "schema_version": "1.0",
+  "repo": "Pan-Yuheng/melidos-kyushu-glc-dataset",
+  "commit_sha": "ea2aefbf2916b63b15e5185e68bad0b3afe711dd",
+  "generated_at_utc": "2026-12-03T02:01:49.476205+00:00",
+  "datapackage": "datapackage.json",
+  "files": [
+    {
+      "path": "data/datasets.json",
+      "source": "datapackage.resources.datasets.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3e975dbc4fe764d9aeecbac62532b2b40d7f47a5ce8241d3daef9cb4fbfe6e68",
+      "size_bytes": 1739689
+    },
+    {
+      "path": "data/device_datasheet.json",
+      "source": "datapackage.resources.device_datasheets.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fccf618787cfa4a8c95f652914774928ad7fdaf7f6ec61262b265e85aa69ee44",
+      "size_bytes": 4018
+    },
+    {
+      "path": "data/devices.json",
+      "source": "datapackage.resources.devices.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "29c4ce113ce4ea0931580cc97f06ddef7da437585bd8843a57d9898529db8e6d",
+      "size_bytes": 7702
+    },
+    {
+      "path": "data/participant_characteristics.csv",
+      "source": "datapackage.resources.participant_characteristics.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b418d0e183ceed593d6242a193cf9f56f4a479721ae821f29ba3aa2c920ebbb7",
+      "size_bytes": 6940
+    },
+    {
+      "path": "data/participants.csv",
+      "source": "datapackage.resources.participants.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "80ec06cb29ff933291ea4942d23d830ec2a3090b9d44936c9b0d55ba6f38e41e",
+      "size_bytes": 334
+    },
+    {
+      "path": "data/recordings/S02/ase.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S02.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8942a4d7d1f21f87ed0d8279796128f63480a408df516ad5a975844beba4b723",
+      "size_bytes": 356
+    },
+    {
+      "path": "data/recordings/S02/chronotype.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S02.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2aac495b734c8b4ee601b18e2fec40f6f3a1d8b2490932e8b35a7a367841879b",
+      "size_bytes": 239
+    },
+    {
+      "path": "data/recordings/S02/current_conditions.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S02.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "25812bf0b4dad9c826fef4d95132fb0641458e9f340a854d2288d6b1548fee8e",
+      "size_bytes": 4748
+    },
+    {
+      "path": "data/recordings/S02/demographics.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S02.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fbf941eb4e4086af24881fb99466f5cd22a051ca48b03681d5625fd752e29442",
+      "size_bytes": 157
+    },
+    {
+      "path": "data/recordings/S02/exercise_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S02.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "532f91a3495e71f7ea8c6a80f62d543085347e8ea1b0aabb9511de8c73aa9d5f",
+      "size_bytes": 858
+    },
+    {
+      "path": "data/recordings/S02/leba.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S02.dataset_file[6].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3f4bac9e01587c1fa79b179c58fadefb8121d10e256d602a6cabd2b51c3049bc",
+      "size_bytes": 403
+    },
+    {
+      "path": "data/recordings/S02/light.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S02.dataset_file[8].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e5583d2aa7af955853a9ea027acc23655f626f16206d41b5151ef09dbb207cfe",
+      "size_bytes": 12314876
+    },
+    {
+      "path": "data/recordings/S02/light_exposure_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S02.dataset_file[7].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7909992c809bb4b85590b30d12632c92cea86306bd243a5043cdcf988521321e",
+      "size_bytes": 37286
+    },
+    {
+      "path": "data/recordings/S02/sleep_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S02.dataset_file[9].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "322f674859b346e650a761c3dd1277cfc1eb4211d22993d9fdbcc06a3ff8ff7e",
+      "size_bytes": 1345
+    },
+    {
+      "path": "data/recordings/S02/vlsq8.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S02.dataset_file[10].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a98e6fce1306390cc0ccadd361bf02b42252116aab1272e39e011e1d5432920c",
+      "size_bytes": 153
+    },
+    {
+      "path": "data/recordings/S02/wellbeing_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S02.dataset_file[11].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3e4576ab9fae4bf4c6e997e9fe4b9637b8591a083f15dbfd736717eed44e31e0",
+      "size_bytes": 563
+    },
+    {
+      "path": "data/recordings/S03/ase.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S03.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f640f174047129817da3bb2441a76945a2346f5017089cd87347129c1f4d7349",
+      "size_bytes": 379
+    },
+    {
+      "path": "data/recordings/S03/chronotype.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S03.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "914c1226b5e0b455f23dd2af260c76f30b9ba795474e95446f63bbdb3520204b",
+      "size_bytes": 225
+    },
+    {
+      "path": "data/recordings/S03/current_conditions.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S03.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6be3a9f19f06a4a7c61c40fac5a8159117f0c25d5ec7e711ea7f7c024bbf3e6b",
+      "size_bytes": 4804
+    },
+    {
+      "path": "data/recordings/S03/demographics.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S03.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c72f99ea1609da76f3ed9c0fcff2bdbf75b76036b5fa1e94e865b34b57670294",
+      "size_bytes": 161
+    },
+    {
+      "path": "data/recordings/S03/exercise_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S03.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1a96ce43a2ec31f973bc30c601082bd0675e0c9a691eeb7c59854e7fee621744",
+      "size_bytes": 1237
+    },
+    {
+      "path": "data/recordings/S03/leba.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S03.dataset_file[6].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cae9c9d0361cfb10d2ac491e260d4fe877d38baa663a393e0b8b3e074d089180",
+      "size_bytes": 412
+    },
+    {
+      "path": "data/recordings/S03/light.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S03.dataset_file[8].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d27f761452fcd6a41d080b8b3b5018f7d14591bd03048f96523a1e76aac096cb",
+      "size_bytes": 11970234
+    },
+    {
+      "path": "data/recordings/S03/light_exposure_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S03.dataset_file[7].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5a7aa97cdb0ba6b4e35296ba64c1bd7a977029aae8179accd15db19afb07da65",
+      "size_bytes": 40991
+    },
+    {
+      "path": "data/recordings/S03/sleep_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S03.dataset_file[9].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1f450a90ec963d0cbe6cd1fb83291df08c5d0a9c789a15155a0475de70313fd6",
+      "size_bytes": 1206
+    },
+    {
+      "path": "data/recordings/S03/vlsq8.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S03.dataset_file[10].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cebe19ef52a8ebe1b4fafea0d1076c8df93304dc295010c65bdca7ce530bc144",
+      "size_bytes": 159
+    },
+    {
+      "path": "data/recordings/S03/wellbeing_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S03.dataset_file[11].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ec03c51194ec438c748f25c6dd172571fc3769b25976139befca1017220f3be8",
+      "size_bytes": 564
+    },
+    {
+      "path": "data/recordings/S04/ase.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S04.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "af3497b8056ed995da49148ee871a9223917f404fa8d3059387c27b83edd846a",
+      "size_bytes": 382
+    },
+    {
+      "path": "data/recordings/S04/chronotype.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S04.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cc91effa999fc7fa86a0faded4a0de7c27e1a0b02dc3924ee40da289aabb9707",
+      "size_bytes": 195
+    },
+    {
+      "path": "data/recordings/S04/current_conditions.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S04.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "40ed5025eb4b89cc5a481d94334b9dee643d5d94be409e67d8c4cc34d5a6e270",
+      "size_bytes": 11290
+    },
+    {
+      "path": "data/recordings/S04/demographics.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S04.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ba8b3b097366d989e1f4df4d7e9bebe9b71ae8b814ce1eb9c41651e3167b0399",
+      "size_bytes": 152
+    },
+    {
+      "path": "data/recordings/S04/exercise_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S04.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e18a59c38e32153c9bfa87f34878b3f56f62e52e09b2a5c317418bdeb91bf52c",
+      "size_bytes": 1306
+    },
+    {
+      "path": "data/recordings/S04/leba.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S04.dataset_file[6].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6a5de796a7298186e22b31988219adb444e62b40bd5075e10ec1ee75e51eb3c4",
+      "size_bytes": 404
+    },
+    {
+      "path": "data/recordings/S04/light.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S04.dataset_file[8].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1b8a726cbb8d43b46f981074b4cc674ee72904c305b40a80abf55004e964fe7b",
+      "size_bytes": 9377626
+    },
+    {
+      "path": "data/recordings/S04/light_exposure_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S04.dataset_file[7].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ea2edfef8ec28600d5161f59323c61af371c8504cef8d2dafdbf4df03dc87699",
+      "size_bytes": 54986
+    },
+    {
+      "path": "data/recordings/S04/sleep_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S04.dataset_file[9].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "de88a46aec57ae597415b5745a2688ebde9b0d3154bc9b8cc62c3f95aa078df6",
+      "size_bytes": 2782
+    },
+    {
+      "path": "data/recordings/S04/vlsq8.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S04.dataset_file[10].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "992cbdb2863ae9359d866ce6393a5fae57d0a0094aae89a017f731d78fee2c40",
+      "size_bytes": 154
+    },
+    {
+      "path": "data/recordings/S04/wellbeing_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S04.dataset_file[11].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f57a30fc7130dcd29ca1d1e8ac6daf46cd8c96e1a2f4877b2c32273c3434858e",
+      "size_bytes": 666
+    },
+    {
+      "path": "data/recordings/S05/ase.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S05.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d0b569e4b49e9de1b050414d487c9142fc1b622c3d20f80e15054a8927f8312b",
+      "size_bytes": 418
+    },
+    {
+      "path": "data/recordings/S05/chronotype.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S05.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d6da898bd561663061eb944f2dc28b3bccf9a227dcb8e90f4c1636dd7c45cf2d",
+      "size_bytes": 211
+    },
+    {
+      "path": "data/recordings/S05/current_conditions.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S05.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7d895938e046ebd9dae7917c0ad5910ee1fad18c66af69eccb7bc1f28127cf7b",
+      "size_bytes": 6635
+    },
+    {
+      "path": "data/recordings/S05/demographics.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S05.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4332acce0a041897c91a797cce47e857ef529f7d74cfd6fb8a381eea257e4c3c",
+      "size_bytes": 152
+    },
+    {
+      "path": "data/recordings/S05/exercise_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S05.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ddaf2b1cc2845bae4e611d747b39c9abd4fc0ad5423cafc16ca4118efe055694",
+      "size_bytes": 1120
+    },
+    {
+      "path": "data/recordings/S05/leba.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S05.dataset_file[6].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "77384565227d1c05959bedf83d55387c14eca4306222949e71c4c47edb68f524",
+      "size_bytes": 398
+    },
+    {
+      "path": "data/recordings/S05/light.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S05.dataset_file[8].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e27a452db698eaf42d6fdceacb34cba4f204f81d2d1ca5e13cfdf359fb28c232",
+      "size_bytes": 13977734
+    },
+    {
+      "path": "data/recordings/S05/light_exposure_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S05.dataset_file[7].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8d2805eafb503959f6d855ea9a0df6d88f8f470e43d4f201436aec65b6755edd",
+      "size_bytes": 33532
+    },
+    {
+      "path": "data/recordings/S05/sleep_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S05.dataset_file[9].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "938e382d5f44148990cf7e68eabedd0d573fb30aec20a08d4d45650ba32180ba",
+      "size_bytes": 1785
+    },
+    {
+      "path": "data/recordings/S05/vlsq8.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S05.dataset_file[10].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1ffc0ba426bfa81b893af58e280be5ba1ae6e6c4df67cacc9ccbb08e76aa9a26",
+      "size_bytes": 164
+    },
+    {
+      "path": "data/recordings/S05/wellbeing_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S05.dataset_file[11].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "343f5c07fe6741f185c51b699238f0a435b6f8b8e39f4389989efd97d68ea78c",
+      "size_bytes": 461
+    },
+    {
+      "path": "data/recordings/S06/ase.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S06.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2e36f7c597b442064da1116503379c106f855c3e1fb0853d7d6b754128e2566f",
+      "size_bytes": 394
+    },
+    {
+      "path": "data/recordings/S06/chronotype.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S06.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f7b8a3746f132f6a1d8ba933fd23384509bd21cc1889bfab83eb2f9a90dee6ec",
+      "size_bytes": 227
+    },
+    {
+      "path": "data/recordings/S06/current_conditions.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S06.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3753752b7004a84077ca7f8500f50aae9ef33b0295ddcfc70cf998c329c2b0ba",
+      "size_bytes": 6229
+    },
+    {
+      "path": "data/recordings/S06/demographics.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S06.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c684a08c77067e578713856b1d510d7c3c9796f03c21d4b07cb7ea2514e27622",
+      "size_bytes": 152
+    },
+    {
+      "path": "data/recordings/S06/exercise_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S06.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0c7496880bcf95b18d38e3450c2297d3c9e48f4e172017fabc12298537954e68",
+      "size_bytes": 1626
+    },
+    {
+      "path": "data/recordings/S06/leba.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S06.dataset_file[6].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2d09c9f597f120ecdc3f85409a2f3f3532c82d59dd878bcc42a4ea762bb2a8c9",
+      "size_bytes": 412
+    },
+    {
+      "path": "data/recordings/S06/light.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S06.dataset_file[8].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d57657f6825a871a9d5be8ae389ebe3f3c9177c616a18f265983c7fbfc226380",
+      "size_bytes": 14083915
+    },
+    {
+      "path": "data/recordings/S06/light_exposure_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S06.dataset_file[7].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3308c8244e7fdb5512ab7f32525d1a52da0a339151b5c446708884dc54a3cf07",
+      "size_bytes": 37238
+    },
+    {
+      "path": "data/recordings/S06/sleep_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S06.dataset_file[9].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "79cf6c845adb7015153eb996b0c02fe494755ea8df3c2a7ead197243d4119dd4",
+      "size_bytes": 1851
+    },
+    {
+      "path": "data/recordings/S06/vlsq8.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S06.dataset_file[10].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3ea60e3ff815c82b51dc1bd1054393ddbad69122efba439ac4d19563ac32aefc",
+      "size_bytes": 154
+    },
+    {
+      "path": "data/recordings/S06/wellbeing_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S06.dataset_file[11].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1566b06372cbc492b1adb923e041dab33306626b771a3dfeb8faf1743357ee5f",
+      "size_bytes": 462
+    },
+    {
+      "path": "data/recordings/S07/ase.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S07.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d70fd152342b2eed4dc6bf90cf967eb71798aa27cca512233a98f1a73517022b",
+      "size_bytes": 379
+    },
+    {
+      "path": "data/recordings/S07/chronotype.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S07.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a359874f79cc646bb2d08011966cc2edebeecd993e1fbb7b21aaddfc92c259ab",
+      "size_bytes": 169
+    },
+    {
+      "path": "data/recordings/S07/current_conditions.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S07.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9ed5cc5bad08c9677b73b8332e75bbf2965b0756115d56d48daef03f6b058fb8",
+      "size_bytes": 5984
+    },
+    {
+      "path": "data/recordings/S07/demographics.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S07.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b2e525c691420859c786eca8c9facb5a3a674678ecb0b77ae48a403cf25a08b9",
+      "size_bytes": 152
+    },
+    {
+      "path": "data/recordings/S07/exercise_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S07.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2d5505abcf02dc93c0dab664b0337bb31d27e67628c4127983595eb74aaef931",
+      "size_bytes": 1730
+    },
+    {
+      "path": "data/recordings/S07/leba.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S07.dataset_file[6].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6c043a2e914e1a28302a93e5c7d68fe0f579f3b58f11c32a1f413a25a67715da",
+      "size_bytes": 404
+    },
+    {
+      "path": "data/recordings/S07/light.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S07.dataset_file[8].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6aef0154547e6a980d988b9de62aa43a5300d265a0ce5f2ce692102cb9b0bbba",
+      "size_bytes": 13492068
+    },
+    {
+      "path": "data/recordings/S07/light_exposure_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S07.dataset_file[7].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "06e4dc43e2113d0133ed4063a91ccaa40afdb9e4e4851d4406d375439f89425d",
+      "size_bytes": 31792
+    },
+    {
+      "path": "data/recordings/S07/sleep_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S07.dataset_file[9].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a82a273a33f3f4cf6ae69caf3ea31ba20ee1b9ef4679783a15fb22e727284372",
+      "size_bytes": 1891
+    },
+    {
+      "path": "data/recordings/S07/vlsq8.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S07.dataset_file[10].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "773bf2d5070f742ec64477a2818bf80c4d3347bfe7f8f3c03884be93c3e3e818",
+      "size_bytes": 150
+    },
+    {
+      "path": "data/recordings/S07/wellbeing_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S07.dataset_file[11].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "86fec52281c45ede9ddc1fcc78ca1cdeaa379c46bb7f14d21d1526e1e3585bcc",
+      "size_bytes": 513
+    },
+    {
+      "path": "data/recordings/S08/ase.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S08.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e9663ff5339b9b0540375e2aefd4f2e9e5d061053a2fe7694a6feb21a5d46418",
+      "size_bytes": 373
+    },
+    {
+      "path": "data/recordings/S08/chronotype.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S08.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5ea1ef3787f50844fb32555db0af8cb33da624f8df34f6c528d15679f7107097",
+      "size_bytes": 215
+    },
+    {
+      "path": "data/recordings/S08/current_conditions.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S08.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cefbb8c35700e3d4264d860db980b99c176b14260f1d2689ac7a9b01e06edb2c",
+      "size_bytes": 6335
+    },
+    {
+      "path": "data/recordings/S08/demographics.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S08.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "babf8285b4637e52ec1717bc60a28041b9b23976ae2b6064d38ff0419ef382e7",
+      "size_bytes": 148
+    },
+    {
+      "path": "data/recordings/S08/exercise_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S08.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "112834b7d5c464aed0ba2d8e7a54d45d5246d89374b5a73b73a9bda5043435b8",
+      "size_bytes": 1030
+    },
+    {
+      "path": "data/recordings/S08/leba.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S08.dataset_file[6].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7a2c1cf914a06d5833cb278cd7388a7e3c08f480591e143150d619ca350b1e0b",
+      "size_bytes": 400
+    },
+    {
+      "path": "data/recordings/S08/light.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S08.dataset_file[8].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7eae7f0f73df6a2fb28d353b1f20cad28886e63893fb15350d1bfecb5e93e3d7",
+      "size_bytes": 12625446
+    },
+    {
+      "path": "data/recordings/S08/light_exposure_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S08.dataset_file[7].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "02684ce5d76de381a0f047d1b3e63ad712e3213749b321b09cd3ec716cd4ea81",
+      "size_bytes": 32930
+    },
+    {
+      "path": "data/recordings/S08/sleep_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S08.dataset_file[9].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4463d5de4b8c1667902909e17823280e41621296e7259e4779e4c6092b09f9ff",
+      "size_bytes": 1345
+    },
+    {
+      "path": "data/recordings/S08/vlsq8.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S08.dataset_file[10].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9e4ed095af9911867f25da4ca260924cee6b9a8cc68a58ca8a89370d7e009ac8",
+      "size_bytes": 155
+    },
+    {
+      "path": "data/recordings/S08/wellbeing_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S08.dataset_file[11].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e6e8b8c4315a10ef44958269d51a2564fd0ea3f14ab5adc0a9c919786bf44ccf",
+      "size_bytes": 360
+    },
+    {
+      "path": "data/recordings/S09/ase.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S09.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1ee12505a890816bb68778896203434e7ccf341d3ba929add8f9c45ee0bf6f01",
+      "size_bytes": 367
+    },
+    {
+      "path": "data/recordings/S09/chronotype.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S09.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c42e6d32dcd9ac34773b427096b022a0d7d62a2f1a3782dc00c6e8430602de8c",
+      "size_bytes": 181
+    },
+    {
+      "path": "data/recordings/S09/current_conditions.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S09.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "85d208c968bdbb23d1ffacdc6ba40075dec814c51de43635167c8818a1b35a41",
+      "size_bytes": 5385
+    },
+    {
+      "path": "data/recordings/S09/demographics.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S09.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "17d4abb09deb7a56e3eaab60462e885ac7acf6ce845f9c483cae9af4187cc22e",
+      "size_bytes": 148
+    },
+    {
+      "path": "data/recordings/S09/exercise_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S09.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e6ec92c2e4e2eabbc8b75ca2d760602a6a6a164f63ba6b09a194e54810fa3f1b",
+      "size_bytes": 607
+    },
+    {
+      "path": "data/recordings/S09/leba.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S09.dataset_file[6].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d18cae3c24b8f69a9008c1791cbafda7e233682370bcfe4775c6d59b4a765369",
+      "size_bytes": 414
+    },
+    {
+      "path": "data/recordings/S09/light.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S09.dataset_file[8].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "dc5c25da518a39b614a354ea1ad59531cd9b0af98c3465edc9b0d909d9344527",
+      "size_bytes": 11988515
+    },
+    {
+      "path": "data/recordings/S09/light_exposure_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S09.dataset_file[7].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6da3fffb5b5377bcdd3ee9888ae88da48472c29061a782aad2499602d6b9650c",
+      "size_bytes": 16586
+    },
+    {
+      "path": "data/recordings/S09/sleep_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S09.dataset_file[9].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fcd46c91b23c5da779edbeba902f64d22fc9c81e1e1961b2e3c70b85ffd1df7c",
+      "size_bytes": 1316
+    },
+    {
+      "path": "data/recordings/S09/vlsq8.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S09.dataset_file[10].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "90641bf577a132245f7a399c3bd8a1b10e81f51437106d2b1d1fd76763fa64ad",
+      "size_bytes": 150
+    },
+    {
+      "path": "data/recordings/S09/wellbeing_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S09.dataset_file[11].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d36db44b9fb5133a522b51163bad748b7e1392c8ac0c083c694a9d62fa734931",
+      "size_bytes": 309
+    },
+    {
+      "path": "data/recordings/S10/ase.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S10.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "25ce3458006289dbeb4d1a4910bab8db780d45254613c29b275a0fd5e8a14f32",
+      "size_bytes": 421
+    },
+    {
+      "path": "data/recordings/S10/chronotype.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S10.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4cd2e0c034c6c0ff85f61b8e00290fb0ffe0d8e24ff22fff18b52e91983738d7",
+      "size_bytes": 173
+    },
+    {
+      "path": "data/recordings/S10/current_conditions.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S10.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "074800286b7d9196ba3da42c15109234ca631bab7b1a7ed15c1b0efa57a163f3",
+      "size_bytes": 5217
+    },
+    {
+      "path": "data/recordings/S10/demographics.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S10.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "def09a354c1375a2718df2a79d8a955ac4e183dd1567b1f14e6c54f9ca20767a",
+      "size_bytes": 152
+    },
+    {
+      "path": "data/recordings/S10/exercise_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S10.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "74f560a8108e639b92cf51772e917e5836ae283ae2dee8f1853b84e126a7040e",
+      "size_bytes": 875
+    },
+    {
+      "path": "data/recordings/S10/leba.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S10.dataset_file[6].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a00a6d88d9bacc2e00dc2a8203d9915b115fbfacae8d2cf5954af0537824274c",
+      "size_bytes": 400
+    },
+    {
+      "path": "data/recordings/S10/light.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S10.dataset_file[8].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b29eb4c3d99f27af76c94b7f08af3de2d4efb2fde067a92bdc31972532ad61c9",
+      "size_bytes": 12540636
+    },
+    {
+      "path": "data/recordings/S10/light_exposure_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S10.dataset_file[7].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "14b00bdb3e346705da71131287cca7efca463e6495ac5f7d3efcb329b9e365cf",
+      "size_bytes": 29929
+    },
+    {
+      "path": "data/recordings/S10/sleep_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S10.dataset_file[9].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4ee635531112447c9a372cabd55f611f73be36e4d3cf227cbcd0a1ba1b217196",
+      "size_bytes": 1225
+    },
+    {
+      "path": "data/recordings/S10/vlsq8.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S10.dataset_file[10].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "97776b46467988a5fa7c0d76b2aca1ead7a0eae2399534ef225b742c0ba7ea86",
+      "size_bytes": 153
+    },
+    {
+      "path": "data/recordings/S10/wellbeing_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S10.dataset_file[11].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4dc1d32cbc6bddfa50d26f0259a78f5bf0bbc65b8ff62e0eaee95e3c1c0656dc",
+      "size_bytes": 411
+    },
+    {
+      "path": "data/recordings/S11/ase.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S11.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6a595edeecda7fa47b6ccaa4658ed97876728cbc67bf80e29d9b96365b462ac9",
+      "size_bytes": 400
+    },
+    {
+      "path": "data/recordings/S11/chronotype.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S11.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8e7f830dbbcc0f3363fa4f88337fca5dceadd558ccf12503332ec3c2153d71e7",
+      "size_bytes": 228
+    },
+    {
+      "path": "data/recordings/S11/current_conditions.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S11.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5b8e36745d1e0e4a81039067067ffd244b6a9b3df84a9b6d5ca0b015e60c1dd3",
+      "size_bytes": 5081
+    },
+    {
+      "path": "data/recordings/S11/demographics.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S11.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "41c8c1e1764bbd7068df04dc4e1a70d10a56e10855a25b9efd6308e87c895d53",
+      "size_bytes": 152
+    },
+    {
+      "path": "data/recordings/S11/exercise_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S11.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2fd8d782467fad2dcc8ead6b6d7b96cc7c8eb2f76422a4f0c8412d5c70fd30a3",
+      "size_bytes": 1066
+    },
+    {
+      "path": "data/recordings/S11/leba.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S11.dataset_file[6].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "24264b4ce627ceb2474e5749eef566a61d79024bf0b058ffb43671cd687cbf7e",
+      "size_bytes": 414
+    },
+    {
+      "path": "data/recordings/S11/light.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S11.dataset_file[8].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2fcd6e216d877145d4c73523eb1a36fdcb041a303a0ef65eb5709d1cbe090b0c",
+      "size_bytes": 12766959
+    },
+    {
+      "path": "data/recordings/S11/light_exposure_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S11.dataset_file[7].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9961573b2698f7a82f372606c603c9e2303631f7ee947369f22efc4e5625a80c",
+      "size_bytes": 33039
+    },
+    {
+      "path": "data/recordings/S11/sleep_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S11.dataset_file[9].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "00979559d9e9b123c07bf682a399292df57730e618c07b4796e296fdd0c83cc7",
+      "size_bytes": 1203
+    },
+    {
+      "path": "data/recordings/S11/vlsq8.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S11.dataset_file[10].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1f1831c891fb2a5f2e0cadc98344f528d74189a6133ca737d1064d222db03da0",
+      "size_bytes": 151
+    },
+    {
+      "path": "data/recordings/S11/wellbeing_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S11.dataset_file[11].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "359342ebf1f0248113936e52da081b6cdd61a5f9e53fe06c692e59cdfcb8410f",
+      "size_bytes": 462
+    },
+    {
+      "path": "data/recordings/S12/chronotype.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S12.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "04943c3f0c7823b3501997050e069d8676d5eba9fdd264f85c5af66c85cd7456",
+      "size_bytes": 179
+    },
+    {
+      "path": "data/recordings/S12/current_conditions.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S12.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9af7f86e1324b41381ff4a77eb3a6e1d3176f8495c741529792e60dfd5777b09",
+      "size_bytes": 5087
+    },
+    {
+      "path": "data/recordings/S12/demographics.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S12.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "17aca1d5df3d64121f48080a6ed82e896ef7ba00cb984f4f4be2bf38605f3ba1",
+      "size_bytes": 148
+    },
+    {
+      "path": "data/recordings/S12/exercise_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S12.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fda36b80d8ef094177f752d61563dd8b7821c33fe86ee6fd50d6c04e6d221e4f",
+      "size_bytes": 1276
+    },
+    {
+      "path": "data/recordings/S12/light.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S12.dataset_file[6].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "93935947b405e1269a8e846a7a6a8578bfd0f9ac8af1ff2a65a228e0e3fafa76",
+      "size_bytes": 12862849
+    },
+    {
+      "path": "data/recordings/S12/light_exposure_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S12.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cbccdceeb4d983fd7f8f2ed2a41027308b69f563d915971bbcd50fb437137c9b",
+      "size_bytes": 31699
+    },
+    {
+      "path": "data/recordings/S12/sleep_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S12.dataset_file[7].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "172d03b54593f63637ab9cedf5fbe7224462723f21964d619b984614083dc9ca",
+      "size_bytes": 1272
+    },
+    {
+      "path": "data/recordings/S12/wellbeing_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S12.dataset_file[8].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ebb3636125aac54a33afd2d864800ce8c28e2b0f2dd26fe543e101aac8e290e1",
+      "size_bytes": 461
+    },
+    {
+      "path": "data/recordings/S14/ase.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S14.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ecbfef4115823b20db4e627715e8e27b554f99dc9e640d1c576abc50d8373f91",
+      "size_bytes": 409
+    },
+    {
+      "path": "data/recordings/S14/chronotype.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S14.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3ebc25ec52ad7bd94912e0f1730a08ab746ee68668e75849ae9a33dc1ff3d740",
+      "size_bytes": 101
+    },
+    {
+      "path": "data/recordings/S14/current_conditions.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S14.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2cfa9eafb9aab63f80956f0a2217d07b132a88dc2bd701d04ad9ea3828f745b8",
+      "size_bytes": 6443
+    },
+    {
+      "path": "data/recordings/S14/demographics.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S14.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "31bfdd4ce8966f54ef48ec1851bde3012956e2060c3dabbad4cbfddc05a01da3",
+      "size_bytes": 161
+    },
+    {
+      "path": "data/recordings/S14/exercise_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S14.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d18ad5770f010596177b84111bd578b2521d6231bbed3a43cab3728ea024346c",
+      "size_bytes": 1798
+    },
+    {
+      "path": "data/recordings/S14/leba.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S14.dataset_file[6].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6f5ef8705294eb367bbebac0b3c5faf079c19ea5d89689d75f9135f9c7a00a3c",
+      "size_bytes": 409
+    },
+    {
+      "path": "data/recordings/S14/light.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S14.dataset_file[8].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "19cc3c8210830b42d7a2afd68c98eddfb83a4fa9fad4aef04f8907041b3f422d",
+      "size_bytes": 12314856
+    },
+    {
+      "path": "data/recordings/S14/light_exposure_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S14.dataset_file[7].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e0b93e3a24cee8fa185da626dc2e37e7586b6daae73fb62fcb01e2200fbcf909",
+      "size_bytes": 41738
+    },
+    {
+      "path": "data/recordings/S14/sleep_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S14.dataset_file[9].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "50592cdb3330db6c2288ba9ff861f0e77a6d8a012d1b48887aac5195e74e67cd",
+      "size_bytes": 1361
+    },
+    {
+      "path": "data/recordings/S14/vlsq8.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S14.dataset_file[10].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f1580c15e5208d03bd092614bf774122b6f048ec7023606cc9da14195608b63d",
+      "size_bytes": 159
+    },
+    {
+      "path": "data/recordings/S14/wellbeing_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S14.dataset_file[11].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "df87ef6d8318a18ae7d9117cdebf650e238cb004fc95004506ba2e1f72db10a9",
+      "size_bytes": 564
+    },
+    {
+      "path": "data/recordings/S15/ase.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S15.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a7cfed9711a4a9f880294e92322eefa533b750a1b19a51f8436d31f759816a1a",
+      "size_bytes": 341
+    },
+    {
+      "path": "data/recordings/S15/chronotype.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S15.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "dca05771af32dd1c0595edaa1c4f7dcc9576810b209339ac52ad5bc40264e313",
+      "size_bytes": 181
+    },
+    {
+      "path": "data/recordings/S15/current_conditions.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S15.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a01fba4be1b563d01d60309bbcba1c91d995005ffec791ff9c5beefafd7226aa",
+      "size_bytes": 6041
+    },
+    {
+      "path": "data/recordings/S15/demographics.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S15.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "19062fbcbe4c46781f697a6fd4c210fd400d9e5593f50b1f59a3f961694c8bde",
+      "size_bytes": 157
+    },
+    {
+      "path": "data/recordings/S15/exercise_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S15.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "72a233ecdd00e6f36b5b4c99d4a192bbda3be47cf6b27ed4b592a6d0ec49204a",
+      "size_bytes": 1214
+    },
+    {
+      "path": "data/recordings/S15/leba.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S15.dataset_file[6].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f859b2b9d92310e685eb2c4499f93af8ce635d43f39b59f87d193185ee10305f",
+      "size_bytes": 426
+    },
+    {
+      "path": "data/recordings/S15/light.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S15.dataset_file[8].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6375aad1fdb5bc0273c2ed98448aa189732858b46a432ace8401696e4fbe7dc9",
+      "size_bytes": 8508783
+    },
+    {
+      "path": "data/recordings/S15/light_exposure_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S15.dataset_file[7].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1f4a1ee547258de848f9eea8c5029bcca16ac6ad168a5fcbd9a27d022fa585fc",
+      "size_bytes": 32375
+    },
+    {
+      "path": "data/recordings/S15/sleep_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S15.dataset_file[9].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0ef96c97fcc613250115ccf9b64aba34a4b42bb767104efac1e8797f1dd32cc7",
+      "size_bytes": 1410
+    },
+    {
+      "path": "data/recordings/S15/vlsq8.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S15.dataset_file[10].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8ad1abc5c65001785fc4723c5473f25816ed2145e23b01bef65630b7aaf46583",
+      "size_bytes": 172
+    },
+    {
+      "path": "data/recordings/S15/wellbeing_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S15.dataset_file[11].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "daa43b8875def805899f447278698366f2212f28df8b7a49fab8690284020f6b",
+      "size_bytes": 462
+    },
+    {
+      "path": "data/recordings/S16/ase.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S16.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "977b903981b40c750b6f723566c1568363fb1f4a7052cab000c9cf4f07729e7b",
+      "size_bytes": 364
+    },
+    {
+      "path": "data/recordings/S16/chronotype.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S16.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e2367d6d321fcaee37d2e994ad7002b11c3eaf8b45b027e40d12087a74925028",
+      "size_bytes": 198
+    },
+    {
+      "path": "data/recordings/S16/current_conditions.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S16.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d8e53f6badfaab55dd99039aaf2acd381f9be1ff358dbd697c61eebee13053ed",
+      "size_bytes": 4936
+    },
+    {
+      "path": "data/recordings/S16/demographics.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S16.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cf3c2587daa7d03a85e4aec86f9996551d2e24c15dfaed274fb0ca371216d813",
+      "size_bytes": 161
+    },
+    {
+      "path": "data/recordings/S16/exercise_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S16.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "67cf456cee5a695603a65f03a7eab76a13a81fb3317135d449a8044a4135414f",
+      "size_bytes": 1094
+    },
+    {
+      "path": "data/recordings/S16/leba.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S16.dataset_file[6].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0e72d3da992c20ead02dc47d0f9d3f98429362b05b543a85b5bdc6d8b2a5f69d",
+      "size_bytes": 403
+    },
+    {
+      "path": "data/recordings/S16/light.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S16.dataset_file[8].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4998fae16a4fcdaedcbdff738ee32fde39337c3e1e149ec007235bcabd4a2c43",
+      "size_bytes": 12353914
+    },
+    {
+      "path": "data/recordings/S16/light_exposure_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S16.dataset_file[7].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0ce18ae995badd3dad3e8b5481775abab7994e39a573afb3dbd01868ee174f8f",
+      "size_bytes": 28167
+    },
+    {
+      "path": "data/recordings/S16/sleep_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S16.dataset_file[9].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6696ec0de19f61982858d471daf2c74d0af765f605e1593acfe20c655edb8f9f",
+      "size_bytes": 755
+    },
+    {
+      "path": "data/recordings/S16/vlsq8.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S16.dataset_file[10].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5633a87242591dd27edab26be36462ea33bdc8455be94f645cafe6f57d5a981d",
+      "size_bytes": 152
+    },
+    {
+      "path": "data/recordings/S16/wellbeing_diary.csv",
+      "source": "datasets.MELIDOS_JAPAN_2025_S16.dataset_file[11].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b8de47c9eb91c6f08d51dd99eda9787e362de16bf024770d9b233f5f8e1e1f32",
+      "size_bytes": 461
+    },
+    {
+      "path": "data/study.json",
+      "source": "datapackage.resources.study.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f65a5ddfffd6e9e39c49a504f7732d57a24f5701c9c5c813bdcae98c8b11778e",
+      "size_bytes": 4219
+    },
+    {
+      "path": "datapackage.json",
+      "source": "datapackage",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3b2a2073487f3bf31aef278a25dd2e7e762bca04a354a97e5ee9af153d49c82d",
+      "size_bytes": 1561
+    },
+    {
+      "path": "schemas/3.2.0/dataset.schema.json",
+      "source": "datapackage.resources.datasets.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8642a0fc43b85a5ad497042ced36c60fdbacf0f219fdce96d85790987695cd05",
+      "size_bytes": 48868
+    },
+    {
+      "path": "schemas/3.2.0/device.schema.json",
+      "source": "datapackage.resources.devices.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4122efa560aa8a97e1a11a4d042618c8650e8ae8b955300f16ba867911b7540d",
+      "size_bytes": 4411
+    },
+    {
+      "path": "schemas/3.2.0/device_datasheet.schema.json",
+      "source": "datapackage.resources.device_datasheets.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a515fbdeddc60928f59d67d419bb3e861679297ac26f1484354847ced8bc96c2",
+      "size_bytes": 13178
+    },
+    {
+      "path": "schemas/3.2.0/participant_characteristics.schema.json",
+      "source": "datapackage.resources.participant_characteristics.schema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5430d8006efc6c45dfc17c5745fb2d934508c663f1684a1a34dfeebb43413e54",
+      "size_bytes": 1469
+    },
+    {
+      "path": "schemas/3.2.0/participants.schema.json",
+      "source": "datapackage.resources.participants.schema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "780e9fa9b096e1139df1a08114c7c7e7a12cf954292b0dc2d129462a2d0df302",
+      "size_bytes": 1091
+    },
+    {
+      "path": "schemas/3.2.0/study.schema.json",
+      "source": "datapackage.resources.study.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8bda0f6b2ae065721797b0082385224788561aa5a0e438f045dc15ab1e2c93e0",
+      "size_bytes": 9818
+    }
+  ]
+}
