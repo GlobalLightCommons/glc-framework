@@ -110,7 +110,7 @@ Registry automation should verify the attested `validation-report` artifact for 
 The workflow uses:
 
 ```text
-ghcr.io/tscnlab/glc-validator:0.5.2
+ghcr.io/globallightcommons/glc-validator:0.7.1
 ```
 
 For local validation without GitHub Actions, run the same container from the repository that contains `datapackage.json`:
@@ -119,7 +119,7 @@ For local validation without GitHub Actions, run the same container from the rep
 docker run --rm \
   -v "$PWD":/data \
   -w /data \
-  ghcr.io/tscnlab/glc-validator:0.5.2 \
+  ghcr.io/globallightcommons/glc-validator:0.7.1 \
   datapackage.json
 ```
 
@@ -198,9 +198,9 @@ only `coverage.recordings: pass` establishes successful recording checks.
 Declared sampling intervals, usable duration and summary statistics are not
 recalculated or compared with recording contents.
 
-The deployed reusable workflow remains pinned to the existing image until
-0.7.0 is published and its digest is reviewed and updated. Build the local
-container to exercise these changes before publication.
+Use `GlobalLightCommons/glc-framework/.github/workflows/validate.yml@validator-v0.7.1`
+for the reusable workflow with participant age-range support. The workflow pins
+the published validator 0.7.1 image by its immutable digest.
 
 ## Configuration
 
