@@ -2583,7 +2583,7 @@ function renderParticipants() {
           <input value="${escapeHtml(participant.id)}" data-field="id" placeholder="P001" title="${escapeHtml(idHelp)}" />
         </label>
         <label title="${escapeHtml(ageHelp)}">Age ${ageRequired ? '<span class="required">*</span>' : ""} ${helpMarker(ageHelp)}
-          <input value="${escapeHtml(participant.age)}" data-field="age" type="number" min="0" max="120" step="1" placeholder="35" title="${escapeHtml(ageHelp)}" />
+          <input value="${escapeHtml(participant.age)}" data-field="age" type="text" placeholder="35, 26-30, or 65-inf" title="${escapeHtml(ageHelp)}" />
         </label>
         <label title="${escapeHtml(sexHelp)}">Sex ${helpMarker(sexHelp)}
           <input value="${escapeHtml(participant.sex)}" data-field="sex" placeholder="female" title="${escapeHtml(sexHelp)}" />
@@ -4798,7 +4798,7 @@ function buildParticipantsRows() {
     .filter((entry) => entry.id || entry.age || entry.sex || entry.gender)
     .map((entry) => ({
       participant_internal_id: entry.id,
-      participant_age: entry.age === "" ? "" : Number(entry.age),
+      participant_age: entry.age === "" ? "" : String(entry.age).includes("-") ? String(entry.age).trim() : Number(entry.age),
       participant_sex: entry.sex,
       participant_gender: entry.gender,
     }));
@@ -5537,6 +5537,16 @@ function validateStudyForExport() {
   return issues;
 }
 
+function isValidParticipantAge(value) {
+  const match = String(value ?? "").trim().match(/^([0-9]+)(?:\s*-\s*([0-9]+|inf))?$/);
+  if (!match) return false;
+  const lower = Number(match[1]);
+  if (!Number.isInteger(lower) || lower < 0 || lower > 120) return false;
+  if (match[2] === undefined || match[2] === "inf") return true;
+  const upper = Number(match[2]);
+  return Number.isInteger(upper) && upper >= lower && upper <= 120;
+}
+
 function validateParticipantsForExport() {
   const issues = [];
   const participantIds = new Set();
@@ -5554,8 +5564,8 @@ function validateParticipantsForExport() {
     }
     if (isBlank(participant.age)) {
       issues.push(validationIssue("Participants", `Participant ${label}: age is missing.`));
-    } else if (!Number.isInteger(Number(participant.age)) || Number(participant.age) < 0 || Number(participant.age) > 120) {
-      issues.push(validationIssue("Participants", `Participant ${label}: age must be an integer from 0 to 120.`));
+    } else if (!isValidParticipantAge(participant.age)) {
+      issues.push(validationIssue("Participants", `Participant ${label}: age must be an integer (35), an inclusive integer range (26-30), or an inclusive lower bound (65-inf means age 65 or older). Finite ages/endpoints must be from 0 to 120, with lower no greater than upper.`));
     }
     if (!isBlank(participant.id)) {
       if (participantIds.has(participant.id)) {
