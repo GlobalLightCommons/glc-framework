@@ -21,8 +21,8 @@ Resources marked with `*` are required.
 meaning age 65 or older). Finite ages/endpoints must be integers from 0 to 120,
 with the lower endpoint no greater than the upper endpoint. Use lowercase `inf`
 only as the upper endpoint. Preserve age bands without estimating midpoints.
-This extension requires an updated validator and builder; historical releases
-may still require an exact integer age.
+Use validator 0.7.1 or later for packages containing age ranges.
+[Get the 0.7.1 validation workflow]({{ '/validate/#workflow' | relative_url }}).
 
 <a class="glc-download-button" href="{{ '/assets/downloads/glc-schemas-3.2.0.zip' | relative_url }}" download>
   Download the GLC 3.2.0 schema bundle (.zip)

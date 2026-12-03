@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      VALIDATOR_IMAGE_TAG: ghcr.io/globallightcommons/glc-validator@sha256:c406ff18d840f13f193f468479430614a334c08edb65c27fb97dcc82403a6202
+      VALIDATOR_IMAGE_TAG: ghcr.io/globallightcommons/glc-validator@sha256:e92f7c0c71051324e595c83ff334afae8bca23f1848794424c18f01ca1038643
 
     steps:
       - name: Checkout dataset repository
