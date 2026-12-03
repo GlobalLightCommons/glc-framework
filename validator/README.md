@@ -142,6 +142,20 @@ For 3.1.0 and 3.2.0, an explicitly declared additional tabular or JSON entity re
 must supply its applicable schema; omission is a metadata error. Unlisted
 repository files are not package resources and are not scanned for validation.
 
+## Participant ages (schema 3.2.0; validator 0.7.1)
+
+Validator 0.7.1 accepts `participant_age` in schema 3.2.0 as an integer age (`35`),
+an inclusive integer range (`26-30`, including both endpoints), or an inclusive
+lower bound (`65-inf`, meaning age 65 or older). Use an ASCII hyphen and lowercase
+`inf` only as the upper endpoint. Spaces around the hyphen are accepted.
+Finite ages/endpoints must be between 0 and 120, and the lower endpoint must not
+exceed the upper endpoint. Age is still required. Preserve released age bands;
+do not estimate an exact age from their midpoint. CSV ages are represented by a
+Table Schema string so exact ages and ranges can coexist; the validator also
+checks numeric bounds and range ordering. Earlier schema versions retain their
+integer-only age requirement. This extension requires the updated validator;
+previously published validator binaries do not acquire it automatically.
+
 ## Device calibration (schema 3.2.0; validator 0.7.0)
 
 `device_calibration_date` is required and accepts a valid `YYYY-MM-DD` date or

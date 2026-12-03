@@ -350,6 +350,39 @@ def validate_against_json_schema(data, schema_path, resource_label):
 # ----------------------------
 # Cross-resource checks
 # ----------------------------
+def validate_participant_ages(participant_table, schema_version):
+    """Validate inclusive age bands without replacing them with point estimates."""
+    if schema_version != "3.2.0":
+        return []
+    errors = []
+    for row_number, row in enumerate(participant_table.dicts(), start=1):
+        value = row.get("participant_age")
+        text = "" if value is None else str(value).strip()
+        # Missing ages are reported by the canonical required constraint.
+        if not text:
+            continue
+        match = re.fullmatch(r"([0-9]+)(?:\s*-\s*([0-9]+|inf))?", text)
+        valid = bool(match)
+        if match:
+            try:
+                lower = int(match.group(1))
+                upper = match.group(2)
+                valid = 0 <= lower <= 120
+                if upper is not None and upper != "inf":
+                    valid = valid and lower <= int(upper) <= 120
+            except ValueError:
+                valid = False
+        if not valid:
+            errors.append({
+                "message": (f"[participants row {row_number}] Invalid participant_age {text!r}: "
+                            "use an integer age (35), an inclusive integer range (26-30), "
+                            "or an inclusive lower bound (65-inf, meaning age 65 or older). "
+                            "Finite ages/endpoints must be between 0 and 120; lower must not exceed upper."),
+                "path": ["participant_age"],
+            })
+    return errors
+
+
 def validate_dataset_participant_ids(dataset_rows, participant_table):
     valid_ids = set(participant_table.cut("participant_internal_id").values("participant_internal_id"))
     errors = []
@@ -2450,6 +2483,7 @@ def validate_crossrefs(datapackage_path: str):
             # Load some objects for cross-resource checks if available
             if participants_res and resource_data_file_exists(participants_res, base_path):
                 participants_table = participants_res.to_petl()
+                errors += validate_participant_ages(participants_table, schema_version)
 
             if characteristics_res and resource_data_file_exists(characteristics_res, base_path):
                 # Only meaningful if tabular and exists; if missing, stays None
