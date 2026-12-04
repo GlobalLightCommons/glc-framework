@@ -40,3 +40,7 @@ datasets:
   - name: MeLiDos Kyushu - Fukuoka, Japan
     repo: Pan-Yuheng/melidos-kyushu-glc-dataset
     branch: main
+  - id: UK_Wearable_Light_Dataset
+    name: Spectrawear UoM - Manchester, UK
+    repo: altugdidikoglu/UK_Wearable_Light_Dataset
+    branch: glc-package
