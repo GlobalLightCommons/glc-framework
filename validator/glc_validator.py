@@ -17,6 +17,7 @@ from urllib.parse import urlparse, unquote
 from collections import Counter
 from difflib import get_close_matches
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+import temporal
 
 
 # ----------------------------
@@ -299,7 +300,7 @@ def validate_against_json_schema(data, schema_path, resource_label):
     validator_cls.check_schema(schema)
     validator = validator_cls(
         schema, registry=registry,
-        format_checker=FormatChecker() if schema.get("version") == "3.2.0"
+        format_checker=FormatChecker() if schema.get("version") in {"3.2.0", "4.0.0"}
         and os.path.basename(schema_path) == "device.schema.json" else None,
     )
 
@@ -352,7 +353,7 @@ def validate_against_json_schema(data, schema_path, resource_label):
 # ----------------------------
 def validate_participant_ages(participant_table, schema_version):
     """Validate inclusive age bands without replacing them with point estimates."""
-    if schema_version != "3.2.0":
+    if schema_version not in {"3.2.0", "4.0.0"}:
         return []
     errors = []
     for row_number, row in enumerate(participant_table.dicts(), start=1):
@@ -440,7 +441,7 @@ def warn_unreferenced_participant_ids(dataset_rows, participant_table):
 
 def validate_dataset_timezones(dataset_rows, schema_version):
     """Validate schema 3 dataset and file-group timezone values against the IANA database."""
-    if schema_version not in SCHEMA_3_VERSIONS:
+    if schema_version not in MODERN_SCHEMA_VERSIONS:
         return []
 
     try:
@@ -452,6 +453,9 @@ def validate_dataset_timezones(dataset_rows, schema_version):
                 "path": ["schema_version"],
             }
         ]
+
+    if schema_version == "4.0.0":
+        return temporal.validate_metadata(dataset_rows)
 
     errors = []
     rows = dataset_rows if isinstance(dataset_rows, list) else [dataset_rows]
@@ -506,7 +510,7 @@ def validate_dataset_device_ids(dataset_rows, device_rows):
     for i, row in enumerate(dataset_rows, start=1):
         dataset_id, _ = extract_nested_value_with_trace(row, ["dataset_internal_id"])
         file_groups = row.get("dataset_file") if isinstance(row, dict) else None
-        uses_file_group_device_ids = str(row.get("schema_version", "")).startswith("3.") or (
+        uses_file_group_device_ids = str(row.get("schema_version", "")).startswith(("3.", "4.")) or (
             isinstance(file_groups, list) and any(
                 isinstance(group, dict) and "dataset_file_crossref_device_id" in group
                 for group in file_groups
@@ -783,7 +787,7 @@ def validate_primary_variables_subset(dataset_rows, warnings=None):
 
             requires_primary_variables = (
                 file_role == "primary"
-                if schema_version in SCHEMA_3_VERSIONS
+                if schema_version in MODERN_SCHEMA_VERSIONS
                 else is_auxiliary is False
             )
             if requires_primary_variables and len(primary_variables) == 0:
@@ -793,7 +797,7 @@ def validate_primary_variables_subset(dataset_rows, warnings=None):
                             f"[dataset {dataset_label} file {j+1}] primary_variables is required and must be non-empty "
                             + (
                                 "when dataset_file_role is primary"
-                                if schema_version in SCHEMA_3_VERSIONS
+                                if schema_version in MODERN_SCHEMA_VERSIONS
                                 else "when dataset_file_auxiliary is false"
                             )
                         ),
@@ -803,7 +807,7 @@ def validate_primary_variables_subset(dataset_rows, warnings=None):
                 continue
 
             if (
-                schema_version not in SCHEMA_3_VERSIONS
+                schema_version not in MODERN_SCHEMA_VERSIONS
                 and is_auxiliary is True
                 and "primary_variables" in file_obj
                 and len(primary_variables) > 0
@@ -1437,7 +1441,7 @@ def value_matches_declared_type(value, variable_type, factor_values=None):
     return False
 
 
-def validate_recording_metadata(dataset_rows):
+def validate_recording_metadata(dataset_rows, schema_version=None):
     """Checks about recording declarations that do not require recording bytes."""
     errors = []
     rows = dataset_rows if isinstance(dataset_rows, list) else [dataset_rows]
@@ -1464,7 +1468,7 @@ def validate_recording_metadata(dataset_rows):
                         "path": prefix + ["dataset_file_variables", variable_index, "dataset_file_variables_factor_levels"],
                     })
             datetime_metadata = group.get("dataset_file_datetime", {})
-            if isinstance(datetime_metadata, dict) and datetime_metadata.get("dataset_file_datetime_source") == "collection":
+            if schema_version != "4.0.0" and isinstance(datetime_metadata, dict) and datetime_metadata.get("dataset_file_datetime_source") == "collection":
                 _, parse_errors, _, config_errors = parse_collection_timestamp(datetime_metadata)
                 if parse_errors or config_errors:
                     errors.append({
@@ -1618,7 +1622,7 @@ def write_validation_html(report, manifest, output_path):
 
 
 def validate_declared_column_values(
-    data_rows, declared_variables, available_columns, file_name, label, variable_path, warnings
+    data_rows, declared_variables, available_columns, file_name, label, variable_path, warnings, skip_types=()
 ):
     errors = []
     for variable_index, variable in enumerate(declared_variables):
@@ -1626,6 +1630,8 @@ def validate_declared_column_values(
             continue
         column_name = variable.get("dataset_file_variables_name")
         variable_type = variable.get("dataset_file_variables_type")
+        if variable_type in skip_types:
+            continue
         if not isinstance(column_name, str) or not column_name or not variable_type:
             continue
         if column_name not in available_columns:
@@ -1854,7 +1860,7 @@ def validate_dataset_file_content(dataset_rows, package: Package, base_path: str
                         }
                     )
 
-                if schema_version in SCHEMA_3_VERSIONS:
+                if schema_version in MODERN_SCHEMA_VERSIONS:
                     errors += validate_declared_column_values(
                         data_rows,
                         declared_vars,
@@ -1863,10 +1869,18 @@ def validate_dataset_file_content(dataset_rows, package: Package, base_path: str
                         label,
                         ["dataset_file", j, "dataset_file_variables"],
                         warnings,
+                        skip_types=temporal.TYPES if schema_version == "4.0.0" else (),
                     )
 
+                if schema_version == "4.0.0":
+                    errors += temporal.validate_values(data_rows, declared_vars, headers,
+                        f"{label} File '{file_name}'", ["dataset_file", j, "dataset_file_variables"], warnings)
+                    if outcome is not None:
+                        outcome["outcome"] = "fail" if len(errors) > error_start else "pass"
+                    continue
+
                 # Datetime metadata checks
-                uses_file_group_datetime = schema_version in SCHEMA_3_VERSIONS
+                uses_file_group_datetime = schema_version in MODERN_SCHEMA_VERSIONS
                 dt_meta = (
                     file_obj.get("dataset_file_datetime", {})
                     if uses_file_group_datetime
@@ -1931,7 +1945,7 @@ def validate_dataset_file_content(dataset_rows, package: Package, base_path: str
 
                 # Legacy wearable-vs-auxiliary heuristic. Schema 3 role does not imply modality.
                 reg = regularity_ratio(timestamps)
-                if schema_version not in SCHEMA_3_VERSIONS and is_aux is False:
+                if schema_version not in MODERN_SCHEMA_VERSIONS and is_aux is False:
                     if len(data_rows) < 2:
                         warnings.append(
                             {
@@ -1949,7 +1963,7 @@ def validate_dataset_file_content(dataset_rows, package: Package, base_path: str
                                 "path": ["dataset_file", j],
                             }
                         )
-                elif schema_version not in SCHEMA_3_VERSIONS and is_aux is True:
+                elif schema_version not in MODERN_SCHEMA_VERSIONS and is_aux is True:
                     if reg is not None and reg >= 0.9 and len(timestamps) >= 20:
                         warnings.append(
                             {
@@ -1972,7 +1986,8 @@ def validate_dataset_file_content(dataset_rows, package: Package, base_path: str
 VALIDATOR_ROOT = Path(__file__).parent.resolve()
 CANONICAL_SCHEMAS_DIR = VALIDATOR_ROOT / "schemas"
 SCHEMA_3_VERSIONS = {"3.0.0", "3.0.1", "3.0.2", "3.1.0", "3.2.0"}
-SUPPORTED_SCHEMA_VERSIONS = {"1.0.0", "2.0.0"} | SCHEMA_3_VERSIONS
+MODERN_SCHEMA_VERSIONS = SCHEMA_3_VERSIONS | {"4.0.0"}
+SUPPORTED_SCHEMA_VERSIONS = {"1.0.0", "2.0.0"} | MODERN_SCHEMA_VERSIONS
 
 CORE_JSON_RESOURCES = {"study", "datasets", "devices", "device_datasheets"}
 CORE_TABULAR_RESOURCES = {"participants", "participant_characteristics"}
@@ -2005,7 +2020,7 @@ def get_core_tabular_schema_path(resource_name: str, schema_version: str) -> Pat
 def get_profile_path(schema_version: str) -> Path:
     profile_filename = (
         "glc-dp-profile.json"
-        if schema_version in SCHEMA_3_VERSIONS
+        if schema_version in MODERN_SCHEMA_VERSIONS
         else "gleam-dp-profile.json"
     )
     return get_versioned_schema_dir(schema_version) / profile_filename
@@ -2104,7 +2119,7 @@ def validate_crossrefs(datapackage_path: str):
         if schema_version:
             profile_filename = (
                 "glc-dp-profile.json"
-                if schema_version in SCHEMA_3_VERSIONS
+                if schema_version in MODERN_SCHEMA_VERSIONS
                 else "gleam-dp-profile.json"
             )
             allowed_profiles.add(f"schemas/{schema_version}/{profile_filename}")
@@ -2262,10 +2277,10 @@ def validate_crossrefs(datapackage_path: str):
                         }
                     )
                 else:
-                    (errors if schema_version in {"3.1.0", "3.2.0"} else warnings).append(
+                    (errors if schema_version in {"3.1.0", "3.2.0", "4.0.0"} else warnings).append(
                         {
                             "message": (f"[{name}] Missing required schema for declared additional tabular resource"
-                                        if schema_version in {"3.1.0", "3.2.0"} else
+                                        if schema_version in {"3.1.0", "3.2.0", "4.0.0"} else
                                         f"[{name}] No Table Schema declared; additional tabular resource not validated"),
                             "path": ["resources", name],
                         }
@@ -2336,10 +2351,10 @@ def validate_crossrefs(datapackage_path: str):
                             }
                         )
                     else:
-                        (errors if schema_version in {"3.1.0", "3.2.0"} else warnings).append(
+                        (errors if schema_version in {"3.1.0", "3.2.0", "4.0.0"} else warnings).append(
                             {
                                 "message": (f"[{name}] Missing required jsonSchema for declared additional JSON resource"
-                                            if schema_version in {"3.1.0", "3.2.0"} else
+                                            if schema_version in {"3.1.0", "3.2.0", "4.0.0"} else
                                             f"[{name}] No JSON Schema declared; additional JSON resource not validated"),
                                 "path": ["resources", name],
                             }
@@ -2501,7 +2516,7 @@ def validate_crossrefs(datapackage_path: str):
         # ----------------------------
         # Phase 2: Cross-resource validations (only if inputs exist)
         # ----------------------------
-        if devices_data is not None and schema_version == "3.2.0":
+        if devices_data is not None and schema_version in {"3.2.0", "4.0.0"}:
             warnings += warn_uncalibrated_devices(devices_data)
 
         if datasets_data is not None and participants_table is not None:
@@ -2514,7 +2529,7 @@ def validate_crossrefs(datapackage_path: str):
         if datasets_data is not None and study_data is not None:
             errors += validate_dataset_study_ids(datasets_data, study_data)
         
-        if study_data is not None and schema_version in {"3.1.0", "3.2.0"}:
+        if study_data is not None and schema_version in {"3.1.0", "3.2.0", "4.0.0"}:
             errors += validate_summary_statistics_groups(study_data)
 
         # Study to datasets cross-reference
@@ -2541,13 +2556,13 @@ def validate_crossrefs(datapackage_path: str):
             errors += validate_dataset_timezones(datasets_data, schema_version)
             errors += validate_dataset_variable_terms(datasets_data)
             errors += validate_primary_variables_subset(datasets_data, warnings)
-            errors += validate_recording_metadata(datasets_data)
+            errors += validate_recording_metadata(datasets_data, schema_version)
 
         coverage["metadata"] = "fail" if errors else "pass"
         metadata_outcome = coverage["metadata"]
         if datasets_data is not None and not errors:
             validation_scope, coverage, presence_errors = recording_submission(
-                datasets_data, package, base_path, allow_metadata_only=schema_version in {"3.1.0", "3.2.0"},
+                datasets_data, package, base_path, allow_metadata_only=schema_version in {"3.1.0", "3.2.0", "4.0.0"},
             )
             coverage["metadata"] = metadata_outcome
             errors += presence_errors

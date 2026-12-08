@@ -277,6 +277,7 @@
                   Schema version <span class="required">*</span>
                   <select id="schema-version" name="schema-version" required>
                     <option value="3.2.0" selected>3.2.0</option>
+                    <option value="4.0.0">4.0.0 (development preview)</option>
                   </select>
                 </label>
                 <label>
@@ -957,7 +958,8 @@
               <div class="file-group-terms">
                 <div>
                   <h3>Variable terms for this file group</h3>
-                  <p>These terms populate the semantic-term dropdowns for variables in the active file group. <code>other</code> is always included.</p>
+                  <p>Define one reusable term per concept. Columns such as <code>accelerometerX</code>, <code>accelerometerY</code>, and <code>accelerometerZ</code> can all use <code>acceleration</code>. Their labels describe the individual axes.</p>
+                  <p>Use <code>other</code> and enter an Other name when none of the terms fits the column.</p>
                 </div>
                 <div class="term-row term-header" aria-hidden="true">
                   <span>Term token</span>
@@ -968,24 +970,42 @@
                 <button type="button" class="secondary-button" id="add-term">Add term</button>
               </div>
 
+              <fieldset id="temporal-defaults" hidden>
+                <legend>Common temporal settings — populate variable fields</legend>
+                <p>These settings fill empty fields on new temporal variables. Edit each variable below. Changing these defaults does not replace existing values.</p>
+                <div class="form-grid">
+                  <label>Date format<input id="common-date-format" placeholder="YYYY-MM-DD" /></label>
+                  <label>Time format<input id="common-time-format" placeholder="HH:mm:ss" /></label>
+                  <label>Datetime format<input id="common-datetime-format" placeholder="YYYY-MM-DD HH:mm:ss" /></label>
+                  <label>Timezone<input id="common-timezone" list="timezone-options" placeholder="Europe/Berlin or UTC" /></label>
+                </div>
+                <button id="apply-temporal-defaults" type="button">Apply defaults to checked temporal variables</button>
+                <p>Select variables using their “Apply common settings” checkboxes below. This action replaces their applicable fields with non-empty defaults.</p>
+              </fieldset>
               <div class="datetime-card">
                 <div>
                   <h3>Datetime for this file group</h3>
-                  <p>Use column metadata when the file contains date/time columns. If it does not, declare the collection date/time instead.</p>
+                  <p>Choose the main time anchor: values in column(s), or one fixed collection date/time supplied in metadata. Other temporal columns may exist with either choice.</p>
                 </div>
                 <div class="grid">
                   <label>
                     Datetime source <span class="required">*</span>
                     <select id="datetime-source">
                       <option value="column" selected>Stored in file column(s)</option>
-                      <option value="collection">No datetime column; declare collection date/time</option>
+                      <option value="collection">Enter a fixed collection date/time in metadata</option>
                     </select>
-                    <span class="field-help">Choose whether this file group has date/time columns or only a known collection date/time.</span>
+                    <span class="field-help">Choose where the main time anchor comes from.</span>
                   </label>
                   <label>
                     Collection date/time value
                     <input id="collection-datetime" type="text" placeholder="Example: 2025-06-01" />
-                    <span class="field-help">Use this only when the file has no date/time column. Prefer YYYY-MM-DD or YYYY-MM-DD HH:mm:ss.</span>
+                    <span class="field-help">Use this when the main time anchor is supplied in metadata. Other temporal columns may still exist. Prefer YYYY-MM-DD or YYYY-MM-DD HH:mm:ss.</span>
+                  </label>
+                  <label class="collection-v4" hidden>Collection value type
+                    <select id="collection-type"><option value="">Select type</option><option value="date">Date</option><option value="datetime">Datetime</option></select>
+                  </label>
+                  <label class="collection-v4" id="collection-zone-label" hidden>Collection timezone
+                    <input id="collection-timezone" list="timezone-options" placeholder="Europe/Berlin or UTC" />
                   </label>
                   <label>
                     Date or datetime column
@@ -1014,7 +1034,7 @@
                 <span>5b</span>
                 <div>
                   <h2>Detected variables</h2>
-                  <p>Edit labels, units, calibration notes, semantic terms, and tick primary variables.</p>
+                  <p><strong>File column</strong> is the exact CSV header. <strong>Label</strong> is the title people read, such as “Acceleration along the X axis”. <strong>Semantic term</strong> is the concept the column describes, such as <code>acceleration</code>. Use the description for details such as the axis, reference period, or questionnaire wording.</p>
                 </div>
               </div>
 
@@ -1186,6 +1206,7 @@
 
     <datalist id="timezone-options"></datalist>
     <script src="datetime-metadata.js"></script>
-    <script src="app.js?v=20261203-participant-age-ranges"></script>
+    <script src="temporal-metadata.js"></script>
+    <script src="app.js?v=20261202-characteristics-pagination"></script>
   </body>
 </html>

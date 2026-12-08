@@ -221,3 +221,26 @@ python builder/tests/validate-template-export.py /tmp/glc-template-browser
 ```
 
 These checks also run in framework CI. The browser tests use 20 synthetic participants with separate light and activity groups and check template saving, file selection, updates, overrides, exclusions/restoration, detaching, refresh recovery, portable backups, malformed backups, and ZIP export. Implementation notes are in `docs/dataset-template-backlog.md`.
+
+## Schema 4.0.0 development preview
+
+Select **4.0.0 (development preview)** on the Project page to use per-variable
+`datetime`, `date`, and `time` metadata. Validator 0.8.0 is required. The default
+remains 3.2.0 until the new validator is published and verified.
+
+The common temporal settings above each file group's timestamp controls populate
+empty variable fields. Check individual variables and select **Apply defaults to
+checked temporal variables** to replace their settings. Editing a common setting
+alone preserves existing values. A paired time requires a date-column selection.
+Every datetime and paired time requires an IANA timezone, even with embedded
+offsets. Fixed collection values have their own date/datetime type and timezone.
+
+Older imports migrate the declared main timestamp only; additional timestamp
+strings require explicit classification. Original imported metadata and legacy
+state are preserved in project backups. Review export warnings before generating
+a package. Age bands require 4.0.0; keep original bands rather than estimating ages.
+
+Run `node tests/temporal-metadata.test.js` and `node tests/temporal.browser.js`.
+The latter tests desktop/mobile controls, migration, defaults, pairing, backup,
+reload and ZIP exports. See `validator/docs/schema-4.0.0-release.md` for the
+metadata contract and publication sequence.
