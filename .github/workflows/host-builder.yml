@@ -23,7 +23,7 @@ jobs:
       - name: Prepare static builder site
         run: |
           mkdir -p builder_out
-          cp builder/index.html builder/app.js builder/datetime-metadata.js builder/styles.css builder/navbar.css builder/CNAME builder_out/
+          cp builder/index.html builder/app.js builder/datetime-metadata.js builder/temporal-metadata.js builder/styles.css builder/navbar.css builder/CNAME builder_out/
           cp -R builder/assets builder/schemas builder_out/
           touch builder_out/.nojekyll
       - uses: actions/upload-artifact@v4

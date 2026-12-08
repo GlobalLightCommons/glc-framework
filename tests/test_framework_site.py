@@ -1,12 +1,23 @@
 import sys
 import unittest
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from framework_site import documentation_links, local_links, redirect_page, site_address
+from framework_site import assemble, documentation_links, local_links, redirect_page, site_address
 
 
 class FrameworkSitePathsTests(unittest.TestCase):
+    def test_builder_assembly_includes_temporal_module(self):
+        root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as temporary:
+            destination = Path(temporary)
+            registry = destination / 'registry.json'
+            registry.write_text('{}')
+            assemble(root / 'builder', registry, destination / 'site', 'https://example.org/glc')
+            script = destination / 'site/builder/temporal-metadata.js'
+            self.assertEqual(script.read_text(), (root / 'builder/temporal-metadata.js').read_text())
+
     def test_root_and_project_addresses(self):
         self.assertEqual(site_address("https://framework.globallightcommons.org/"),
                          ("https://framework.globallightcommons.org", ""))

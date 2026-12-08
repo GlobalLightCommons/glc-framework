@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 import yaml
 
-DOC_ROUTES = ("profile", "schemas", "example-package", "tools", "validate", "organizing-datasets")
+DOC_ROUTES = ("profile", "schemas", "example-package", "tools", "validate", "organizing-datasets", "schema-4-temporal")
 
 
 def site_address(base_url):
@@ -121,7 +121,7 @@ def assemble(builder, registry, output, base_url):
     _, base_path = site_address(base_url)
     destination = output / "builder"
     destination.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "app.js", "datetime-metadata.js", "styles.css", "navbar.css"):
+    for name in ("index.html", "app.js", "datetime-metadata.js", "temporal-metadata.js", "styles.css", "navbar.css"):
         source = builder / name
         (destination / name).write_text(local_links(source.read_text(), base_path))
     for name in ("assets", "schemas"):
