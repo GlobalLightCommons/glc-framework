@@ -166,7 +166,7 @@ def migrate(source, destination):
             assert value == digest(destination / target_relative), target_relative
             unchanged[target_relative] = value
     provenance = {
-        'source_schema_label': '3.2.0 with development age-range extension',
+        'source_schema_label': '3.2.0; age ranges supported by released validator 0.7.1',
         'target_schema_version': '4.0.0',
         'release_status': 'Migrated to development schema 4.0.0; validation and publication pending',
         'participant_count': len(datasets), 'recording_counts': dict(counts),
@@ -186,9 +186,9 @@ def migrate(source, destination):
         '- `provenance/migration-4.0.0.json` documents this migration and unchanged observation-file hashes.')
     readme += '''## Schema 4.0.0 migration
 
-This package targets development schema 4.0.0, including age bands. Its previous
-3.2.0 label referred to a development age-range extension, not conformance to
-the original integer-only 3.2.0 schema. The old report is archived separately.
+This package targets development schema 4.0.0. Age bands remain supported as
+in schema 3.2.0 with released validator 0.7.1; the temporal metadata requires
+4.0.0. The previous package metadata and report are archived separately.
 
 Temporal columns now declare their types, formats and applicable Europe/London
 timezone individually. KSS Time explicitly references Date. Sleep bedtime and

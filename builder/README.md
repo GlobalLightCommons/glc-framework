@@ -238,7 +238,7 @@ offsets. Fixed collection values have their own date/datetime type and timezone.
 Older imports migrate the declared main timestamp only; additional timestamp
 strings require explicit classification. Original imported metadata and legacy
 state are preserved in project backups. Review export warnings before generating
-a package. Age bands require 4.0.0; keep original bands rather than estimating ages.
+a package. Age bands are supported in 3.2.0 and 4.0.0; keep original bands rather than estimating ages.
 
 Run `node tests/temporal-metadata.test.js` and `node tests/temporal.browser.js`.
 The latter tests desktop/mobile controls, migration, defaults, pairing, backup,
