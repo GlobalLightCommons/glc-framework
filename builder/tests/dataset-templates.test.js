@@ -9,6 +9,7 @@ function declaration(name) {
   return source.slice(start, next ? start + 1 + next.index : undefined);
 }
 const context = vm.createContext({
+  GlcTemporal: require('../temporal-metadata.js'),
   console, fields: {schemaVersion: {value: '3.2.0'}}, PROJECT_FIELD_KEYS: [],
   document: {querySelector: () => ({scrollIntoView() {}})},
   downloadText: () => {}, getDeviceIds: () => ['D001'],
@@ -202,3 +203,34 @@ for (const invalid of ['false', 0, null]) {
   assert.throws(() => run('datasetTemplateFromFile(badTemporal)'));
 }
 console.log('Schema-4 temporal templates retain booleans and exclude original participant archives.');
+
+// A restored legacy project's template baselines and overrides migrate atomically.
+run(`var legacyGroup = {...createFileGroup(), templateGroupId: 'legacy-group',
+  columns: ['timestamp'], datetimeSource: 'column', datetimeDate: 'timestamp',
+  datetimeDateformat: 'YYYY-MM-DD HH:mm:ss', fileTimezone: 'Europe/Berlin',
+  variableState: {timestamp: {type: 'string', primary: false}}};
+  var legacyBase = {...createDatasetRecord(), fileGroups: [legacyGroup]};
+  var legacyLinked = cloneJson(legacyBase);
+  legacyLinked.templateId = 'legacy-template';
+  legacyLinked.fileGroups[0].fileTimezone = 'UTC';
+  var legacyProject = {...cloneJson(backup), schema_version: '3.2.0',
+    active_template_editor_id: '', active_dataset_index: 0, active_group_index: 0,
+    active_step: 'datasets', datasets: [legacyLinked], template_draft: cloneJson(legacyBase),
+    dataset_templates: [{templateId:'legacy-template', name:'Legacy', dataset:legacyBase}]};`);
+const originalLegacyProject = json(context.legacyProject);
+run('restoreBuilderProject(legacyProject)');
+assert.deepEqual(json(context.legacyProject), originalLegacyProject, 'Do not mutate the source backup');
+assert.equal(context.state.datasets[0].fileGroups[0].variableState.timestamp.timezone, 'UTC');
+assert.equal(context.state.datasetTemplates[0].dataset.fileGroups[0].variableState.timestamp.timezone, 'Europe/Berlin');
+assert.equal(context.state.templateDraft.fileGroups[0].variableState.timestamp.type, 'datetime');
+run(`var oldLegacyTemplate = cloneJson(state.datasetTemplates[0]);
+  var changedLegacyTemplate = cloneJson(oldLegacyTemplate);
+  changedLegacyTemplate.dataset.fileGroups[0].instructions = 'Updated instructions';
+  applyTemplateUpdateToDataset(state.datasets[0], oldLegacyTemplate, changedLegacyTemplate);`);
+assert.equal(context.state.datasets[0].fileGroups[0].variableState.timestamp.timezone, 'UTC');
+assert.equal(context.state.datasets[0].fileGroups[0].instructions, 'Updated instructions');
+run(`var standaloneLegacy = buildDatasetTemplateFile({name:'Legacy import', dataset:legacyBase});
+  var migratedStandalone = datasetTemplateFromFile(standaloneLegacy);`);
+assert.equal(context.migratedStandalone.dataset.fileGroups[0].temporalVersion, 4);
+assert.equal(context.migratedStandalone.dataset.fileGroups[0].variableState.timestamp.timezone, 'Europe/Berlin');
+console.log('Legacy backup/template migrations preserve linked timezone overrides.');

@@ -3599,6 +3599,9 @@ function datasetTemplateFromFile(payload) {
       }
     });
   });
+  if (normalizeBuilderSchemaVersion(payload.schema_version) === "4.0.0") {
+    dataset.fileGroups.forEach(group => GlcTemporal.migrateGroup(group));
+  }
   const reusable = reusableTemplateSnapshot(dataset);
   reusable.studyId = getStudyId();
   const deviceIds = new Set(getDeviceIds());
@@ -6470,14 +6473,20 @@ function restoreBuilderProject(project) {
     }
   }
 
+  const targetSchema = normalizeBuilderSchemaVersion(project.schema_version || project.form_values?.schemaVersion);
+  if (targetSchema === "4.0.0") {
+    // Migrate linked values and template baselines together before comparing
+    // overrides or replacing live state. The original backup remains untouched.
+    for (const dataset of [...datasets, ...templates.map(template => template.dataset), draft]) {
+      dataset.fileGroups.forEach(group => GlcTemporal.migrateGroup(group));
+    }
+  }
   restoringDraft = true;
   const values = project.form_values || {};
   PROJECT_FIELD_KEYS.forEach((key) => {
     if (fields[key] && Object.hasOwn(values, key)) fields[key].value = values[key] ?? "";
   });
-  fields.schemaVersion.value = normalizeBuilderSchemaVersion(
-    project.schema_version || values.schemaVersion || "4.0.0",
-  );
+  fields.schemaVersion.value = targetSchema;
 
   state.studyGroups = cloneJson(project.study_groups || []);
   state.summaryStatistics = cloneJson(project.summary_statistics || []);

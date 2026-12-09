@@ -93,7 +93,7 @@ files; recording results cover only the files listed. The metadata zip does
 not contain original recordings. No access labels or validation-mode fields
 are exported.
 
-- Schema `4.0.0` is the default for new packages
+- The current builder exports schema `4.0.0`; older packages are migrated on import
 - Existing packages and builder drafts migrate into the `4.0.0` workflow, preserving original import data in backups
 - Required fields marked with red asterisks
 - Hover help from local schema descriptions
@@ -235,7 +235,8 @@ alone preserves existing values. A paired time requires a date-column selection.
 Every datetime and paired time requires an IANA timezone, even with embedded
 offsets. Fixed collection values have their own date/datetime type and timezone.
 
-Older imports migrate the declared main timestamp only; additional timestamp
+Older imports and restored templates migrate together so linked overrides are preserved.
+Migration converts the declared main timestamp only; additional timestamp
 strings require explicit classification. Original imported metadata and legacy
 state are preserved in project backups. Review export warnings before generating
 a package. Age bands are supported in 3.2.0 and 4.0.0; keep original bands rather than estimating ages.

@@ -96,6 +96,7 @@ assert(
 
 assert(
   html.includes('<option value="4.0.0" selected>4.0.0</option>')
+    && !html.includes('<option value="3.2.0"')
     && !html.includes('<option value="3.0.0"')
     && !html.includes('<option value="2.0.0"'),
   "The builder must default to schema 4.0.0 for new packages.",
