@@ -7,7 +7,7 @@ description: Decide how to group participants, recording sessions, devices, and 
 
 Before creating dataset records in the [Metadata Builder](https://builder.globallightcommons.org/),
 decide which recordings belong together and which files can share metadata.
-This guide describes the GLC 3.2.0 model. For individual field requirements,
+This guide describes the GLC 4.0.0 model. For individual field requirements,
 see the [resource schemas]({{ '/schemas/' | relative_url }}).
 
 ## Dataset records and file groups
@@ -117,3 +117,15 @@ imported records and [validate the complete package]({{ '/validate/' | relative_
 
 See the [populated example package]({{ '/example-package/' | relative_url }})
 to inspect how metadata and measurement files are linked.
+
+## Temporal columns in schema 4.0.0
+
+Declare each datetime, date or time variable with its parsing format. Datetimes
+and times paired with a date column also require an IANA timezone, even when
+values include offsets. A paired time names its date column explicitly; readers
+combine values from the same row. Columns may have different timezones, while
+one timezone applies throughout each column.
+
+Each file group still has one main anchor: a datetime/date column, a date/time
+pair, or a fixed collection value entered in metadata. Other temporal columns
+can coexist. [See the temporal field rules]({{ '/schema-4-temporal/' | relative_url }}).

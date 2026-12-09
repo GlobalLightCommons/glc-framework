@@ -763,7 +763,7 @@ function placeDatasetEditor(step) {
   });
   const participantAssociation = document.querySelector("#participant-associated-field");
   if (participantAssociation && templateMode) {
-    participantAssociation.hidden = !/^[34]\./.test(String(fields.schemaVersion.value || "3.2.0"));
+    participantAssociation.hidden = !/^[34]\./.test(String(fields.schemaVersion.value || "4.0.0"));
   }
 }
 
@@ -810,7 +810,7 @@ function renderTemplateEditorControls() {
 }
 
 function syncParticipantAssociationControls() {
-  const schema3 = /^[34]\./.test(String(fields.schemaVersion.value || "3.2.0"));
+  const schema3 = /^[34]\./.test(String(fields.schemaVersion.value || "4.0.0"));
   const associated = fields.participantAssociated.value !== "false";
   document.querySelector("#participant-associated-field").hidden = !schema3;
   fields.participantId.disabled = schema3 && !associated;
@@ -835,7 +835,7 @@ function syncActiveDatasetFromControls() {
   dataset.studyId = fields.studyId.value;
   dataset.participantAssociated = fields.participantAssociated.value !== "false";
   dataset.participantId = fields.participantId.value;
-  if (!/^[34]\./.test(String(fields.schemaVersion.value || "3.2.0"))) {
+  if (!/^[34]\./.test(String(fields.schemaVersion.value || "4.0.0"))) {
     dataset.deviceId = fields.deviceId.value;
     dataset.deviceLocation = fields.deviceLocation.value.trim();
     dataset.samplingInterval = fields.samplingInterval.value;
@@ -988,10 +988,10 @@ function clearStudyPage() {
   updatePreview();
 }
 
-function syncActiveSchemaPill(schemaVersion = fields.schemaVersion.value || "3.2.0") {
+function syncActiveSchemaPill(schemaVersion = fields.schemaVersion.value || "4.0.0") {
   const pill = document.querySelector("#active-schema-pill");
   if (!pill) return;
-  const isCurrentSchema = schemaVersion === "3.2.0";
+  const isCurrentSchema = schemaVersion === "4.0.0";
   const profileFilename = /^[34]\./.test(String(schemaVersion))
     ? "glc-dp-profile.json"
     : "gleam-dp-profile.json";
@@ -1002,18 +1002,15 @@ function syncActiveSchemaPill(schemaVersion = fields.schemaVersion.value || "3.2
   pill.classList.toggle("schema-pill-legacy", !isCurrentSchema);
   pill.title = isCurrentSchema
     ? `Current GLC schema version: ${schemaVersion}`
-    : schemaVersion === "4.0.0" ? "Development preview: GLC schema 4.0.0 requires validator 0.8.0" : `Legacy GLC schema version: ${schemaVersion}`;
+    : `Legacy GLC schema version: ${schemaVersion}`;
 }
 
 function normalizeBuilderSchemaVersion(schemaVersion) {
-  const version = String(schemaVersion || "").trim();
-  if (fields.schemaVersion.value === "4.0.0") return "4.0.0";
-  if (version === "2.0.0" || version === "3.0.0" || version === "3.0.1" || version === "3.0.2" || version === "3.1.0") return "3.2.0";
-  if (["3.2.0", "4.0.0"].includes(version)) return version;
-  return "3.2.0";
+  // Imports and restored drafts migrate into the current builder contract.
+  return "4.0.0";
 }
 
-async function loadSchemaHelp(schemaVersion = fields.schemaVersion.value || "3.2.0") {
+async function loadSchemaHelp(schemaVersion = fields.schemaVersion.value || "4.0.0") {
   syncActiveSchemaPill(schemaVersion);
   try {
     const [studySchema, contributorSchema, participantsSchema, characteristicsSchema, deviceSchema, datasheetSchema, datasetSchema] = await Promise.all([
@@ -1279,7 +1276,7 @@ function populateStudyFromSchema(study) {
   }
 
   fields.schemaVersion.value = normalizeBuilderSchemaVersion(
-    study.schema_version || fields.schemaVersion.value || "3.2.0",
+    study.schema_version || fields.schemaVersion.value || "4.0.0",
   );
   fields.studyInternalId.value = study.study_internal_id || "";
   fields.studyTitle.value = study.study_title || "";
@@ -2338,7 +2335,7 @@ async function importDatasetFile(file) {
     const rows = datasetRowsFromJson(await file.text());
 
     fields.schemaVersion.value = normalizeBuilderSchemaVersion(
-      rows.find((row) => row?.schema_version)?.schema_version || fields.schemaVersion.value || "3.2.0",
+      rows.find((row) => row?.schema_version)?.schema_version || fields.schemaVersion.value || "4.0.0",
     );
     loadSchemaHelp(fields.schemaVersion.value);
     state.datasets = rows.map(datasetRecordFromSchema);
@@ -2380,7 +2377,7 @@ function populateDatasetFromSchema(dataset) {
   state.activeDatasetIndex = 0;
   state.activeGroupIndex = 0;
   fields.schemaVersion.value = normalizeBuilderSchemaVersion(
-    dataset.schema_version || fields.schemaVersion.value || "3.2.0",
+    dataset.schema_version || fields.schemaVersion.value || "4.0.0",
   );
   loadSchemaHelp(fields.schemaVersion.value);
   syncControlsFromActiveDataset();
@@ -2931,7 +2928,7 @@ function deviceSensorRowsToText(rows) {
 
 function renderDatasheets() {
   datasheetsList.innerHTML = "";
-  const schema3 = /^[34]\./.test(String(fields.schemaVersion.value || "3.2.0"));
+  const schema3 = /^[34]\./.test(String(fields.schemaVersion.value || "4.0.0"));
   const datasheetRequired = new Set(state.entitySchemas.datasheet?.required || []);
   const modalityOptions = ["light", "accelerometer", "temperature", "other"];
   state.datasheets.forEach((datasheet, index) => {
@@ -3602,6 +3599,9 @@ function datasetTemplateFromFile(payload) {
       }
     });
   });
+  if (normalizeBuilderSchemaVersion(payload.schema_version) === "4.0.0") {
+    dataset.fileGroups.forEach(group => GlcTemporal.migrateGroup(group));
+  }
   const reusable = reusableTemplateSnapshot(dataset);
   reusable.studyId = getStudyId();
   const deviceIds = new Set(getDeviceIds());
@@ -3748,7 +3748,7 @@ function restoreExcludedTemplateGroup() {
 
 function renderDatasetTemplateTools() {
   document.querySelector('[data-step="templates"]').hidden = !DATASET_TEMPLATES_ENABLED;
-  const schema3 = /^[34]\./.test(String(fields.schemaVersion.value || "3.2.0"));
+  const schema3 = /^[34]\./.test(String(fields.schemaVersion.value || "4.0.0"));
   document.querySelector("#dataset-template-tools").hidden = !DATASET_TEMPLATES_ENABLED || !schema3
     || state.activeStep !== "datasets" || !state.datasetTemplates.length;
   document.querySelector("#dataset-template-save-tools").hidden = !DATASET_TEMPLATES_ENABLED || !schema3
@@ -4008,7 +4008,7 @@ function syncActiveGroupFromControls() {
   group.name = group.role === "supporting" || group.auxiliary === true
     ? "Supporting file group"
     : "Primary file group";
-  group.preprocessingBol = ["3.2.0", "4.0.0"].includes((fields.schemaVersion.value || "3.2.0"))
+  group.preprocessingBol = ["3.2.0", "4.0.0"].includes((fields.schemaVersion.value || "4.0.0"))
     ? group.dataState === "" ? "" : group.dataState === "processed"
     : fields.preprocessingBol.value === "" ? "" : fields.preprocessingBol.value === "true";
   group.preprocessingDesc = fields.preprocessingDesc.value || "";
@@ -4045,7 +4045,7 @@ function selectedFileModalities() {
 }
 
 function syncFileModalityControls() {
-  const schema3 = ["3.2.0", "4.0.0"].includes((fields.schemaVersion.value || "3.2.0"));
+  const schema3 = ["3.2.0", "4.0.0"].includes((fields.schemaVersion.value || "4.0.0"));
   const modalities = selectedFileModalities();
   const includesOther = modalities.includes("other");
   const includesSensor = modalities.some((modality) => FILE_SENSOR_MODALITIES.has(modality));
@@ -4129,7 +4129,7 @@ function syncFileModalityControls() {
 }
 
 function syncFileRoleDataStateControls() {
-  const schema3 = ["3.2.0", "4.0.0"].includes((fields.schemaVersion.value || "3.2.0"));
+  const schema3 = ["3.2.0", "4.0.0"].includes((fields.schemaVersion.value || "4.0.0"));
   const descriptionField = document.querySelector("#preprocessing-description-field");
   document.querySelector("#legacy-auxiliary-field").hidden = schema3;
   document.querySelector("#legacy-preprocessing-status-field").hidden = schema3;
@@ -4154,7 +4154,7 @@ function syncFileRoleDataStateControls() {
 }
 
 function syncTemporalResolutionControls() {
-  const schema3 = ["3.2.0", "4.0.0"].includes((fields.schemaVersion.value || "3.2.0"));
+  const schema3 = ["3.2.0", "4.0.0"].includes((fields.schemaVersion.value || "4.0.0"));
   if (!schema3 && fields.temporalResolutionType?.value !== "fixed_interval") {
     fields.temporalResolutionType.value = "fixed_interval";
   }
@@ -4282,7 +4282,7 @@ function renderVariables() {
     .filter((entry) => entry.term)
     .map((entry) => `<option value="${escapeHtml(entry.term)}">${escapeHtml(entry.term)}</option>`)
     .join("");
-  const schema3 = ["3.2.0", "4.0.0"].includes((fields.schemaVersion.value || "3.2.0"));
+  const schema3 = ["3.2.0", "4.0.0"].includes((fields.schemaVersion.value || "4.0.0"));
   const factorTypeGuidance = "Select Factor only for categorical variables with a finite set of defined levels, such as 0 = No and 1 = Yes. A numerical factor, coefficient, ratio, proportion, percentage, score, count, or other quantitatively meaningful value must be Numeric or Integer.";
 
   if (schema3) {
@@ -4662,7 +4662,7 @@ function buildDatasetFile(group, schemaVersion, record = {}) {
 
 function buildDatasetRecordDraft(record) {
   const fileGroups = record.fileGroups?.length ? record.fileGroups : [createFileGroup()];
-  const schemaVersion = fields.schemaVersion.value || "3.2.0";
+  const schemaVersion = fields.schemaVersion.value || "4.0.0";
   const datetimeGroup = fileGroups.find((group) => !group.auxiliary) || fileGroups[0];
 
   const datasetDatetime = {
@@ -4776,7 +4776,7 @@ function buildStudyDraft() {
   }
   return omitEmptyOptionalEntities([
     {
-      schema_version: fields.schemaVersion.value || "3.2.0",
+      schema_version: fields.schemaVersion.value || "4.0.0",
       study_internal_id: getStudyId(),
       study_title: fields.studyTitle.value || "",
       study_preregistration: fields.studyPreregistration.value || null,
@@ -4874,7 +4874,7 @@ function buildDevicesDraft({ includeEmpty = false } = {}) {
   const rows = devices
     .filter((entry) => includeEmpty || entry.id || entry.manufacturer || entry.model || entry.serialNumber)
     .map((entry) => ({
-      schema_version: fields.schemaVersion.value || "3.2.0",
+      schema_version: fields.schemaVersion.value || "4.0.0",
       device_internal_id: entry.id,
       device_manufacturer: entry.manufacturer,
       device_model: entry.model,
@@ -4889,7 +4889,7 @@ function buildDevicesDraft({ includeEmpty = false } = {}) {
 
 function buildDatasheetsDraft({ includeEmpty = false } = {}) {
   const datasheets = includeEmpty && state.datasheets.length === 0 ? [createDatasheet()] : state.datasheets;
-  const schemaVersion = fields.schemaVersion.value || "3.2.0";
+  const schemaVersion = fields.schemaVersion.value || "4.0.0";
   const schema3 = /^[34]\./.test(String(schemaVersion));
   const rows = datasheets
     .filter((entry) => includeEmpty || entry.id || entry.manufacturer || entry.model)
@@ -4936,7 +4936,7 @@ function buildDatasheetsDraft({ includeEmpty = false } = {}) {
 }
 
 function buildDataPackage() {
-  const schemaVersion = fields.schemaVersion.value || "3.2.0";
+  const schemaVersion = fields.schemaVersion.value || "4.0.0";
   const schemaBase = `schemas/${schemaVersion}`;
   const includeCharacteristics = buildCharacteristicsRows().length > 0;
   const resources = [
@@ -5734,7 +5734,7 @@ function validateDevicesForExport() {
 
 function validateDatasheetsForExport() {
   const issues = [];
-  const schema3 = /^[34]\./.test(String(fields.schemaVersion.value || "3.2.0"));
+  const schema3 = /^[34]\./.test(String(fields.schemaVersion.value || "4.0.0"));
   const datasheetIds = new Set();
   const datasheetIdProperty = state.entitySchemas.datasheet?.properties?.datasheet_id;
   const datasheets = state.datasheets.filter((entry) => hasAnyValue([
@@ -5856,7 +5856,7 @@ function validateDatasetsForExport() {
   const deviceIds = new Set(getDeviceIds());
   const studyId = getStudyId();
   const datasetIds = new Set();
-  const schemaVersion = fields.schemaVersion.value || "3.2.0";
+  const schemaVersion = fields.schemaVersion.value || "4.0.0";
 
   const datasetsWithContent = state.datasets.filter(datasetHasUserContent);
   if (datasetsWithContent.length === 0) {
@@ -6207,7 +6207,7 @@ async function importPackageFolder(files) {
     if (found.datasets) {
       const datasetRows = datasetRowsFromJson(await found.datasets.text());
       fields.schemaVersion.value = normalizeBuilderSchemaVersion(
-        datasetRows.find((row) => row?.schema_version)?.schema_version || fields.schemaVersion.value || "3.2.0",
+        datasetRows.find((row) => row?.schema_version)?.schema_version || fields.schemaVersion.value || "4.0.0",
       );
       state.datasets = datasetRows.map(datasetRecordFromSchema);
       state.activeDatasetIndex = 0;
@@ -6253,7 +6253,7 @@ async function importPackageFolder(files) {
 }
 
 function clearPackageFolderImport() {
-  fields.schemaVersion.value = "3.2.0";
+  fields.schemaVersion.value = "4.0.0";
   fields.packageName.value = "";
   fields.packageTitle.value = "";
 
@@ -6321,7 +6321,7 @@ function populatePackageFieldsFromDataPackage(datapackage) {
   }
 
   fields.schemaVersion.value = normalizeBuilderSchemaVersion(
-    datapackage.schema_version || fields.schemaVersion.value || "3.2.0",
+    datapackage.schema_version || fields.schemaVersion.value || "4.0.0",
   );
   loadSchemaHelp(fields.schemaVersion.value);
   fields.packageName.value = datapackage.name || "";
@@ -6418,7 +6418,7 @@ function buildBuilderProject() {
   return {
     builder_project_version: "2.0.0",
     saved_at: new Date().toISOString(),
-    schema_version: fields.schemaVersion.value || "3.2.0",
+    schema_version: fields.schemaVersion.value || "4.0.0",
     form_values: Object.fromEntries(PROJECT_FIELD_KEYS.map((key) => [key, fields[key]?.value || ""])),
     active_step: state.activeStep,
     active_dataset_index: state.activeDatasetIndex,
@@ -6473,14 +6473,20 @@ function restoreBuilderProject(project) {
     }
   }
 
+  const targetSchema = normalizeBuilderSchemaVersion(project.schema_version || project.form_values?.schemaVersion);
+  if (targetSchema === "4.0.0") {
+    // Migrate linked values and template baselines together before comparing
+    // overrides or replacing live state. The original backup remains untouched.
+    for (const dataset of [...datasets, ...templates.map(template => template.dataset), draft]) {
+      dataset.fileGroups.forEach(group => GlcTemporal.migrateGroup(group));
+    }
+  }
   restoringDraft = true;
   const values = project.form_values || {};
   PROJECT_FIELD_KEYS.forEach((key) => {
     if (fields[key] && Object.hasOwn(values, key)) fields[key].value = values[key] ?? "";
   });
-  fields.schemaVersion.value = normalizeBuilderSchemaVersion(
-    project.schema_version || values.schemaVersion || "3.2.0",
-  );
+  fields.schemaVersion.value = targetSchema;
 
   state.studyGroups = cloneJson(project.study_groups || []);
   state.summaryStatistics = cloneJson(project.summary_statistics || []);
@@ -6728,7 +6734,7 @@ document.addEventListener("click", (event) => {
 });
 
 async function buildPackageZipFiles() {
-  const schemaVersion = fields.schemaVersion.value || "3.2.0";
+  const schemaVersion = fields.schemaVersion.value || "4.0.0";
   const files = [
     {
       path: "datapackage.json",
@@ -6911,7 +6917,7 @@ function downloadBlob(filename, blob) {
 }
 
 async function downloadSchema(filename) {
-  const schemaVersion = fields.schemaVersion.value || "3.2.0";
+  const schemaVersion = fields.schemaVersion.value || "4.0.0";
   const response = await fetch(`schemas/${schemaVersion}/${filename}`);
   const text = await response.text();
   downloadText(filename, text, "application/json");

@@ -288,7 +288,7 @@ them. The short tables below explain key links, not every required field.
 
 ### Project setup
 
-Select **Get started**, use the current schema **3.2.0**, and provide a package name
+Select **Get started**, use the current schema **4.0.0**, and provide a package name
 and title. Use a descriptive package name, such as `your-study-light-package`.
 Save a builder draft as you work. Browser autosave is local to that browser and
 device; it is not a substitute for an exported draft or a backup.
@@ -368,14 +368,15 @@ For a cleaned file like the exercise, the important settings would be:
 | --- | --- |
 | Dataset ID | A stable record ID, for example `DS_P01` |
 | Participant | `P01` |
-| Dataset and file timezone | `Europe/Berlin` |
+| Timestamp variable timezone | `Europe/Berlin` |
 | Modality | Light |
 | Device | The physical device linked to this file, `D01` in the exercise |
 | Temporal resolution | Fixed interval, value `60`, unit `second` |
 | Format / encoding / header row | `csv` / `UTF-8` / `1` |
 | File role | Primary, if this is the principal measurement file |
 | Data state / preprocessing | Processed; describe the cleanup actually applied |
-| Timestamp source | Column `timestamp`, using `YYYY-MM-DD HH:mm:ss` |
+| Main timestamp source | Column `timestamp` |
+| Timestamp variable | Type `datetime`, format `YYYY-MM-DD HH:mm:ss`, timezone `Europe/Berlin` |
 | Measurement variable | Exact column name `illuminance_lx`, numeric, unit `lx`, photopic illuminance |
 
 Also complete collection instructions, device placement, dataset location, and
@@ -388,6 +389,21 @@ and paths shown for the group; record where you must copy the files after export
 
 **Checkpoint:** the study, participants, devices, and dataset records link to
 one another without spelling mismatches, and every measurement column is described.
+
+### Other temporal columns
+
+In schema 4.0.0, declare every temporal column as `datetime`, `date` or `time`,
+with its own format. Datetimes require a timezone such as `Europe/Berlin` or
+`UTC`, including when the values contain UTC offsets. For a `time`, answer
+whether it belongs to a date column and select that column when it does.
+For example, `wake_time` can reference `wake_date`; a usual bedtime can be
+standalone. A paired time requires a timezone. Date-only columns omit timezone.
+
+The common settings at the top of a file group populate empty variable fields;
+review the visible values and override individual columns as needed. Changing
+a common setting does not overwrite existing values unless you explicitly apply
+it to selected variables. Exported JSON stores only the variable settings.
+The main anchor can alternatively be a fixed collection date/datetime in metadata.
 
 ## Export and assemble the complete package
 
@@ -402,7 +418,7 @@ package/
 ├── datapackage.json
 ├── README.txt
 ├── schemas/
-│   └── 3.0.2/
+│   └── 4.0.0/
 └── data/
     ├── study.json
     ├── participants.csv

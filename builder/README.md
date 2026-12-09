@@ -26,7 +26,7 @@ The builder helps data owners create a draft GLC metadata package by guiding the
 - dataset file groups and variables
 - export and soft validation
 
-It creates packages using the current schema release, `3.2.0`.
+It creates packages using the current schema release, `4.0.0`.
 
 ## What it exports
 
@@ -84,7 +84,7 @@ Additional supporting resources, such as scripts, README files, raw-data folders
 
 ## Key features
 
-For a metadata-only 3.2.0 package, turn off **Describe recording files for this dataset**
+For a metadata-only 4.0.0 package, turn off **Describe recording files for this dataset**
 for every dataset. The builder omits `dataset_file` and its variable-term
 vocabulary from metadata, while preserving file-group edits in local drafts.
 Every listed recording must be added at its exported path before validator
@@ -93,8 +93,8 @@ files; recording results cover only the files listed. The metadata zip does
 not contain original recordings. No access labels or validation-mode fields
 are exported.
 
-- Schema `3.2.0` is the only new-package option
-- Existing `2.0.0`, `3.0.0`, `3.0.1`, `3.0.2`, or `3.1.0` packages and builder drafts open in the corrected `3.2.0` workflow
+- The current builder exports schema `4.0.0`; older packages are migrated on import
+- Existing packages and builder drafts migrate into the `4.0.0` workflow, preserving original import data in backups
 - Required fields marked with red asterisks
 - Hover help from local schema descriptions
 - JSON/CSV/TSV imports where practical
@@ -105,7 +105,7 @@ are exported.
 - Auto-detected dataset variables from file headers
 - File-group-level variable terms, labels, units, calibration notes, semantic-term dropdowns, and primary-variable selection
 - Concise variable labels with an optional description field for full questionnaire prompts, source wording, instructions, and interpretation
-- Schema 3.2.0 variable units are required for `numeric` and `integer` variables and omitted for `string`, `boolean`, and `factor` variables. The builder suggests common UCUM codes while permitting a precise custom unit; placeholder values such as `N/A` and `Unknown` are rejected.
+- Variable units are required for `numeric` and `integer` variables and omitted for `string`, `boolean`, `factor`, `datetime`, `date` and `time` variables. The builder suggests common UCUM codes while permitting a precise custom unit; placeholder values such as `N/A` and `Unknown` are rejected.
 - Soft validation panel on the Export page
 - Browser-local draft autosave with resume and start-over controls
 - Downloadable and re-importable builder drafts (`glc-builder-project.json`)
@@ -168,7 +168,7 @@ The Python validator remains the authoritative validation step.
 A local copy of the current schema bundle is included at:
 
 ```text
-schemas/3.2.0/
+schemas/4.0.0/
 ```
 
 This lets the builder show schema descriptions as hover help and lets users download schema files directly from the UI.
@@ -222,11 +222,11 @@ python builder/tests/validate-template-export.py /tmp/glc-template-browser
 
 These checks also run in framework CI. The browser tests use 20 synthetic participants with separate light and activity groups and check template saving, file selection, updates, overrides, exclusions/restoration, detaching, refresh recovery, portable backups, malformed backups, and ZIP export. Implementation notes are in `docs/dataset-template-backlog.md`.
 
-## Schema 4.0.0 development preview
+## Schema 4.0.0 temporal metadata
 
-Select **4.0.0 (development preview)** on the Project page to use per-variable
+New projects default to **4.0.0**, with per-variable
 `datetime`, `date`, and `time` metadata. Validator 0.8.0 is required. The default
-remains 3.2.0 until the new validator is published and verified.
+is 4.0.0; older schema bundles remain available for validation.
 
 The common temporal settings above each file group's timestamp controls populate
 empty variable fields. Check individual variables and select **Apply defaults to
@@ -235,7 +235,8 @@ alone preserves existing values. A paired time requires a date-column selection.
 Every datetime and paired time requires an IANA timezone, even with embedded
 offsets. Fixed collection values have their own date/datetime type and timezone.
 
-Older imports migrate the declared main timestamp only; additional timestamp
+Older imports and restored templates migrate together so linked overrides are preserved.
+Migration converts the declared main timestamp only; additional timestamp
 strings require explicit classification. Original imported metadata and legacy
 state are preserved in project backups. Review export warnings before generating
 a package. Age bands are supported in 3.2.0 and 4.0.0; keep original bands rather than estimating ages.

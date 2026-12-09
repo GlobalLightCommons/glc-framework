@@ -1,4 +1,3 @@
-# Release template: activate only after validator-v0.8.0 points to the verified image-pin commit.
 name: Validate GLC Dataset
 
 on:

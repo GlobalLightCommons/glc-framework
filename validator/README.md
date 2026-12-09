@@ -10,7 +10,7 @@ This repository contains the GLC metadata validator for GLC Frictionless data pa
 - `Dockerfile`: a containerized runtime for running validation consistently in local development and CI.
 - `requirements.txt`: pinned Python dependencies used by the validator.
 - `VERSION`: the validator release version.
-- `schemas/1.0.0/`, `schemas/2.0.0/`, `schemas/3.0.0/`, `schemas/3.0.1/`, `schemas/3.0.2/`, `schemas/3.1.0/`, and `schemas/3.2.0/`: supported GLC schema bundles, including the Frictionless data package profile and JSON/Table Schema files for core resources.
+- `schemas/1.0.0/`, `schemas/2.0.0/`, `schemas/3.0.0/`, `schemas/3.0.1/`, `schemas/3.0.2/`, `schemas/3.1.0/`, `schemas/3.2.0/`, and `schemas/4.0.0/`: supported GLC schema bundles, including the Frictionless data package profile and JSON/Table Schema files for core resources.
 - `docs/schema-3.0.1-development.md`: the corrective-release checklist for coordinating schema, validator, builder, viewer, and dataset changes.
 - `.github/workflows/validate.yml`: a reusable trusted validation workflow that runs the validator container, uploads reports, and attests the validation outputs.
 - `templates/github-actions/validate-glc-dataset.yml`: a ready-to-copy caller workflow for dataset repositories.
@@ -110,7 +110,7 @@ Registry automation should verify the attested `validation-report` artifact for 
 The workflow uses:
 
 ```text
-ghcr.io/globallightcommons/glc-validator:0.7.1
+ghcr.io/globallightcommons/glc-validator:0.8.0
 ```
 
 For local validation without GitHub Actions, run the same container from the repository that contains `datapackage.json`:
@@ -119,13 +119,13 @@ For local validation without GitHub Actions, run the same container from the rep
 docker run --rm \
   -v "$PWD":/data \
   -w /data \
-  ghcr.io/globallightcommons/glc-validator:0.7.1 \
+  ghcr.io/globallightcommons/glc-validator:0.8.0 \
   datapackage.json
 ```
 
 ## Expected package shape
 
-The metadata repository should include a `datapackage.json` with a supported `schema_version`, currently `1.0.0`, `2.0.0`, `3.0.0`, `3.0.1`, `3.0.2`, `3.1.0`, or `3.2.0`. New packages should use `3.2.0`; earlier versions remain supported for reproducibility of packages validated against published releases. The package must declare the required core resources using the canonical resource names:
+The metadata repository should include a `datapackage.json` with a supported `schema_version`, currently `1.0.0`, `2.0.0`, `3.0.0`, `3.0.1`, `3.0.2`, `3.1.0`, `3.2.0`, or `4.0.0`. New packages should use `4.0.0`; earlier versions remain supported for reproducibility of packages validated against published releases. The package must declare the required core resources using the canonical resource names:
 
 - `study`
 - `participants`
@@ -138,7 +138,7 @@ The optional canonical resource is:
 - `participant_characteristics`
 
 Additional resources may be included. If an additional tabular resource declares a Table Schema, or an additional JSON resource declares a local `jsonSchema`, the validator will validate it. Remote schemas are not supported by the validator container.
-For 3.1.0 and 3.2.0, an explicitly declared additional tabular or JSON entity resource
+For 3.1.0, 3.2.0 and 4.0.0, an explicitly declared additional tabular or JSON entity resource
 must supply its applicable schema; omission is a metadata error. Unlisted
 repository files are not package resources and are not scanned for validation.
 
@@ -198,9 +198,9 @@ only `coverage.recordings: pass` establishes successful recording checks.
 Declared sampling intervals, usable duration and summary statistics are not
 recalculated or compared with recording contents.
 
-Use `GlobalLightCommons/glc-framework/.github/workflows/validate.yml@validator-v0.7.1`
+Use `GlobalLightCommons/glc-framework/.github/workflows/validate.yml@validator-v0.8.0`
 for the reusable workflow with participant age-range support. The workflow pins
-the published validator 0.7.1 image by its immutable digest.
+the published validator 0.8.0 image by its immutable digest.
 
 ## Configuration
 
@@ -225,3 +225,11 @@ Or rebuild and run the Docker image after making changes:
 docker build -t glc-metadata-validator .
 docker run --rm -v "$PWD":/data -w /data glc-metadata-validator datapackage.json
 ```
+
+## Schema 4.0.0 temporal variables
+
+Datetime, date and time variables now declare their own formats and applicable
+IANA timezones. Paired times explicitly reference a date column; embedded UTC
+offsets must agree with the declared timezone. Fixed collection anchors remain
+supported. Existing schema versions, including 3.2.0 age ranges, remain valid.
+See [the metadata contract and release notes](docs/schema-4.0.0-release.md).

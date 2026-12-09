@@ -51,7 +51,7 @@ your-package/
 ├── datapackage.json
 ├── README.txt
 ├── schemas/
-│   └── 3.2.0/
+│   └── 4.0.0/
 │       ├── glc-dp-profile.json
 │       └── … resource schemas
 └── data/
@@ -108,9 +108,9 @@ If some records supply recordings and others do not, all metadata are still
 checked and every recording actually listed must be supplied. Recording results
 cover listed files only, not the entire study's collected data.
 
-These rules require schema 3.2.0 and validator 0.7.0 or later. If your
+These rules require schema 4.0.0 and validator 0.8.0 or later. If your
 package uses inclusive age ranges such as `26-30` or `66-inf`, use validator
-0.7.1 or later. The workflow template below selects release `validator-v0.7.1`.
+0.8.0 or later. The workflow template below selects release `validator-v0.8.0`.
 
 Folders below `data/datasets/` may use descriptive names such as `light/`,
 `questionnaires/` or `longitudinal-reports/`. These are organizational
@@ -129,8 +129,8 @@ Commit and push the complete package to GitHub before configuring validation.
 Copy the contents of this one file from the validator repository:
 
 <p>
-  <a class="glc-action-link" href="https://github.com/GlobalLightCommons/glc-framework/blob/validator-v0.7.1/validator/templates/github-actions/validate-glc-dataset.yml">
-    Open the validator 0.7.1 workflow template
+  <a class="glc-action-link" href="https://github.com/GlobalLightCommons/glc-framework/blob/validator-v0.8.0/validator/templates/github-actions/validate-glc-dataset.yml">
+    Open the validator 0.8.0 workflow template
   </a>
 </p>
 
@@ -153,7 +153,7 @@ or the validator repository.
 3. Enter the complete filename `.github/workflows/validate-glc-dataset.yml`.
    GitHub creates the two folders automatically.
 4. Open the
-   [workflow template](https://github.com/GlobalLightCommons/glc-framework/blob/validator-v0.7.1/validator/templates/github-actions/validate-glc-dataset.yml)
+   [workflow template](https://github.com/GlobalLightCommons/glc-framework/blob/validator-v0.8.0/validator/templates/github-actions/validate-glc-dataset.yml)
    in another tab.
 5. Copy its complete contents and paste them into the new file.
 6. Select **Commit changes**.
@@ -182,7 +182,7 @@ that should be reviewed.
 
 <h2 id="results"><span class="step-number">4</span>Review errors and warnings</h2>
 
-### Metadata-only or metadata and data (schema 3.2.0)
+### Metadata-only or metadata and data (schema 4.0.0)
 
 For metadata-only submission, omit `dataset_file` from every dataset record.
 An empty `dataset_file: []` is also accepted; incomplete file-group objects are not.
@@ -213,7 +213,7 @@ summary statistics, confirm preprocessing or calibration, verify usable
 recording duration or contiguity, or compare declared sampling intervals with
 observed timestamp spacing. Timestamp checks test declared formats, not spacing.
 
-The workflow template selects validator 0.7.1 using a versioned workflow release
+The workflow template selects validator 0.8.0 using a versioned workflow release
 and an immutable container digest. Existing repositories pinned to older workflow
 releases must update their workflow reference to use the new validator. Updating
 the validator does not change a package's declared schema version.
