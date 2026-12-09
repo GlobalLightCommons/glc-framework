@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-qemu-action@v3
-      - name: Validate release identity and embedded tests
+      - name: Validate release identity and source regression tests
         env:
           IMAGE: ${{ inputs.image }}
           ARCH: ${{ matrix.architecture }}
@@ -25,7 +25,9 @@ jobs:
           set -euo pipefail
           [[ "$IMAGE" =~ ^ghcr.io/globallightcommons/glc-validator@sha256:[0-9a-f]{64}$ ]]
           test "$(docker run --rm --platform "linux/$ARCH" --entrypoint cat "$IMAGE" /repo/VERSION)" = '0.8.0'
-          docker run --rm --platform "linux/$ARCH" --entrypoint python "$IMAGE" -m unittest discover -s /repo/tests -v
+          docker run --rm --platform "linux/$ARCH" \
+            -v "$PWD/validator/tests:/repo/tests:ro" -w /repo \
+            --entrypoint python "$IMAGE" -m unittest discover -s tests -v
       - name: Verify container entrypoint against release fixtures
         env:
           IMAGE: ${{ inputs.image }}
