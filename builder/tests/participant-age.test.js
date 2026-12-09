@@ -7,7 +7,7 @@ function declaration(name) {
   assert(start >= 0, `Missing ${name}`);
   return source.slice(start, source.indexOf('\nfunction ', start + 1));
 }
-const context = vm.createContext({state: {participants: [], characteristics: []}});
+const context = vm.createContext({state: {participants: [], characteristics: []}, fields: {schemaVersion: {value: "3.2.0"}}});
 for (const name of ['isValidParticipantAge', 'participantFromSchema', 'buildParticipantsRows',
                     'isBlank', 'hasAnyValue', 'validationIssue', 'validateParticipantsForExport',
                     'csvEscape', 'rowsToCsv', 'buildParticipantsCsv']) {

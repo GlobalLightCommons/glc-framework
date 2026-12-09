@@ -51,6 +51,14 @@ class ParticipantAgeRangeTests(unittest.TestCase):
                 self.assertTrue(any("participant_age" in str(e) for e in report["errors"]), report["errors"])
                 self.assertEqual(report["coverage"]["recordings"], "not_assessed")
 
+    def test_schema_four_preserves_age_range_validation(self):
+        for value in ("26-30", "65-inf", "35"):
+            code, report = self.validate_age(value, "4.0.0")
+            self.assertEqual(code, 0, report)
+        for value in ("30-26", "121-inf", "9" * 5000):
+            code, report = self.validate_age(value, "4.0.0")
+            self.assertEqual(code, 1, report)
+
     def test_historical_schema_still_requires_exact_age(self):
         for value in ("26-30", "65-inf"):
             code, report = self.validate_age(value, "3.1.0")

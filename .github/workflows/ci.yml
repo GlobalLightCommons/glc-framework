@@ -19,9 +19,11 @@ jobs:
       - run: |
           node --check app.js
           node --check datetime-metadata.js
+          node --check temporal-metadata.js
           node tests/calibration.test.js
           node tests/participant-age.test.js
           node tests/datetime-metadata.test.js
+          node tests/temporal-metadata.test.js
           node tests/schema-ui-consistency.test.js
           node tests/summary-statistics.test.js
           node tests/dataset-recording.test.js
@@ -30,6 +32,7 @@ jobs:
           node tests/metadata-only.test.js
           node tests/schema-links.test.js
       - run: python3 ../scripts/check_schema_copies.py
+      - run: python3 ../scripts/check_schema_4_copies.py
       - run: node tests/registry-coverage.test.js
         working-directory: viewer
   builder-browser:
@@ -51,7 +54,12 @@ jobs:
         working-directory: builder
         env:
           TEMPLATE_TEST_OUTPUT: ${{ runner.temp }}/glc-template-browser
+      - run: node tests/temporal.browser.js
+        working-directory: builder
+        env:
+          TEMPORAL_TEST_OUTPUT: ${{ runner.temp }}/glc-temporal-browser
       - run: python builder/tests/validate-template-export.py "${{ runner.temp }}/glc-template-browser"
+      - run: python builder/tests/validate-temporal-export.py "${{ runner.temp }}/glc-temporal-browser"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -73,3 +81,6 @@ jobs:
           python-version: "3.11"
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
+      - name: Test framework assembly and package migration
+        if: matrix.component == 'registry'
+        run: python -m unittest discover -s ../tests -v

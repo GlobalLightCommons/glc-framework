@@ -1,0 +1,20 @@
+# Release template: activate only after validator-v0.8.0 points to the verified image-pin commit.
+name: Validate GLC Dataset
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: read
+  id-token: write
+  attestations: write
+
+jobs:
+  validate:
+    uses: GlobalLightCommons/glc-framework/.github/workflows/validate.yml@validator-v0.8.0
+    with:
+      datapackage: datapackage.json

@@ -682,6 +682,16 @@ function handleFormInput() {
 
 function handleFormChange(event) {
   if (event?.target === fields.schemaVersion) {
+    const records = [...state.datasets, ...(state.datasetTemplates || []).map(t => t.dataset || t), state.templateDraft].filter(Boolean);
+    if (fields.schemaVersion.value !== "4.0.0" && records.some(record => (record.fileGroups || []).some(group => group.temporalVersion === 4))) {
+      fields.schemaVersion.value = "4.0.0";
+      window.alert("This project contains schema 4.0.0 temporal metadata. Start a new project or restore the original backup to use 3.2.0 without losing those declarations.");
+    }
+    if (fields.schemaVersion.value === "4.0.0") {
+      for (const record of [...state.datasets, ...(state.datasetTemplates || []).map(t => t.dataset || t), state.templateDraft].filter(Boolean)) for (const group of record.fileGroups || []) GlcTemporal.migrateGroup(group);
+    }
+    syncControlsFromActiveGroup();
+    renderVariables();
     loadSchemaHelp(fields.schemaVersion.value);
   }
   syncDatasetControlsIfNeeded();
@@ -692,6 +702,7 @@ function handleFormChange(event) {
   syncFileRoleDataStateControls();
   updateCrossrefOptions();
   syncDatetimeControls();
+  syncCollectionTemporalControls();
   renderDatasetRecords();
   renderVariables();
   updatePreview();
@@ -752,7 +763,7 @@ function placeDatasetEditor(step) {
   });
   const participantAssociation = document.querySelector("#participant-associated-field");
   if (participantAssociation && templateMode) {
-    participantAssociation.hidden = !String(fields.schemaVersion.value || "3.2.0").startsWith("3.");
+    participantAssociation.hidden = !/^[34]\./.test(String(fields.schemaVersion.value || "3.2.0"));
   }
 }
 
@@ -799,7 +810,7 @@ function renderTemplateEditorControls() {
 }
 
 function syncParticipantAssociationControls() {
-  const schema3 = String(fields.schemaVersion.value || "3.2.0").startsWith("3.");
+  const schema3 = /^[34]\./.test(String(fields.schemaVersion.value || "3.2.0"));
   const associated = fields.participantAssociated.value !== "false";
   document.querySelector("#participant-associated-field").hidden = !schema3;
   fields.participantId.disabled = schema3 && !associated;
@@ -824,7 +835,7 @@ function syncActiveDatasetFromControls() {
   dataset.studyId = fields.studyId.value;
   dataset.participantAssociated = fields.participantAssociated.value !== "false";
   dataset.participantId = fields.participantId.value;
-  if (!String(fields.schemaVersion.value || "3.2.0").startsWith("3.")) {
+  if (!/^[34]\./.test(String(fields.schemaVersion.value || "3.2.0"))) {
     dataset.deviceId = fields.deviceId.value;
     dataset.deviceLocation = fields.deviceLocation.value.trim();
     dataset.samplingInterval = fields.samplingInterval.value;
@@ -981,7 +992,7 @@ function syncActiveSchemaPill(schemaVersion = fields.schemaVersion.value || "3.2
   const pill = document.querySelector("#active-schema-pill");
   if (!pill) return;
   const isCurrentSchema = schemaVersion === "3.2.0";
-  const profileFilename = String(schemaVersion).startsWith("3.")
+  const profileFilename = /^[34]\./.test(String(schemaVersion))
     ? "glc-dp-profile.json"
     : "gleam-dp-profile.json";
   pill.textContent = `Schema ${schemaVersion}`;
@@ -991,13 +1002,14 @@ function syncActiveSchemaPill(schemaVersion = fields.schemaVersion.value || "3.2
   pill.classList.toggle("schema-pill-legacy", !isCurrentSchema);
   pill.title = isCurrentSchema
     ? `Current GLC schema version: ${schemaVersion}`
-    : `Legacy GLC schema version: ${schemaVersion}`;
+    : schemaVersion === "4.0.0" ? "Development preview: GLC schema 4.0.0 requires validator 0.8.0" : `Legacy GLC schema version: ${schemaVersion}`;
 }
 
 function normalizeBuilderSchemaVersion(schemaVersion) {
   const version = String(schemaVersion || "").trim();
+  if (fields.schemaVersion.value === "4.0.0") return "4.0.0";
   if (version === "2.0.0" || version === "3.0.0" || version === "3.0.1" || version === "3.0.2" || version === "3.1.0") return "3.2.0";
-  if (version === "3.2.0") return version;
+  if (["3.2.0", "4.0.0"].includes(version)) return version;
   return "3.2.0";
 }
 
@@ -1159,8 +1171,8 @@ function applyDatasetSchemaHelp(schema) {
   ];
 
   const localHelp = [
-    [fields.datetimeSource, "Choose whether this file group has date/time columns or only a known collection date/time."],
-    [fields.collectionDatetime, "Collection date/time value to use when the file has no date/time column."],
+    [fields.datetimeSource, "Choose whether the main time anchor comes from columns or a fixed collection value."],
+    [fields.collectionDatetime, "Fixed collection date/time used as the main anchor; other temporal columns may coexist."],
   ];
 
   [
@@ -2404,7 +2416,7 @@ function datasetRecordFromSchema(dataset) {
     ? datasetFiles.map((fileGroup, index) => fileGroupFromSchema(fileGroup, terms, `File group ${index + 1}`))
     : [createFileGroup()];
 
-  if (!String(dataset.schema_version || "2.0.0").startsWith("3.")) {
+  if (!/^[34]\./.test(String(dataset.schema_version || "2.0.0"))) {
     const legacyGroup = record.fileGroups.find((group) => !group.auxiliary) || record.fileGroups[0];
     legacyGroup.deviceId = record.deviceId;
     legacyGroup.deviceLocation = record.deviceLocation;
@@ -2422,6 +2434,8 @@ function datasetRecordFromSchema(dataset) {
     datetimeTarget.datetimeTimeformat = datasetDatetime.dataset_datetime_timeformat || "";
   }
 
+  if (dataset.schema_version === "4.0.0") for (const group of record.fileGroups) group.temporalVersion = 4;
+  record.temporalImportOriginal = JSON.parse(JSON.stringify(dataset));
   return record;
 }
 
@@ -2488,6 +2502,11 @@ function fileGroupFromSchema(fileGroup, datasetTerms, fallbackName) {
     : "";
   group.terms = mergeTermsWithVariables(datasetTerms, fileGroup.dataset_file_variables);
   group.variableState = variableStateFromSchema(fileGroup.dataset_file_variables, fileGroup.primary_variables);
+  if (fileGroup.dataset_file_datetime?.dataset_file_datetime_type || (fileGroup.dataset_file_variables || []).some(v => GlcTemporal.types.includes(v.dataset_file_variables_type))) {
+    group.temporalVersion = 4;
+    group.collectionType = fileDatetime?.dataset_file_datetime_type || "";
+    group.collectionTimezone = fileDatetime?.dataset_file_datetime_timezone || "";
+  }
   group.name = group.role === "supporting" || group.auxiliary === true ? "Supporting file group" : "Primary file group";
   return group;
 }
@@ -2519,6 +2538,7 @@ function variableStateFromSchema(variables, primaryVariables) {
       unit: variable.dataset_file_variables_units || "",
       calibration: variable.dataset_file_variables_calibration || "",
       type: variable.dataset_file_variables_type || "",
+      ...GlcTemporal.readVariable(variable),
       factorLevelsText: formatFactorLevels(variable.dataset_file_variables_factor_levels),
       term,
       variableName: variable.dataset_file_variables_term?.variable_name || column,
@@ -2911,7 +2931,7 @@ function deviceSensorRowsToText(rows) {
 
 function renderDatasheets() {
   datasheetsList.innerHTML = "";
-  const schema3 = String(fields.schemaVersion.value || "3.2.0").startsWith("3.");
+  const schema3 = /^[34]\./.test(String(fields.schemaVersion.value || "3.2.0"));
   const datasheetRequired = new Set(state.entitySchemas.datasheet?.required || []);
   const modalityOptions = ["light", "accelerometer", "temperature", "other"];
   state.datasheets.forEach((datasheet, index) => {
@@ -3434,9 +3454,11 @@ function reusableTemplateSnapshot(dataset, existingTemplate = null) {
   snapshot.datasetId = "";
   snapshot.participantId = "";
   snapshot.templateId = "";
+  delete snapshot.temporalImportOriginal;
   snapshot.excludedTemplateGroupIds = [];
   snapshot.fileGroups = (snapshot.fileGroups || []).map((group) => {
     const reusable = cloneJson(group);
+    delete reusable.temporalMigrationOriginal;
     reusable.templateGroupId = reusable.templateGroupId || createBuilderId("group");
     reusable.files = [];
     reusable.filePathsArePackageRelative = false;
@@ -3447,7 +3469,12 @@ function reusableTemplateSnapshot(dataset, existingTemplate = null) {
   (existingTemplate?.dataset?.fileGroups || []).forEach((group) => {
     if (excluded.has(group.templateGroupId)
       && !snapshot.fileGroups.some((entry) => entry.templateGroupId === group.templateGroupId)) {
-      snapshot.fileGroups.push(cloneJson(group));
+      const restored = cloneJson(group);
+      delete restored.temporalMigrationOriginal;
+      restored.files = [];
+      restored.filePathsArePackageRelative = false;
+      if (restored.datetimeSource === "collection") restored.collectionDatetime = "";
+      snapshot.fileGroups.push(restored);
     }
   });
   return snapshot;
@@ -3536,7 +3563,7 @@ function buildDatasetTemplateFile(template) {
   dataset.studyId = "";
   return {
     builder_template_version: "1.0.0",
-    schema_version: "3.2.0",
+    schema_version: (dataset.fileGroups || []).some(group => group.temporalVersion === 4) ? "4.0.0" : "3.2.0",
     name: template.name,
     dataset,
   };
@@ -3553,7 +3580,7 @@ function datasetTemplateFromFile(payload) {
   if (!payload || payload.builder_template_version !== "1.0.0") {
     throw new Error("Choose a supported standalone dataset template downloaded from Datasets.");
   }
-  if (payload.schema_version !== "3.2.0") {
+  if (!["3.2.0", "4.0.0"].includes(payload.schema_version)) {
     throw new Error("This template uses an unsupported metadata schema version.");
   }
   if (typeof payload.name !== "string" || !payload.name.trim()) {
@@ -3570,7 +3597,7 @@ function datasetTemplateFromFile(payload) {
       || (term.label != null && typeof term.label !== "string"))) throw new Error("Invalid template variable terms.");
     Object.values(group.variableState).forEach(variable => {
       if (!variable || typeof variable !== "object" || Array.isArray(variable)
-        || Object.entries(variable).some(([key, value]) => key === "primary" ? typeof value !== "boolean" : typeof value !== "string")) {
+        || Object.entries(variable).some(([key, value]) => key === "primary" ? typeof value !== "boolean" : key === "timeStandalone" ? typeof value !== "boolean" && value !== "" : typeof value !== "string")) {
         throw new Error("Invalid template variable metadata.");
       }
     });
@@ -3721,7 +3748,7 @@ function restoreExcludedTemplateGroup() {
 
 function renderDatasetTemplateTools() {
   document.querySelector('[data-step="templates"]').hidden = !DATASET_TEMPLATES_ENABLED;
-  const schema3 = String(fields.schemaVersion.value || "3.2.0").startsWith("3.");
+  const schema3 = /^[34]\./.test(String(fields.schemaVersion.value || "3.2.0"));
   document.querySelector("#dataset-template-tools").hidden = !DATASET_TEMPLATES_ENABLED || !schema3
     || state.activeStep !== "datasets" || !state.datasetTemplates.length;
   document.querySelector("#dataset-template-save-tools").hidden = !DATASET_TEMPLATES_ENABLED || !schema3
@@ -3893,6 +3920,7 @@ function removeFileGroup(index) {
 
 function syncControlsFromActiveGroup() {
   const group = activeGroup();
+  if (group && fields.schemaVersion.value === "4.0.0") GlcTemporal.migrateGroup(group);
   if (!group) {
     return;
   }
@@ -3937,6 +3965,7 @@ function syncControlsFromActiveGroup() {
   fields.datetimeDate.value = group.datetimeDate || "";
   fields.datetimeTime.value = group.datetimeTime || "";
   syncDatetimeControls();
+  if (typeof GlcTemporal !== "undefined") syncTemporalControls(group);
   fileInput.value = "";
   recordingPathsInput.value = datasetFilePaths(group, activeDataset()).join("\n");
   fileSummary.textContent = group.files.length
@@ -3979,7 +4008,7 @@ function syncActiveGroupFromControls() {
   group.name = group.role === "supporting" || group.auxiliary === true
     ? "Supporting file group"
     : "Primary file group";
-  group.preprocessingBol = (fields.schemaVersion.value || "3.2.0") === "3.2.0"
+  group.preprocessingBol = ["3.2.0", "4.0.0"].includes((fields.schemaVersion.value || "3.2.0"))
     ? group.dataState === "" ? "" : group.dataState === "processed"
     : fields.preprocessingBol.value === "" ? "" : fields.preprocessingBol.value === "true";
   group.preprocessingDesc = fields.preprocessingDesc.value || "";
@@ -3990,6 +4019,7 @@ function syncActiveGroupFromControls() {
   group.datetimeTime = fields.datetimeTime.value || "";
   group.datetimeTimeformat = fields.datetimeTimeformat.value || "";
   group.variableState = collectCurrentVariableState(group);
+  if (fields.schemaVersion.value === "4.0.0") readTemporalControls(group);
 }
 
 function syncDeviceLocationTypeControls() {
@@ -4015,7 +4045,7 @@ function selectedFileModalities() {
 }
 
 function syncFileModalityControls() {
-  const schema3 = (fields.schemaVersion.value || "3.2.0") === "3.2.0";
+  const schema3 = ["3.2.0", "4.0.0"].includes((fields.schemaVersion.value || "3.2.0"));
   const modalities = selectedFileModalities();
   const includesOther = modalities.includes("other");
   const includesSensor = modalities.some((modality) => FILE_SENSOR_MODALITIES.has(modality));
@@ -4099,7 +4129,7 @@ function syncFileModalityControls() {
 }
 
 function syncFileRoleDataStateControls() {
-  const schema3 = (fields.schemaVersion.value || "3.2.0") === "3.2.0";
+  const schema3 = ["3.2.0", "4.0.0"].includes((fields.schemaVersion.value || "3.2.0"));
   const descriptionField = document.querySelector("#preprocessing-description-field");
   document.querySelector("#legacy-auxiliary-field").hidden = schema3;
   document.querySelector("#legacy-preprocessing-status-field").hidden = schema3;
@@ -4124,7 +4154,7 @@ function syncFileRoleDataStateControls() {
 }
 
 function syncTemporalResolutionControls() {
-  const schema3 = (fields.schemaVersion.value || "3.2.0") === "3.2.0";
+  const schema3 = ["3.2.0", "4.0.0"].includes((fields.schemaVersion.value || "3.2.0"));
   if (!schema3 && fields.temporalResolutionType?.value !== "fixed_interval") {
     fields.temporalResolutionType.value = "fixed_interval";
   }
@@ -4252,7 +4282,7 @@ function renderVariables() {
     .filter((entry) => entry.term)
     .map((entry) => `<option value="${escapeHtml(entry.term)}">${escapeHtml(entry.term)}</option>`)
     .join("");
-  const schema3 = (fields.schemaVersion.value || "3.2.0") === "3.2.0";
+  const schema3 = ["3.2.0", "4.0.0"].includes((fields.schemaVersion.value || "3.2.0"));
   const factorTypeGuidance = "Select Factor only for categorical variables with a finite set of defined levels, such as 0 = No and 1 = Yes. A numerical factor, coefficient, ratio, proportion, percentage, score, count, or other quantitatively meaningful value must be Numeric or Integer.";
 
   if (schema3) {
@@ -4281,14 +4311,14 @@ function renderVariables() {
   header.className = `variable-row variable-header${schema3 ? " schema-3-variable-row" : ""}`;
   header.innerHTML = `
     <span title="A principal or default variable used when analysing this file group.">Primary variable</span>
-    <span>File column</span>
-    <span>Label</span>
+    <span title="Exact header in the source CSV.">File column</span>
+    <span title="Readable title for this specific column, such as Acceleration along the X axis.">Label</span>
     ${schema3 ? "<span>Description / full question</span>" : ""}
     <span>${schema3 ? "Unit (UCUM preferred)" : "Units"}</span>
     <span>Calibration</span>
     ${schema3 ? "<span>Type</span><span>Factor levels</span>" : ""}
-    <span>Semantic term</span>
-    <span>Other name</span>
+    <span title="Reusable concept shared by columns measuring the same kind of quantity, such as acceleration for X, Y, and Z.">Semantic term</span>
+    <span title="Custom variable name used when the semantic term is other.">Other name</span>
   `;
   variablesTable.appendChild(header);
 
@@ -4302,7 +4332,7 @@ function renderVariables() {
     row.innerHTML = `
       <input type="checkbox" class="primary-check" data-column="${escapeHtml(column)}" aria-label="Select ${escapeHtml(column)} as a primary variable" ${saved.primary ? "checked" : ""} ${!schema3 && group.auxiliary ? "disabled" : ""} />
       <strong>${escapeHtml(column)}</strong>
-      <input type="text" class="label-input" data-column="${escapeHtml(column)}" value="${escapeHtml(saved.label || column)}" aria-label="Label for ${escapeHtml(column)}" />
+      <input type="text" class="label-input" data-column="${escapeHtml(column)}" value="${escapeHtml(saved.label || column)}" aria-label="Label for ${escapeHtml(column)}" title="Give this column a readable title that identifies the specific measurement or response." />
       ${schema3 ? `<textarea class="description-input" data-column="${escapeHtml(column)}" aria-label="Description or full question for ${escapeHtml(column)}" placeholder="Full question, source wording, or interpretation">${escapeHtml(saved.description || "")}</textarea>` : ""}
       <input type="text" class="unit-input" data-column="${escapeHtml(column)}" value="${escapeHtml(unitEnabled ? (saved.unit || guessUnit(column)) : "")}" aria-label="Unit for ${escapeHtml(column)}" title="${unitEnabled ? "Unit is required for numeric and integer variables. Choose a UCUM code or enter a precise custom unit." : "Units do not apply to string, boolean, or factor variables."}" ${schema3 ? 'list="ucum-unit-options"' : ""} ${unitEnabled ? "" : "disabled"} />
       <input type="text" class="calibration-input" data-column="${escapeHtml(column)}" value="${escapeHtml(saved.calibration || "N/A")}" aria-label="Calibration for ${escapeHtml(column)}" />
@@ -4314,13 +4344,15 @@ function renderVariables() {
           <option value="numeric">Numeric (quantitative)</option>
           <option value="integer">Integer (quantitative)</option>
           <option value="factor">Factor (categorical levels)</option>
+          ${fields.schemaVersion.value === "4.0.0" ? '<option value="datetime">Datetime</option><option value="date">Date</option><option value="time">Time</option>' : ""}
         </select>
         <textarea class="factor-levels-input" data-column="${escapeHtml(column)}" aria-label="Factor levels for ${escapeHtml(column)}" placeholder="value | label | optional description" ${variableType === "factor" ? "" : "disabled"}>${escapeHtml(saved.factorLevelsText || "")}</textarea>
       ` : ""}
-      <select class="term-select" data-column="${escapeHtml(column)}" aria-label="Semantic term for ${escapeHtml(column)}">${termOptions}</select>
-      <input type="text" class="other-name-input" data-column="${escapeHtml(column)}" value="${escapeHtml(saved.variableName || column)}" aria-label="Other variable name for ${escapeHtml(column)}" />
+      <select class="term-select" data-column="${escapeHtml(column)}" aria-label="Semantic term for ${escapeHtml(column)}" title="Select a concept. Several columns can use the same term when they measure the same kind of quantity.">${termOptions}</select>
+      <input type="text" class="other-name-input" data-column="${escapeHtml(column)}" value="${escapeHtml(saved.variableName || column)}" aria-label="Other variable name for ${escapeHtml(column)}" title="Used when Semantic term is other. Enter a name for the concept." />
     `;
     variablesTable.appendChild(row);
+    if (fields.schemaVersion.value === "4.0.0") renderTemporalVariableFields(row, column, saved, group);
     row.querySelector(".term-select").value = group.terms.some((entry) => entry.term === term) ? term : "other";
     if (schema3) {
       row.querySelector(".type-select").value = variableType;
@@ -4333,8 +4365,12 @@ function renderVariables() {
         unitInput.title = isQuantitative
           ? "Unit is required for numeric and integer variables. Choose a UCUM code or enter a precise custom unit."
           : "Units do not apply to string, boolean, or factor variables.";
-        if (!isQuantitative) {
-          unitInput.value = "";
+        if (!isQuantitative) { unitInput.value = ""; }
+        if (fields.schemaVersion.value === "4.0.0") {
+          group.variableState = collectCurrentVariableState(group);
+          GlcTemporal.applyDefaults(group, [column]);
+          renderVariables();
+          updatePreview();
         }
       });
     }
@@ -4379,6 +4415,7 @@ function collectCurrentVariableState(group) {
       return;
     }
     current[column] = {
+      ...current[column],
       primary: row.querySelector(".primary-check")?.checked || false,
       label: row.querySelector(".label-input")?.value || "",
       description: row.querySelector(".description-input")?.value || "",
@@ -4386,6 +4423,10 @@ function collectCurrentVariableState(group) {
       calibration: row.querySelector(".calibration-input")?.value || "",
       type: row.querySelector(".type-select")?.value || current[column]?.type || "",
       factorLevelsText: row.querySelector(".factor-levels-input")?.value || "",
+      format: row.querySelector(".temporal-format")?.value ?? current[column]?.format ?? "",
+      timezone: row.querySelector(".temporal-zone")?.value ?? current[column]?.timezone ?? "",
+      timeStandalone: row.querySelector(".temporal-standalone") ? ({true:true, false:false}[row.querySelector(".temporal-standalone").value] ?? "") : current[column]?.timeStandalone ?? "",
+      dateColumn: row.querySelector(".temporal-date")?.value ?? current[column]?.dateColumn ?? "",
       term: row.querySelector(".term-select")?.value || "other",
       variableName: row.querySelector(".other-name-input")?.value || column,
     };
@@ -4465,7 +4506,7 @@ function getVariableMetadata(group, schemaVersion) {
       dataset_file_variables_calibration: saved.calibration || null,
       dataset_file_variables_term: termObject,
     };
-    if (schemaVersion === "3.2.0") {
+    if (["3.2.0", "4.0.0"].includes(schemaVersion)) {
       metadata.dataset_file_variables_type = saved.type || "";
       if (saved.description) {
         metadata.dataset_file_variables_description = saved.description;
@@ -4479,6 +4520,7 @@ function getVariableMetadata(group, schemaVersion) {
     } else {
       metadata.dataset_file_variables_units = saved.unit || "Unknown";
     }
+    if (schemaVersion === "4.0.0") Object.assign(metadata, GlcTemporal.variableFields(saved));
     return metadata;
   });
 }
@@ -4523,6 +4565,7 @@ function recordingPathIssues(datasets) {
 }
 
 function buildDatasetFile(group, schemaVersion, record = {}) {
+  if (schemaVersion === "4.0.0") GlcTemporal.migrateGroup(group);
   const preprocessingDesc = group.preprocessingDesc
     .split(/\r?\n/)
     .map((line) => line.trim())
@@ -4535,17 +4578,17 @@ function buildDatasetFile(group, schemaVersion, record = {}) {
     dataset_file_timezone: group.fileTimezone || "",
     dataset_file_header_row: group.headerRow === "" ? null : Number(group.headerRow),
     dataset_file_preprocessing: {
-      dataset_file_preprocessing_bol: schemaVersion === "3.2.0"
+      dataset_file_preprocessing_bol: ["3.2.0", "4.0.0"].includes(schemaVersion)
         ? group.dataState === "processed"
         : group.preprocessingBol === "" ? null : Boolean(group.preprocessingBol),
-      dataset_file_preprocessing_desc: schemaVersion === "3.2.0"
+      dataset_file_preprocessing_desc: ["3.2.0", "4.0.0"].includes(schemaVersion)
         ? group.dataState === "processed" ? preprocessingDesc : null
         : group.preprocessingBol === true ? preprocessingDesc : null,
     },
     dataset_file_variables: getVariableMetadata(group, schemaVersion),
   };
 
-  if (schemaVersion === "3.2.0") {
+  if (["3.2.0", "4.0.0"].includes(schemaVersion)) {
     datasetFile.dataset_file_modality = [...(group.modalities || [])];
     if ((group.modalities || []).includes("other")) {
       datasetFile.dataset_file_modality_other = group.modalityOther || "";
@@ -4598,18 +4641,22 @@ function buildDatasetFile(group, schemaVersion, record = {}) {
     );
   }
 
-  if (schemaVersion !== "3.2.0") {
+  if (!["3.2.0", "4.0.0"].includes(schemaVersion)) {
     datasetFile.dataset_file_auxiliary = group.auxiliary === "" ? null : Boolean(group.auxiliary);
   }
 
   const primaryVariables = getPrimaryVariables(group);
   if (
-    (schemaVersion === "3.2.0" && (group.role === "primary" || primaryVariables.length > 0))
-    || (schemaVersion !== "3.2.0" && group.auxiliary !== true)
+    (["3.2.0", "4.0.0"].includes(schemaVersion) && (group.role === "primary" || primaryVariables.length > 0))
+    || (!["3.2.0", "4.0.0"].includes(schemaVersion) && group.auxiliary !== true)
   ) {
     datasetFile.primary_variables = primaryVariables;
   }
 
+  if (schemaVersion === "4.0.0") {
+    delete datasetFile.dataset_file_timezone;
+    datasetFile.dataset_file_datetime = GlcTemporal.anchor(group);
+  }
   return datasetFile;
 }
 
@@ -4634,29 +4681,29 @@ function buildDatasetRecordDraft(record) {
   const datasetRecord = {
     schema_version: schemaVersion,
     dataset_internal_id: record.datasetId || "",
-    ...(schemaVersion === "3.2.0" ? {
+    ...(["3.2.0", "4.0.0"].includes(schemaVersion) ? {
       dataset_participant_associated: record.participantAssociated !== false,
     } : {}),
     dataset_crossref: {
       dataset_crossref_study_id: record.studyId || "",
-      ...(schemaVersion === "3.2.0" && record.participantAssociated === false
+      ...(["3.2.0", "4.0.0"].includes(schemaVersion) && record.participantAssociated === false
         ? {}
         : { dataset_crossref_participant_id: record.participantId || "" }),
     },
     dataset_timezone: record.datasetTimezone || "",
-    dataset_location: schemaVersion === "3.2.0"
+    dataset_location: ["3.2.0", "4.0.0"].includes(schemaVersion)
       ? [
           record.latitude === "" ? null : Number(record.latitude),
           record.longitude === "" ? null : Number(record.longitude),
         ]
       : [record.latitude || "", record.longitude || ""],
-    ...(schemaVersion === "3.2.0" && record.includeRecordings === false ? {} : {
+    ...(["3.2.0", "4.0.0"].includes(schemaVersion) && record.includeRecordings === false ? {} : {
       dataset_variable_terms: getDatasetVariableTerms(fileGroups),
       dataset_file: fileGroups.map((group) => buildDatasetFile(group, schemaVersion, record)),
     }),
   };
 
-  if (schemaVersion !== "3.2.0") {
+  if (!["3.2.0", "4.0.0"].includes(schemaVersion)) {
     datasetRecord.dataset_instructions = record.instructions || "";
     datasetRecord.dataset_crossref.dataset_crossref_device_id = record.deviceId || "";
     datasetRecord.dataset_device_location = record.deviceLocation || "";
@@ -4664,11 +4711,12 @@ function buildDatasetRecordDraft(record) {
     datasetRecord.dataset_datetime = datasetDatetime;
   }
 
-  if (schemaVersion === "3.2.0") {
+  if (["3.2.0", "4.0.0"].includes(schemaVersion)) {
     if (!isBlank(record.recordingDuration)) datasetRecord.dataset_recording_duration = Number(record.recordingDuration);
     if (!isBlank(record.recordingDurationUnit)) datasetRecord.dataset_recording_duration_unit = record.recordingDurationUnit;
     if (!isBlank(record.recordingContiguity)) datasetRecord.dataset_recording_contiguity = record.recordingContiguity;
   }
+  if (schemaVersion === "4.0.0") delete datasetRecord.dataset_timezone;
   return datasetRecord;
 }
 
@@ -4714,6 +4762,11 @@ function syncDatetimeControls() {
   fields.datetimeDate.disabled = usesCollectionDate;
   fields.datetimeTime.disabled = usesCollectionDate;
   fields.datetimeTimeformat.disabled = usesCollectionDate || !fields.datetimeTime.value;
+  const v4 = fields.schemaVersion.value === "4.0.0";
+  fields.datetimeTimeformat.closest("label").hidden = v4;
+  fields.datetimeDateformat.closest("label").hidden = v4 && !usesCollectionDate;
+  fields.datetimeDateformat.required = !v4 || usesCollectionDate;
+  document.querySelectorAll(".collection-v4").forEach(el => {el.hidden = !v4 || !usesCollectionDate;});
 }
 
 function buildStudyDraft() {
@@ -4837,7 +4890,7 @@ function buildDevicesDraft({ includeEmpty = false } = {}) {
 function buildDatasheetsDraft({ includeEmpty = false } = {}) {
   const datasheets = includeEmpty && state.datasheets.length === 0 ? [createDatasheet()] : state.datasheets;
   const schemaVersion = fields.schemaVersion.value || "3.2.0";
-  const schema3 = String(schemaVersion).startsWith("3.");
+  const schema3 = /^[34]\./.test(String(schemaVersion));
   const rows = datasheets
     .filter((entry) => includeEmpty || entry.id || entry.manufacturer || entry.model)
     .map((entry) => {
@@ -4937,7 +4990,7 @@ function buildDataPackage() {
   }
 
   return {
-    profile: `${schemaBase}/${schemaVersion === "3.2.0" ? "glc-dp-profile.json" : "gleam-dp-profile.json"}`,
+    profile: `${schemaBase}/${["3.2.0", "4.0.0"].includes(schemaVersion) ? "glc-dp-profile.json" : "gleam-dp-profile.json"}`,
     schema_version: schemaVersion,
     name: fields.packageName.value,
     title: fields.packageTitle.value,
@@ -5564,6 +5617,8 @@ function validateParticipantsForExport() {
     }
     if (isBlank(participant.age)) {
       issues.push(validationIssue("Participants", `Participant ${label}: age is missing.`));
+    } else if (!["3.2.0", "4.0.0"].includes(fields.schemaVersion.value) && !/^\d+$/.test(String(participant.age).trim())) {
+      issues.push(validationIssue("Participants", `Participant ${label}: age ranges require schema 3.2.0 or later. Keep the original age band and select a supported version; do not replace it with a midpoint.`));
     } else if (!isValidParticipantAge(participant.age)) {
       issues.push(validationIssue("Participants", `Participant ${label}: age must be an integer (35), an inclusive integer range (26-30), or an inclusive lower bound (65-inf means age 65 or older). Finite ages/endpoints must be from 0 to 120, with lower no greater than upper.`));
     }
@@ -5679,7 +5734,7 @@ function validateDevicesForExport() {
 
 function validateDatasheetsForExport() {
   const issues = [];
-  const schema3 = String(fields.schemaVersion.value || "3.2.0").startsWith("3.");
+  const schema3 = /^[34]\./.test(String(fields.schemaVersion.value || "3.2.0"));
   const datasheetIds = new Set();
   const datasheetIdProperty = state.entitySchemas.datasheet?.properties?.datasheet_id;
   const datasheets = state.datasheets.filter((entry) => hasAnyValue([
@@ -5810,7 +5865,7 @@ function validateDatasetsForExport() {
 
   datasetsWithContent.forEach((dataset, datasetIndex) => {
     const label = dataset.datasetId || `record ${datasetIndex + 1}`;
-    if (schemaVersion === "3.2.0") {
+    if (["3.2.0", "4.0.0"].includes(schemaVersion)) {
       const recording = [dataset.recordingDuration, dataset.recordingDurationUnit, dataset.recordingContiguity];
       if (recording.some((value) => !isBlank(value)) && recording.some(isBlank)) {
         issues.push(validationIssue("Datasets", `Dataset ${label}: recording duration, unit, and contiguity must be supplied together or all omitted.`));
@@ -5823,13 +5878,13 @@ function validateDatasetsForExport() {
     [
       [dataset.datasetId, "dataset ID"],
       [dataset.studyId, "study ID"],
-      ...(schemaVersion !== "3.2.0" || dataset.participantAssociated !== false
+      ...(!["3.2.0", "4.0.0"].includes(schemaVersion) || dataset.participantAssociated !== false
         ? [[dataset.participantId, "participant ID"]]
         : []),
-      [dataset.datasetTimezone, "dataset timezone"],
+      ...(schemaVersion === "4.0.0" ? [] : [[dataset.datasetTimezone, "dataset timezone"]]),
       [dataset.latitude, "dataset location latitude"],
       [dataset.longitude, "dataset location longitude"],
-      ...(schemaVersion === "3.2.0" ? [] : [
+      ...(["3.2.0", "4.0.0"].includes(schemaVersion) ? [] : [
         [dataset.deviceId, "device ID"],
         [dataset.deviceLocation, "device location"],
         [dataset.samplingInterval, "sampling interval"],
@@ -5851,34 +5906,34 @@ function validateDatasetsForExport() {
     if (!isBlank(dataset.studyId) && studyId && dataset.studyId !== studyId) {
       issues.push(validationIssue("Datasets", `Dataset ${label}: study ID does not match the Study page ID.`));
     }
-    if (!isBlank(dataset.datasetTimezone) && !isRecognizedTimeZone(dataset.datasetTimezone)) {
+    if (schemaVersion !== "4.0.0" && !isBlank(dataset.datasetTimezone) && !isRecognizedTimeZone(dataset.datasetTimezone)) {
       issues.push(validationIssue("Datasets", `Dataset ${label}: ${timeZoneIssueMessage("dataset timezone", dataset.datasetTimezone)}`));
     }
-    if (schemaVersion === "3.2.0" && !isBlank(dataset.latitude) && !isFiniteNumberValue(dataset.latitude)) {
+    if (["3.2.0", "4.0.0"].includes(schemaVersion) && !isBlank(dataset.latitude) && !isFiniteNumberValue(dataset.latitude)) {
       issues.push(validationIssue("Datasets", `Dataset ${label}: dataset location latitude must be numeric.`));
     }
-    if (schemaVersion === "3.2.0" && !isBlank(dataset.longitude) && !isFiniteNumberValue(dataset.longitude)) {
+    if (["3.2.0", "4.0.0"].includes(schemaVersion) && !isBlank(dataset.longitude) && !isFiniteNumberValue(dataset.longitude)) {
       issues.push(validationIssue("Datasets", `Dataset ${label}: dataset location longitude must be numeric.`));
     }
     if (!isBlank(dataset.participantId) && !participantIds.has(dataset.participantId)) {
       issues.push(validationIssue("Datasets", `Dataset ${label}: participant ID does not match any participant row.`));
     }
-    if (schemaVersion === "3.2.0" && dataset.participantAssociated === false && !isBlank(dataset.participantId)) {
+    if (["3.2.0", "4.0.0"].includes(schemaVersion) && dataset.participantAssociated === false && !isBlank(dataset.participantId)) {
       issues.push(validationIssue("Datasets", `Dataset ${label}: participant ID must be empty when no participant is associated.`));
     }
     if (!isBlank(dataset.participantId)) {
       referencedParticipantIds.add(dataset.participantId);
     }
-    if (schemaVersion !== "3.2.0" && !isBlank(dataset.deviceId) && !deviceIds.has(dataset.deviceId)) {
+    if (!["3.2.0", "4.0.0"].includes(schemaVersion) && !isBlank(dataset.deviceId) && !deviceIds.has(dataset.deviceId)) {
       issues.push(validationIssue("Datasets", `Dataset ${label}: device ID does not match any device record.`));
     }
-    if (schemaVersion !== "3.2.0"
+    if (!["3.2.0", "4.0.0"].includes(schemaVersion)
       && !isBlank(dataset.samplingInterval)
       && (!isFiniteNumberValue(dataset.samplingInterval) || Number(dataset.samplingInterval) < 0)) {
       issues.push(validationIssue("Datasets", `Dataset ${label}: sampling interval must be a non-negative number.`));
     }
 
-    if (schemaVersion === "3.2.0" && dataset.includeRecordings === false) return;
+    if (["3.2.0", "4.0.0"].includes(schemaVersion) && dataset.includeRecordings === false) return;
     const fileGroups = dataset.fileGroups || [];
     if (fileGroups.length === 0) {
       issues.push(validationIssue("Datasets", `Dataset ${label}: at least one file group is missing.`));
@@ -5887,8 +5942,9 @@ function validateDatasetsForExport() {
 
     fileGroups.forEach((group, groupIndex) => {
       const groupLabel = `Dataset ${label}, file group ${groupIndex + 1}`;
+      if (schemaVersion === "4.0.0") for (const message of GlcTemporal.issues(group)) issues.push(validationIssue("Datasets", `${groupLabel}: ${message}`));
       [
-        ...(schemaVersion === "3.2.0" ? [
+        ...(["3.2.0", "4.0.0"].includes(schemaVersion) ? [
           [group.modalities?.length ? group.modalities : "", "file modality"],
           ...(fileGroupRequiresDevice(group) ? [
             [group.deviceId, "device ID"],
@@ -5900,23 +5956,23 @@ function validateDatasetsForExport() {
         ] : []),
         [group.fileFormat, "file format"],
         [group.encoding, "encoding"],
-        [group.fileTimezone, "file timezone"],
-        ...(schemaVersion === "3.2.0" ? [
+        ...(schemaVersion === "4.0.0" ? [] : [[group.fileTimezone, "file timezone"]]),
+        ...(["3.2.0", "4.0.0"].includes(schemaVersion) ? [
           [group.role, "file role"],
           [group.dataState, "data state"],
         ] : [[group.auxiliary, "auxiliary file status"]]),
         [group.datetimeSource, "datetime source"],
-        [group.datetimeDateformat, "date/datetime format"],
+        ...(schemaVersion === "4.0.0" ? [] : [[group.datetimeDateformat, "date/datetime format"]]),
       ].forEach(([value, fieldName]) => {
         if (isBlank(value)) {
           issues.push(validationIssue("Datasets", `${groupLabel}: ${fieldName} is missing.`));
         }
       });
 
-      if (schemaVersion === "3.2.0" && !isBlank(group.deviceId) && !deviceIds.has(group.deviceId)) {
+      if (["3.2.0", "4.0.0"].includes(schemaVersion) && !isBlank(group.deviceId) && !deviceIds.has(group.deviceId)) {
         issues.push(validationIssue("Datasets", `${groupLabel}: device ID does not match any device record.`));
       }
-      if (schemaVersion === "3.2.0") {
+      if (["3.2.0", "4.0.0"].includes(schemaVersion)) {
         const modalities = group.modalities || [];
         if (dataset.participantAssociated === false
           && ["body_worn", "participant_proximal"].includes(group.deviceLocationType)) {
@@ -5970,7 +6026,7 @@ function validateDatasetsForExport() {
           issues.push(validationIssue("Datasets", `${groupLabel}: optional device metadata must include device ID, location, and location type as a complete set.`));
         }
       }
-      if (schemaVersion === "3.2.0" && group.temporalResolutionType === "fixed_interval") {
+      if (["3.2.0", "4.0.0"].includes(schemaVersion) && group.temporalResolutionType === "fixed_interval") {
         if (isBlank(group.samplingInterval) || !isFiniteNumberValue(group.samplingInterval) || Number(group.samplingInterval) <= 0) {
           issues.push(validationIssue("Datasets", `${groupLabel}: temporal resolution value must be a positive number.`));
         }
@@ -5986,13 +6042,13 @@ function validateDatasetsForExport() {
         && (!Number.isInteger(Number(group.headerRow)) || Number(group.headerRow) < 1)) {
         issues.push(validationIssue("Datasets", `${groupLabel}: header row must be an integer of 1 or greater.`));
       }
-      if (!isBlank(group.fileTimezone) && !isRecognizedTimeZone(group.fileTimezone)) {
+      if (schemaVersion !== "4.0.0" && !isBlank(group.fileTimezone) && !isRecognizedTimeZone(group.fileTimezone)) {
         issues.push(validationIssue("Datasets", `${groupLabel}: ${timeZoneIssueMessage("file timezone", group.fileTimezone)}`));
       }
       if (!group.columns || group.columns.length === 0) {
         issues.push(validationIssue("Datasets", `${groupLabel}: no variables/columns are listed.`));
       }
-      if (schemaVersion === "3.2.0") {
+      if (["3.2.0", "4.0.0"].includes(schemaVersion)) {
         (group.columns || []).forEach((column) => {
           const variable = group.variableState?.[column] || {};
           if (isBlank(variable.type)) {
@@ -6028,22 +6084,22 @@ function validateDatasetsForExport() {
       if (group.datetimeSource === "collection" && isBlank(group.collectionDatetime)) {
         issues.push(validationIssue("Datasets", `${groupLabel}: collection date/time value is missing.`));
       }
-      if (group.datetimeTime && isBlank(group.datetimeTimeformat)) {
+      if (schemaVersion !== "4.0.0" && group.datetimeTime && isBlank(group.datetimeTimeformat)) {
         issues.push(validationIssue("Datasets", `${groupLabel}: time format is missing for the separate time column.`));
       }
-      if (schemaVersion === "3.2.0" && group.dataState === "processed" && isBlank(group.preprocessingDesc)) {
+      if (["3.2.0", "4.0.0"].includes(schemaVersion) && group.dataState === "processed" && isBlank(group.preprocessingDesc)) {
         issues.push(validationIssue("Datasets", `${groupLabel}: preprocessing/provenance description is missing for processed data.`));
       }
-      if (schemaVersion !== "3.2.0" && group.preprocessingBol === true && isBlank(group.preprocessingDesc)) {
+      if (!["3.2.0", "4.0.0"].includes(schemaVersion) && group.preprocessingBol === true && isBlank(group.preprocessingDesc)) {
         issues.push(validationIssue("Datasets", `${groupLabel}: preprocessing description is missing.`));
       }
-      if (schemaVersion === "3.2.0" && group.role === "primary" && getPrimaryVariables(group).length === 0) {
+      if (["3.2.0", "4.0.0"].includes(schemaVersion) && group.role === "primary" && getPrimaryVariables(group).length === 0) {
         issues.push(validationIssue("Datasets", `${groupLabel}: select at least one primary variable. A primary variable is a principal or default variable used to analyse this file group.`));
       }
       if (getPrimaryVariables(group).length > 4) {
         issues.push(validationIssue("Datasets", `${groupLabel}: no more than four primary variables are allowed.`));
       }
-      if (schemaVersion !== "3.2.0" && group.auxiliary !== true && getPrimaryVariables(group).length === 0) {
+      if (!["3.2.0", "4.0.0"].includes(schemaVersion) && group.auxiliary !== true && getPrimaryVariables(group).length === 0) {
         issues.push(validationIssue("Datasets", `${groupLabel}: at least one primary variable should be selected.`));
       }
     });
@@ -6721,7 +6777,7 @@ async function buildPackageZipFiles() {
     });
   }
 
-  const profileFilename = schemaVersion === "3.2.0"
+  const profileFilename = ["3.2.0", "4.0.0"].includes(schemaVersion)
     ? "glc-dp-profile.json"
     : "gleam-dp-profile.json";
   const schemaFiles = await Promise.all([...ZIP_SCHEMA_FILES, profileFilename].map(async (filename) => {
@@ -6896,3 +6952,95 @@ window.addEventListener("beforeunload", (event) => {
   event.preventDefault();
   event.returnValue = "";
 });
+
+function renderTemporalVariableFields(row, column, saved, group) {
+  const select = row.querySelector(".type-select");
+  if (!select) return;
+  const heading = row.querySelector("strong");
+  const rename = document.createElement("button");
+  rename.type = "button";
+  rename.textContent = "Edit column name";
+  rename.setAttribute("aria-label", `Edit column name for ${column}`);
+  rename.addEventListener("click", () => {
+    const name = window.prompt("Exact column header in the data file. This updates metadata references; it does not rename headers inside your data file.", column)?.trim();
+    if (!name || name === column) return;
+    group.variableState = collectCurrentVariableState(group);
+    try { GlcTemporal.renameColumn(group, column, name); }
+    catch (error) { window.alert(error.message); return; }
+    refreshDatetimeColumnOptions(group);
+    fields.datetimeDate.value = group.datetimeDate || "";
+    fields.datetimeTime.value = group.datetimeTime || "";
+    renderVariables(); updatePreview();
+  });
+  heading.appendChild(rename);
+  const cell = document.createElement("div");
+  select.replaceWith(cell); cell.appendChild(select);
+  if (!GlcTemporal.types.includes(saved.type)) return;
+  const panel = document.createElement("div");
+  panel.className = "temporal-variable-panel";
+  const eligible = group.columns.filter(name => group.variableState[name]?.type === "date");
+  if (saved.dateColumn && !eligible.includes(saved.dateColumn)) eligible.push(saved.dateColumn);
+  panel.innerHTML = `
+    <strong>Temporal settings for ${escapeHtml(column)}</strong>
+    <label><input type="checkbox" class="temporal-apply" data-column="${escapeHtml(column)}" /> Apply common settings</label>
+    <label>Format<input class="temporal-format" value="${escapeHtml(saved.format || "")}" required aria-label="Format for ${escapeHtml(column)}" /></label>
+    ${saved.type !== "date" ? `<label>Timezone<input class="temporal-zone" list="timezone-options" value="${escapeHtml(saved.timezone || "")}" aria-label="Timezone for ${escapeHtml(column)}" /></label>` : ""}
+    ${saved.type === "time" ? `<label>Does this time belong to a date column?<select class="temporal-standalone" required><option value="">Choose</option><option value="false">Yes — select a date column</option><option value="true">No — standalone clock time</option></select></label>
+    <label class="temporal-date-label">Corresponding date column<select class="temporal-date"><option value="">Select date column</option>${eligible.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}${group.variableState[name]?.type === "date" ? "" : " (invalid reference)"}</option>`).join("")}</select></label>` : ""}
+  `;
+  row.appendChild(panel);
+  const standalone = panel.querySelector(".temporal-standalone");
+  const date = panel.querySelector(".temporal-date");
+  if (standalone) {
+    standalone.value = typeof saved.timeStandalone === "boolean" ? String(saved.timeStandalone) : "";
+    date.value = saved.dateColumn || "";
+    const sync = () => {
+      date.closest("label").hidden = standalone.value !== "false";
+      date.required = standalone.value === "false";
+      if (standalone.value === "true") date.value = "";
+      panel.querySelector(".temporal-zone").required = standalone.value === "false";
+    };
+    sync(); standalone.addEventListener("change", sync);
+  } else if (saved.type === "datetime") panel.querySelector(".temporal-zone").required = true;
+}
+
+function syncTemporalControls(group) {
+  const v4 = fields.schemaVersion.value === "4.0.0";
+  document.querySelector("#temporal-defaults").hidden = !v4;
+  fields.datasetTimezone.closest("label").hidden = v4;
+  fields.datasetTimezone.required = !v4;
+  fields.fileTimezone.closest("label").hidden = v4;
+  const defaults = group.temporalDefaults || {};
+  for (const kind of ["date", "time", "datetime"]) document.querySelector(`#common-${kind}-format`).value = defaults[kind] || "";
+  document.querySelector("#common-timezone").value = defaults.timezone || "";
+  document.querySelector("#collection-type").value = group.collectionType || "";
+  document.querySelector("#collection-timezone").value = group.collectionTimezone || "";
+  syncCollectionTemporalControls();
+}
+
+function syncCollectionTemporalControls() {
+  const enabled = fields.schemaVersion.value === "4.0.0" && fields.datetimeSource.value === "collection";
+  const type = document.querySelector("#collection-type");
+  const zone = document.querySelector("#collection-timezone");
+  type.required = enabled;
+  document.querySelector("#collection-zone-label").hidden = !enabled || type.value !== "datetime";
+  zone.required = enabled && type.value === "datetime";
+}
+
+function readTemporalControls(group) {
+  group.temporalDefaults = {timezone: document.querySelector("#common-timezone").value.trim()};
+  for (const kind of ["date", "time", "datetime"]) group.temporalDefaults[kind] = document.querySelector(`#common-${kind}-format`).value.trim();
+  group.collectionType = document.querySelector("#collection-type").value;
+  group.collectionTimezone = document.querySelector("#collection-timezone").value.trim();
+}
+
+document.querySelector("#apply-temporal-defaults").addEventListener("click", () => {
+  const group = activeGroup();
+  group.variableState = collectCurrentVariableState(group);
+  readTemporalControls(group);
+  const selected = [...variablesTable.querySelectorAll(".temporal-apply:checked")].map(input => input.dataset.column);
+  GlcTemporal.applyDefaults(group, selected, true);
+  renderVariables(); updatePreview();
+});
+document.querySelector("#collection-type").addEventListener("change", syncCollectionTemporalControls);
+fields.datetimeSource.addEventListener("change", syncCollectionTemporalControls);

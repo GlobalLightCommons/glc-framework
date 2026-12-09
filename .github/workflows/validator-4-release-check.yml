@@ -1,0 +1,57 @@
+name: Verify validator 0.8.0 release for schema 4.0.0
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: Published ghcr.io/globallightcommons/glc-validator@sha256 digest for validator 0.8.0
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        architecture: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - name: Validate release identity and embedded tests
+        env:
+          IMAGE: ${{ inputs.image }}
+          ARCH: ${{ matrix.architecture }}
+        run: |
+          set -euo pipefail
+          [[ "$IMAGE" =~ ^ghcr.io/globallightcommons/glc-validator@sha256:[0-9a-f]{64}$ ]]
+          test "$(docker run --rm --platform "linux/$ARCH" --entrypoint cat "$IMAGE" /repo/VERSION)" = '0.8.0'
+          docker run --rm --platform "linux/$ARCH" --entrypoint python "$IMAGE" -m unittest discover -s /repo/tests -v
+      - name: Verify container entrypoint against release fixtures
+        env:
+          IMAGE: ${{ inputs.image }}
+          ARCH: ${{ matrix.architecture }}
+        run: |
+          set -euo pipefail
+          for schema in 3.0.2 3.1.0 3.2.0 4.0.0; do
+            mkdir -p "$RUNNER_TEMP/release/$schema"
+            docker run --rm --platform "linux/$ARCH" \
+              -v "$PWD/validator/tests/fixtures/schema-$schema/pass:/data:ro" \
+              -v "$RUNNER_TEMP/release/$schema:/out" -w /data \
+              -e VALIDATOR_IMAGE="$IMAGE" -e VALIDATION_JSON=/out/validation.json \
+              -e VALIDATION_MANIFEST=/out/manifest.json "$IMAGE" datapackage.json
+          done
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          for schema in ('3.0.2', '3.1.0', '3.2.0', '4.0.0'):
+              report = json.loads((Path(os.environ['RUNNER_TEMP']) / 'release' / schema / 'validation.json').read_text())
+              assert report['validator_version'] == '0.8.0', report
+              assert report['schema_version'] == schema, report
+              assert report['validator_image'] == os.environ['IMAGE'], report
+              assert report['coverage']['recordings'] == 'pass', report
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validator-0.8.0-release-${{ matrix.architecture }}
+          path: ${{ runner.temp }}/release/
