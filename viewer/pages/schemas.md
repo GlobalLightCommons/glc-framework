@@ -5,7 +5,7 @@ permalink: /schemas/
 toc: true
 ---
 
-The GLC 3.2.0 schemas define the structure, constraints, and relationships of
+The GLC 4.0.0 schemas define the structure, constraints, and relationships of
 metadata used to describe light-exposure and optical-measurement studies.
 The schemas are maintained in the
 [GLC framework repository](https://github.com/GlobalLightCommons/glc-framework).
@@ -21,11 +21,11 @@ Resources marked with `*` are required.
 meaning age 65 or older). Finite ages/endpoints must be integers from 0 to 120,
 with the lower endpoint no greater than the upper endpoint. Use lowercase `inf`
 only as the upper endpoint. Preserve age bands without estimating midpoints.
-Use validator 0.7.1 or later for packages containing age ranges.
-[Get the 0.7.1 validation workflow]({{ '/validate/#workflow' | relative_url }}).
+Use validator 0.8.0 or later for packages containing age ranges.
+[Get the 0.8.0 validation workflow]({{ '/validate/#workflow' | relative_url }}).
 
-<a class="glc-download-button" href="{{ '/assets/downloads/glc-schemas-3.2.0.zip' | relative_url }}" download>
-  Download the GLC 3.2.0 schema bundle (.zip)
+<a class="glc-download-button" href="{{ '/assets/downloads/glc-schemas-4.0.0.zip' | relative_url }}" download>
+  Download the GLC 4.0.0 schema bundle (.zip)
 </a>
 
 [How to prepare and validate a data package]({{ '/validate/#prepare' | relative_url }}).
@@ -66,8 +66,12 @@ levels or a metadata-only flag to their metadata. An orange **Metadata only**
 registry badge means recording contents were not assessed, not that the
 metadata failed validation.
 
-These submission rules apply to schema 3.2.0 with validator 0.7.0 or later.
+These submission rules apply to schema 4.0.0 with validator 0.8.0 or later.
 
 </details>
+
+[Temporal types, date references and timezone rules]({{ '/schema-4-temporal/' | relative_url }}).
+
+Age ranges remain supported in schema 3.2.0 with validator 0.7.1 or later.
 
 ## Resource schemas

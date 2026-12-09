@@ -1,4 +1,3 @@
-# Substitute the verified immutable image, then install as .github/workflows/validate.yml.
 name: Reusable GLC validation
 
 on:
@@ -21,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      VALIDATOR_IMAGE_TAG: __VERIFIED_VALIDATOR_0_8_0_IMAGE__
+      VALIDATOR_IMAGE_TAG: ghcr.io/globallightcommons/glc-validator@sha256:849ef3b0c805daa54d4ac87e81906bbb4198d81d021f38387bf732fd94fec74e
 
     steps:
       - name: Checkout dataset repository

@@ -1,8 +1,9 @@
-# GLC schema 4.0.0 / validator 0.8.0 — staged release
+# GLC schema 4.0.0 / validator 0.8.0
 
-Status: implemented in source; not published. The builder defaults to released
-3.2.0 and offers 4.0.0 explicitly as a development preview. Published validator
-pins and the active viewer schema reference remain unchanged until publication.
+Schema 4.0.0 is the default for new and imported builder projects and the
+current viewer/schema reference. Validator 0.8.0 is published and verified on
+AMD64 and ARM64. Historical schema bundles and 3.2.0 age-range support remain
+available without changing their published definitions.
 
 ## Metadata contract
 
@@ -68,24 +69,26 @@ validation behavior. Do not replace age bands with midpoint estimates. The
 4.0.0 validator retains existing metadata-only, calibration, participant
 association and recording checks.
 
-## Release sequence
+## Publication evidence
 
-1. Review/integrate source changes and run CI (including browser ZIP validation).
-   Keep pre-existing tutorial/hosting changes distinct in release review.
-2. Publish validator **0.8.0** from the reviewed source using `publish-image.yml`.
-   Record its source revision and immutable digest from `validator-release.json`.
-3. Run the 4.0.0 fixture and old-version regression packages using that exact
-   published image, including a metadata-only package and offset-mismatch case.
-4. Substitute the verified immutable image into
-   `templates/github-actions/4.0.0/reusable-validate.yml.in` and install the
-   reusable workflow. Tag the verified image-pin commit `validator-v0.8.0`, then
-   activate `validate-glc-dataset.yml.in` as the dataset workflow template.
-   Replace deployment pins only after verification. Never invent
-   a digest or use the old 0.7.0 pin for 4.0.0 data.
-5. Switch builder default/reset/import-upgrade targets and the current-schema
-   pill to 4.0.0, update current viewer `_data` to the canonical 4.0.0 bundle,
-   update the current download/reference and general tutorial default together.
-   Retain historical bundles/downloads. Extend active-copy checks accordingly.
-6. Migrate/revalidate dependent dataset packages separately; preserve originals.
+- Published validator source: `4e78a4d45225b44f1c02191f03f0e635e5e511ff`.
+- [Image publication](https://github.com/GlobalLightCommons/glc-framework/actions/runs/48338935094).
+- [Published-image verification on both architectures](https://github.com/GlobalLightCommons/glc-framework/actions/runs/48356133373).
+- Immutable image: `ghcr.io/globallightcommons/glc-validator@sha256:849ef3b0c805daa54d4ac87e81906bbb4198d81d021f38387bf732fd94fec74e`.
+- Dataset workflow: `GlobalLightCommons/glc-framework/.github/workflows/validate.yml@validator-v0.8.0`.
+- Machine-readable identity: [validator-0.8.0-release.json](validator-0.8.0-release.json).
 
-No existing remote package or deployed service is modified by this source work.
+Verification covers all 175 validator tests and complete 3.0.2, 3.1.0, 3.2.0 and
+4.0.0 packages using the published container entrypoint. The tests include
+metadata-only checks, offset disagreements, malformed temporal metadata and
+calendar bounds. Desktop/mobile builder exports also pass full content validation.
+
+The builder, current viewer reference, registry lifecycle and workflow template
+switch together after published-image verification. Historical bundles and the
+previous validator tags remain available. Existing datasets are not silently
+rewritten; migrate and revalidate each package separately. The Manchester 4.0.0
+copy passes the published image with zero errors and six existing missing-value
+warnings. Its original data and uppercase MCTQ.csv/PSQI.csv filenames are preserved.
+
+The unrelated local tutorial rewrite and design/hosting edits are not included
+in this release; only the tutorial's current-schema instructions are updated.

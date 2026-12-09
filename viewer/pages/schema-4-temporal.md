@@ -1,14 +1,13 @@
 ---
 layout: default
-title: Schema 4.0.0 preview — temporal variables
+title: Schema 4.0.0 — temporal variables
 permalink: /schema-4-temporal/
 ---
 
-# Schema 4.0.0 development preview
+# Schema 4.0.0 temporal variables
 
 This version adds temporal variable metadata and retains participant age-band support. It
-requires validator 0.8.0. The current published reference remains 3.2.0 until the
-new validator is published and verified.
+requires validator 0.8.0. Schema 4.0.0 is the current builder and viewer contract.
 
 [Download the 4.0.0 schema bundle]({{ '/assets/downloads/glc-schemas-4.0.0.zip' | relative_url }})
 

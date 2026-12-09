@@ -171,7 +171,7 @@ def migrate(source, destination):
     provenance = {
         'source_schema_label': '3.2.0; age ranges supported by released validator 0.7.1',
         'target_schema_version': '4.0.0',
-        'release_status': 'Migrated to development schema 4.0.0; validation and publication pending',
+        'release_status': 'Migrated to schema 4.0.0; validation pending',
         'participant_count': len(datasets), 'recording_counts': dict(counts),
         'timezone_basis': 'Existing file-level Europe/London metadata; no UTC conversion',
         'case_check': {'status': 'pass', 'checked_references': len(paths), 'renames_applied': RENAMES,
@@ -189,7 +189,7 @@ def migrate(source, destination):
         '- `provenance/migration-4.0.0.json` documents this migration and unchanged observation-file hashes.')
     readme += '''## Schema 4.0.0 migration
 
-This package targets development schema 4.0.0. Age bands remain supported as
+This package targets schema 4.0.0. Age bands remain supported as
 in schema 3.2.0 with released validator 0.7.1; the temporal metadata requires
 4.0.0. The previous package metadata and report are archived separately.
 
@@ -203,12 +203,11 @@ The package paths data/MCTQ.csv and data/PSQI.csv exactly match the uppercase
 files, preserving upstream naming as requested for return to the author.
 Historical copies retain their original paths.
 
-## Validation required before release
+## Validate the migrated package
 
-Run the development validator 0.8.0 from the framework repository against this
-package's datapackage.json. This migration script does not itself run validation.
-Do not use the older 0.7.1 workflow. Before publishing, rerun with the released,
-verified 0.8.0 validator and its immutable image pin.
+Run the released validator 0.8.0 against this package's datapackage.json, using
+the immutable image pin in the validator-v0.8.0 workflow. This migration script
+does not itself run validation. Do not use the older 0.7.1 workflow for 4.0.0.
 '''
     (destination/'README.md').write_text(readme)
     shutil.copy2(__file__, destination/'provenance/migrate_manchester_4.py')

@@ -16,7 +16,7 @@ for path in (root / "builder/schemas").rglob("*.json"):
     if json.loads(path.read_text()) != json.loads(canonical.read_text()):
         raise SystemExit(f"Builder schema differs from canonical schema: {path}")
     checked += 1
-print(f"Checked {checked} active builder schema copies against validator/schemas")
+print(f"Checked {checked} historical 3.2.0 builder schema copies against validator/schemas")
 
 with zipfile.ZipFile(root / 'viewer/assets/downloads/glc-schemas-3.2.0.zip') as archive:
     for canonical in (root / 'validator/schemas/3.2.0').glob('*.json'):
@@ -31,7 +31,6 @@ with zipfile.ZipFile(root / 'viewer/assets/downloads/glc-schemas-3.2.0.zip') as 
                        else viewer_name + '_schema.json')
         copies = [
             root / 'viewer/example/schemas/3.2.0' / canonical.name,
-            root / 'viewer/_data' / viewer_file,
             root / 'validator/tests/fixtures/schema-3.2.0/pass/schemas/3.2.0' / canonical.name,
         ]
         for path in copies:

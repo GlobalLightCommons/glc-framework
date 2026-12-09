@@ -95,14 +95,14 @@ assert(
 );
 
 assert(
-  html.includes('<option value="3.2.0" selected>3.2.0</option>')
+  html.includes('<option value="4.0.0" selected>4.0.0</option>')
     && !html.includes('<option value="3.0.0"')
     && !html.includes('<option value="2.0.0"'),
-  "The builder must offer only schema 3.2.0 for new packages.",
+  "The builder must default to schema 4.0.0 for new packages.",
 );
 assert(
-  app.includes('if (version === "2.0.0" || version === "3.0.0" || version === "3.0.1" || version === "3.0.2" || version === "3.1.0") return "3.2.0";'),
-  "Imported schema 2.0.0, 3.0.0, and 3.0.1 work must be upgraded into the 3.2.0 builder workflow.",
+  app.includes('return "4.0.0";'),
+  "Imported work must be upgraded into the 4.0.0 builder workflow.",
 );
 assert(
   html.includes('href="https://docs.globallightcommons.org/validate/"'),
