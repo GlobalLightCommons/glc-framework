@@ -1,6 +1,7 @@
 """Schema 4 temporal metadata and content checks (no implicit localization)."""
 from datetime import datetime
 from functools import lru_cache
+from calendar import isleap
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import re
 
@@ -27,8 +28,8 @@ def checked_format(fmt, kind):
 @lru_cache(maxsize=256)
 def _checked_format(fmt, kind):
     directives = set(re.findall(r'%(?:[-_0^#]*)([A-Za-z%])', fmt))
-    date = bool(directives & set('Yymdj'))
-    clock = bool(directives & set('HIMSp'))
+    date = bool(directives & set('YymdjbBaAwUWGVuxc'))
+    clock = bool(directives & set('HIMSpfXc'))
     complete_date = bool(directives & set('Yy')) and ('j' in directives or ('m' in directives or bool(directives & set('bB'))) and 'd' in directives)
     complete_time = bool(directives & set('HI')) and 'M' in directives
     if kind in {'date', 'datetime'} and not complete_date:
@@ -42,12 +43,17 @@ def _checked_format(fmt, kind):
     if 'Z' in directives:
         raise ValueError('Use %z for numeric offsets; timezone abbreviations (%Z) are ambiguous')
     # Detect unsupported directives even when no data bytes are available.
-    import _strptime
     try:
-        _strptime.TimeRE().compile(fmt)
+        _format_pattern(fmt)
     except (KeyError, IndexError, re.error) as exc:
         raise ValueError(f'Unsupported temporal format: {fmt}') from exc
     return fmt
+
+
+@lru_cache(maxsize=256)
+def _format_pattern(fmt):
+    import _strptime
+    return _strptime.TimeRE().compile(fmt)
 
 
 def check_zone(zone):
@@ -60,7 +66,20 @@ def check_zone(zone):
 
 
 def parse_value(value, fmt, kind):
-    return datetime.strptime(str(value).strip(), checked_format(fmt, kind))
+    raw = str(value).strip()
+    fmt = checked_format(fmt, kind)
+    parsed = datetime.strptime(raw, fmt)
+    if '%j' in fmt:
+        components = _format_pattern(fmt).fullmatch(raw).groupdict()
+        if components.get('j'):
+            if components.get('Y'):
+                year = int(components['Y'])
+            else:
+                year = int(components['y'])
+                year += 1900 if year >= 69 else 2000
+            if int(components['j']) > (366 if isleap(year) else 365):
+                raise ValueError('Day of year is out of range for the declared year')
+    return parsed
 
 
 def check_offset(value, zone):
@@ -84,7 +103,10 @@ def validate_metadata(datasets):
     for ds in datasets if isinstance(datasets, list) else [datasets]:
         if not isinstance(ds, dict):
             continue
-        for gi, group in enumerate(ds.get('dataset_file', []) or []):
+        groups = ds.get('dataset_file', [])
+        if not isinstance(groups, list):
+            continue  # The JSON schema reports the malformed collection.
+        for gi, group in enumerate(groups):
             if not isinstance(group, dict):
                 continue
             prefix = ['dataset_file', gi]

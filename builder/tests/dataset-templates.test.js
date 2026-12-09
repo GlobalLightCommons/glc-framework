@@ -175,3 +175,30 @@ vm.runInContext("readFileHeader(file, ['timestamp', 'light'])", context).then(he
   assert.deepEqual(json(header.columns), ['timestamp', 'light']);
   console.log('Template header matching skips same-width device preambles.');
 }).catch(error => {console.error(error); process.exitCode = 1;});
+
+// Temporal templates must be portable without leaking archived participant values.
+run(`var temporalDataset = cloneJson(previous.dataset);
+  temporalDataset.temporalImportOriginal = {dataset_id: 'P007', files: ['private-P007.csv']};
+  temporalDataset.fileGroups[0].temporalVersion = 4;
+  temporalDataset.fileGroups[0].temporalMigrationOriginal = {files: ['private-P007.csv'], collectionDatetime: '2026-01-07'};
+  temporalDataset.fileGroups[0].variableState = {
+    day: {type: 'date', format: 'YYYY-MM-DD', primary: false},
+    paired: {type: 'time', format: 'HH:mm', timeStandalone: false, dateColumn: 'day', timezone: 'UTC', primary: false},
+    usual: {type: 'time', format: 'HH:mm', timeStandalone: true, primary: false}
+  };
+  var temporalTemplate = {name: 'Temporal test', dataset: temporalDataset};
+  var temporalFile = buildDatasetTemplateFile(temporalTemplate);
+  var temporalImported = datasetTemplateFromFile(temporalFile);`);
+assert.equal(context.temporalFile.schema_version, '4.0.0');
+assert.equal(context.temporalImported.dataset.fileGroups[0].variableState.paired.timeStandalone, false);
+assert.equal(context.temporalImported.dataset.fileGroups[0].variableState.usual.timeStandalone, true);
+assert(!JSON.stringify(context.temporalFile).includes('private-P007.csv'));
+assert(!JSON.stringify(context.temporalFile).includes('2026-01-07'));
+assert(context.temporalDataset.temporalImportOriginal, 'Source archive remains available to project backups');
+assert(context.temporalDataset.fileGroups[0].temporalMigrationOriginal);
+for (const invalid of ['false', 0, null]) {
+  context.badTemporal = json(context.temporalFile);
+  context.badTemporal.dataset.fileGroups[0].variableState.paired.timeStandalone = invalid;
+  assert.throws(() => run('datasetTemplateFromFile(badTemporal)'));
+}
+console.log('Schema-4 temporal templates retain booleans and exclude original participant archives.');

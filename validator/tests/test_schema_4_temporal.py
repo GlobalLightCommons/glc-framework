@@ -33,6 +33,7 @@ class TemporalTests(unittest.TestCase):
     def test_format_checks_reuse_compilation_without_relaxing_type_checks(self):
         import _strptime
         t._checked_format.cache_clear()
+        t._format_pattern.cache_clear()
         with patch.object(_strptime, 'TimeRE', wraps=_strptime.TimeRE) as compiler:
             for _ in range(10):
                 t.checked_format('YYYY-MM-DD HH:mm:ss', 'datetime')
@@ -111,6 +112,41 @@ class TemporalTests(unittest.TestCase):
             with patch.dict(os.environ, {'VALIDATION_JSON':str(report),'VALIDATION_MANIFEST':str(directory/'manifest.json')}),contextlib.redirect_stdout(io.StringIO()):
                 code=glc.validate_crossrefs(str(package/'datapackage.json'))
             return code,json.loads(report.read_text())
+
+    def test_incompatible_format_components(self):
+        for fmt, kind in [('%b %H:%M', 'time'), ('%A %H:%M', 'time'),
+                          ('%U %H:%M', 'time'), ('%G %H:%M', 'time'),
+                          ('%Y-%m-%d %f', 'date'), ('%Y-%m-%d %X', 'date')]:
+            with self.subTest(fmt=fmt, kind=kind), self.assertRaises(ValueError):
+                t.checked_format(fmt, kind)
+
+    def test_ordinal_dates_do_not_roll_into_the_next_year(self):
+        for value in ('2025-366', '2026-366'):
+            with self.assertRaises(ValueError):
+                t.parse_value(value, '%Y-%j', 'date')
+            meta = {D+'source':'collection', D+'type':'date', D+'date':value, D+'dateformat':'%Y-%j'}
+            with self.assertRaises(ValueError):
+                t.collection_value(meta)
+        self.assertEqual(t.parse_value('2024-366', '%Y-%j', 'date').isoformat(), '2024-12-31T00:00:00')
+        self.assertEqual(t.parse_value('2025-365', '%Y-%j', 'date').isoformat(), '2025-12-31T00:00:00')
+        with self.assertRaises(ValueError):
+            t.parse_value('25-366', '%y-%j', 'date')
+        variables = [{V+'name':'day', V+'type':'date', V+'format':'%Y-%j'},
+                     {V+'name':'clock', V+'type':'time', V+'format':'%H:%M',
+                      V+'timezone':'UTC', V+'time_standalone':False, V+'date_column':'day'}]
+        self.assertTrue(t.validate_values([{'day':'2025-366','clock':'10:00'}], variables, ['day','clock'], 'test', [], []))
+
+    def test_malformed_file_groups_produce_schema_errors_without_crashing(self):
+        for value in (1, 'files', {}, None):
+            def change(p):
+                file = p/'data/datasets.json'
+                data = json.loads(file.read_text())
+                data[0]['dataset_file'] = value
+                file.write_text(json.dumps(data))
+            with self.subTest(value=value):
+                code, report = self.package(change)
+                self.assertEqual(code, 1, report)
+                self.assertTrue(report['errors'])
 
     def test_full_package(self):
         code,report=self.package();self.assertEqual(code,0,report['errors'])

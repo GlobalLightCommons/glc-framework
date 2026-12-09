@@ -41,6 +41,9 @@ def exact_path(root, relative):
 
 
 def migrate(source, destination):
+    source, destination = source.resolve(), destination.resolve()
+    if destination == source or destination.is_relative_to(source):
+        raise ValueError("Destination must be outside the source directory")
     package = read(source / 'datapackage.json')
     assert package['name'] == 'didikoglu-et-al-manchester-uk-wearable-light-dataset'
     assert package['schema_version'] == '3.2.0'

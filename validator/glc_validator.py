@@ -517,7 +517,9 @@ def validate_dataset_device_ids(dataset_rows, device_rows):
             )
         )
         if uses_file_group_device_ids:
-            for group_index, group in enumerate(file_groups or []):
+            if not isinstance(file_groups, list):
+                continue  # Invalid collection types are reported by the schema.
+            for group_index, group in enumerate(file_groups):
                 if not isinstance(group, dict):
                     continue
                 did = group.get("dataset_file_crossref_device_id")

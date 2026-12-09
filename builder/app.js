@@ -3454,9 +3454,11 @@ function reusableTemplateSnapshot(dataset, existingTemplate = null) {
   snapshot.datasetId = "";
   snapshot.participantId = "";
   snapshot.templateId = "";
+  delete snapshot.temporalImportOriginal;
   snapshot.excludedTemplateGroupIds = [];
   snapshot.fileGroups = (snapshot.fileGroups || []).map((group) => {
     const reusable = cloneJson(group);
+    delete reusable.temporalMigrationOriginal;
     reusable.templateGroupId = reusable.templateGroupId || createBuilderId("group");
     reusable.files = [];
     reusable.filePathsArePackageRelative = false;
@@ -3467,7 +3469,12 @@ function reusableTemplateSnapshot(dataset, existingTemplate = null) {
   (existingTemplate?.dataset?.fileGroups || []).forEach((group) => {
     if (excluded.has(group.templateGroupId)
       && !snapshot.fileGroups.some((entry) => entry.templateGroupId === group.templateGroupId)) {
-      snapshot.fileGroups.push(cloneJson(group));
+      const restored = cloneJson(group);
+      delete restored.temporalMigrationOriginal;
+      restored.files = [];
+      restored.filePathsArePackageRelative = false;
+      if (restored.datetimeSource === "collection") restored.collectionDatetime = "";
+      snapshot.fileGroups.push(restored);
     }
   });
   return snapshot;
@@ -3590,7 +3597,7 @@ function datasetTemplateFromFile(payload) {
       || (term.label != null && typeof term.label !== "string"))) throw new Error("Invalid template variable terms.");
     Object.values(group.variableState).forEach(variable => {
       if (!variable || typeof variable !== "object" || Array.isArray(variable)
-        || Object.entries(variable).some(([key, value]) => key === "primary" ? typeof value !== "boolean" : typeof value !== "string")) {
+        || Object.entries(variable).some(([key, value]) => key === "primary" ? typeof value !== "boolean" : key === "timeStandalone" ? typeof value !== "boolean" && value !== "" : typeof value !== "string")) {
         throw new Error("Invalid template variable metadata.");
       }
     });
