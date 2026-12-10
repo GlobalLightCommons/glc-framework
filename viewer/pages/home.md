@@ -12,6 +12,10 @@ for other researchers to understand and reuse.
 
 ## Start here
 
+**New to metadata or GitHub?** Follow the
+[beginner tutorial](https://globallightcommons.github.io/glc-framework/docs/tutorial/) to prepare, describe,
+validate, and share your first GLC package.
+
 1. **Understand the standard.** Start with the
    [populated example package]({{ '/example-package/' | relative_url }}) to see
    how measurement files and their descriptions fit together.

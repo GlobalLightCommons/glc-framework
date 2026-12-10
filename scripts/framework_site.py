@@ -1,9 +1,12 @@
 """Assemble one Pages site without changing the legacy hosting builds."""
 import argparse
+import base64
 import html
 import json
 import re
 import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -75,7 +78,7 @@ permalink: /
 description: Tools and documentation for Global Light Commons data packages
 ---
 <p class="tools-intro">Create, explore, and discover standardized light-exposure data packages.</p>
-<p>New to GLC? <a href="{{ '/docs/' | relative_url }}">Start with the overview</a> for a guide to the standard, metadata creation, validation, and sharing.</p>
+<p>New to GLC? <a href="{{ '/docs/tutorial/' | relative_url }}">Follow the beginner tutorial</a> to learn why metadata matter and prepare, describe, validate, and share your first package.</p>
 <p><a class="glc-action-link" href="{{ '/docs/validate/' | relative_url }}">Validate your data package</a></p>
 <div class="tools-grid">
   <article class="tool-card"><h2>Documentation</h2><p>Understand the GLC standard, resource schemas, and validation workflow.</p><a class="tool-card-link" href="{{ '/docs/' | relative_url }}">Read the documentation →</a></article>
@@ -117,7 +120,45 @@ def redirect_page(destination):
             '</body></html>')
 
 
-def assemble(builder, registry, output, base_url):
+def render_tutorial(output, quarto="quarto"):
+    """Render the maintained Quarto source without writing into the checkout."""
+    source = Path(__file__).resolve().parents[1] / "tutorials"
+    with tempfile.TemporaryDirectory(prefix="glc-tutorial-") as temporary:
+        work = Path(temporary)
+        for name in ("beginner-data-package.qmd", "tutorial.css", "theme.scss"):
+            shutil.copyfile(source / name, work / name)
+        viewer = source.parent / "viewer"
+        for name in ("glc.css", "navbar.css"):
+            shutil.copyfile(viewer / "assets/css" / name, work / name)
+        # Reuse the real ecosystem navigation rather than maintaining a second one.
+        navigation = documentation_links((viewer / "_includes/navbar.html").read_text())
+        navigation = navigation.replace("{{ '/' | relative_url }}", "{{ '/docs/' | relative_url }}", 1)
+        navigation = re.sub(r"\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}",
+                            lambda match: "../../" + match[1].lstrip("/"), navigation)
+        navigation = local_links(navigation, "../..")
+        logo = base64.b64encode((viewer / "assets/GLC_Logo.png").read_bytes()).decode("ascii")
+        navigation = navigation.replace("../../assets/GLC_Logo.png", "data:image/png;base64," + logo)
+        navigation = navigation.replace('href="../../docs/tutorial/"',
+                                        'href="./" aria-current="page"')
+        (work / "navigation.inc").write_text(navigation)
+        subprocess.run([quarto, "render", "beginner-data-package.qmd", "--to", "html",
+                        "--output", "index.html"], cwd=work, check=True)
+        # Quarto puts include-before-body inside main.content. The site's wide
+        # header must sit outside that article grid and its descendant rules.
+        rendered = (work / "index.html").read_text()
+        header = re.search(r'<nav class="glc-navbar">.*?</nav>', rendered, re.DOTALL)
+        if header is None:
+            raise ValueError("Rendered tutorial is missing the GLC navigation")
+        rendered = rendered[:header.start()] + rendered[header.end():]
+        rendered = re.sub(r"(<body\b[^>]*>)", lambda match: match[0] + "\n" + header[0],
+                          rendered, count=1)
+        destination = output / "docs/tutorial"
+        destination.mkdir(parents=True, exist_ok=True)
+        (destination / "index.html").write_text(rendered)
+        shutil.copytree(source / "practice", destination / "practice", dirs_exist_ok=True)
+
+
+def assemble(builder, registry, output, base_url, quarto="quarto"):
     _, base_path = site_address(base_url)
     destination = output / "builder"
     destination.mkdir(parents=True, exist_ok=True)
@@ -137,6 +178,9 @@ def assemble(builder, registry, output, base_url):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(redirect_page(base_path + new))
     (output / ".nojekyll").touch()
+    render_tutorial(output, quarto)
+    tutorial_page = output / "docs/tutorial/index.html"
+    tutorial_page.write_text(local_links(tutorial_page.read_text(), base_url.rstrip("/")))
 
 
 def main():
@@ -149,6 +193,7 @@ def main():
     a.add_argument("--builder", type=Path, default=Path("builder"))
     a.add_argument("--registry", type=Path, required=True)
     a.add_argument("--output", type=Path, default=Path("framework_out"))
+    a.add_argument("--quarto", default="quarto", help="Quarto executable for the beginner tutorial")
     for command in (p, a):
         command.add_argument("--base-url", required=True)
     args = vars(parser.parse_args())

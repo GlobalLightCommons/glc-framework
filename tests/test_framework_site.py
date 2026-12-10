@@ -1,5 +1,6 @@
 import sys
 import unittest
+from unittest.mock import patch
 import tempfile
 from pathlib import Path
 
@@ -8,13 +9,20 @@ from framework_site import assemble, documentation_links, local_links, redirect_
 
 
 class FrameworkSitePathsTests(unittest.TestCase):
-    def test_builder_assembly_includes_temporal_module(self):
+    @patch("framework_site.render_tutorial")
+    def test_builder_assembly_includes_temporal_module(self, render):
         root = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as temporary:
             destination = Path(temporary)
             registry = destination / 'registry.json'
             registry.write_text('{}')
+            def create_tutorial(output, quarto):
+                page = output / 'docs/tutorial/index.html'
+                page.parent.mkdir(parents=True, exist_ok=True)
+                page.write_text('<a href="https://builder.globallightcommons.org/">Builder</a>')
+            render.side_effect = create_tutorial
             assemble(root / 'builder', registry, destination / 'site', 'https://example.org/glc')
+            self.assertIn("https://example.org/glc/builder/", (destination / "site/docs/tutorial/index.html").read_text())
             script = destination / 'site/builder/temporal-metadata.js'
             self.assertEqual(script.read_text(), (root / 'builder/temporal-metadata.js').read_text())
 
