@@ -12,9 +12,13 @@ for other researchers to understand and reuse.
 
 ## Start here
 
-**New to metadata or GitHub?** Follow the
-[beginner tutorial](https://globallightcommons.github.io/glc-framework/docs/tutorial/) to prepare, describe,
-validate, and share your first GLC package.
+### Your first GLC data package
+
+Follow the beginner tutorial to prepare your recordings, describe them in the
+Metadata Builder, validate the package, and request a registry listing. It
+introduces metadata and GitHub as you need them.
+
+<p><a class="glc-action-link" href="https://globallightcommons.github.io/glc-framework/docs/tutorial/"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Start the tutorial</a></p>
 
 1. **Understand the standard.** Start with the
    [populated example package]({{ '/example-package/' | relative_url }}) to see
