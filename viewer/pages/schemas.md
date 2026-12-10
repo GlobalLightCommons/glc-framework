@@ -72,6 +72,4 @@ These submission rules apply to schema 4.0.0 with validator 0.8.0 or later.
 
 [Temporal types, date references and timezone rules]({{ '/schema-4-temporal/' | relative_url }}).
 
-Age ranges remain supported in schema 3.2.0 with validator 0.7.1 or later.
-
 ## Resource schemas
