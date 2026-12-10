@@ -18,7 +18,7 @@ Follow the beginner tutorial to prepare your recordings, describe them in the
 Metadata Builder, validate the package, and request a registry listing. It
 introduces metadata and GitHub as you need them.
 
-<p><a class="glc-action-link" href="https://globallightcommons.github.io/glc-framework/docs/tutorial/"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Start the tutorial</a></p>
+
 
 1. **Understand the standard.** Start with the
    [populated example package]({{ '/example-package/' | relative_url }}) to see
@@ -35,7 +35,8 @@ introduces metadata and GitHub as you need them.
    [dataset registry]({{ '/registry/' | relative_url }}). Listing requires a
    separate request and maintainer review.
 
-<p><a class="glc-action-link" href="https://builder.globallightcommons.org/">Create metadata</a>
+<p><a class="glc-action-link" href="https://globallightcommons.github.io/glc-framework/docs/tutorial/">Start the tutorial</a>
+<a class="glc-action-link" href="https://builder.globallightcommons.org/">Create metadata</a>
 <a class="glc-action-link" href="{{ '/validate/' | relative_url }}">Validate your data package</a></p>
 
 ## What is a data package?
