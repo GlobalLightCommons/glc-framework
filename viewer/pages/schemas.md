@@ -31,7 +31,7 @@ Use validator 0.8.0 or later for packages containing age ranges.
 [How to prepare and validate a data package]({{ '/validate/#prepare' | relative_url }}).
 
 Before filling in dataset metadata, read
-[Organizing datasets and file groups]({{ '/organizing-datasets/' | relative_url }})
+[Step 5 of the tutorial](https://globallightcommons.github.io/glc-framework/docs/tutorial/#describe-files)
 to decide which recordings belong in each record and which files can share metadata.
 
 <details markdown="1">

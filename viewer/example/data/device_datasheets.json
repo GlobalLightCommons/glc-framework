@@ -1,6 +1,6 @@
 [
   {
-    "schema_version": "3.0.2",
+    "schema_version": "4.0.0",
     "datasheet_id": "actlumus-al0101",
     "datasheet_manufacturer": "Condor Instruments",
     "datasheet_type": "Wearable actigraph",

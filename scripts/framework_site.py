@@ -1,5 +1,8 @@
 """Assemble one Pages site without changing the legacy hosting builds."""
 import argparse
+import base64
+import subprocess
+import tempfile
 import html
 import json
 import re
@@ -24,6 +27,7 @@ def site_address(base_url):
 
 def local_links(text, base_path):
     replacements = {
+        "https://globallightcommons.github.io/glc-framework/docs/tutorial/": base_path + "/docs/tutorial/",
         "https://globallightcommons.github.io/glc-framework/registry/": base_path + "/registry/",
         "https://docs.globallightcommons.org/registry/": base_path + "/registry/",
         "https://docs.globallightcommons.org/assets/": base_path + "/assets/",
@@ -75,7 +79,7 @@ permalink: /
 description: Tools and documentation for Global Light Commons data packages
 ---
 <p class="tools-intro">Create, explore, and discover standardized light-exposure data packages.</p>
-<p>New to GLC? <a href="{{ '/docs/' | relative_url }}">Start with the overview</a> for a guide to the standard, metadata creation, validation, and sharing.</p>
+<p>New to GLC? <a href="{{ '/docs/tutorial/' | relative_url }}">Follow the tutorial</a> to prepare and validate your first package.</p>
 <p><a class="glc-action-link" href="{{ '/docs/validate/' | relative_url }}">Validate your data package</a></p>
 <div class="tools-grid">
   <article class="tool-card"><h2>Documentation</h2><p>Understand the GLC standard, resource schemas, and validation workflow.</p><a class="tool-card-link" href="{{ '/docs/' | relative_url }}">Read the documentation →</a></article>
@@ -90,7 +94,7 @@ title: Dataset viewer
 permalink: /viewer/
 ---
 
-Explore the metadata and measurements in a compact, populated GLC 3.0.2 example
+Explore the metadata and measurements in a compact, populated GLC 4.0.0 example
 derived from MeLiDos IZTECH. Select a resource below to inspect its contents.
 
 See the [example package documentation]({{ '/docs/example-package/' | relative_url }})
@@ -115,6 +119,44 @@ def redirect_page(destination):
             f'<a href="{target}">Continue to the page</a>.</p>'
             f'<script>location.replace({json.dumps(destination)} + location.search + location.hash);</script>'
             '</body></html>')
+
+
+def render_tutorial(output, quarto="quarto"):
+    """Render the maintained Quarto source without writing into the checkout."""
+    source = Path(__file__).resolve().parents[1] / "tutorials"
+    with tempfile.TemporaryDirectory(prefix="glc-tutorial-") as temporary:
+        work = Path(temporary)
+        for name in ("beginner-data-package.qmd", "tutorial.css", "theme.scss"):
+            shutil.copyfile(source / name, work / name)
+        viewer = source.parent / "viewer"
+        for name in ("glc.css", "navbar.css"):
+            shutil.copyfile(viewer / "assets/css" / name, work / name)
+        # Reuse the real ecosystem navigation rather than maintaining a second one.
+        navigation = documentation_links((viewer / "_includes/navbar.html").read_text())
+        navigation = navigation.replace("{{ '/' | relative_url }}", "{{ '/docs/' | relative_url }}", 1)
+        navigation = re.sub(r"\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}",
+                            lambda match: "../../" + match[1].lstrip("/"), navigation)
+        navigation = local_links(navigation, "../..")
+        logo = base64.b64encode((viewer / "assets/GLC_Logo.png").read_bytes()).decode("ascii")
+        navigation = navigation.replace("../../assets/GLC_Logo.png", "data:image/png;base64," + logo)
+        navigation = navigation.replace('href="../../docs/tutorial/"',
+                                        'href="./" aria-current="page"')
+        (work / "navigation.inc").write_text(navigation)
+        subprocess.run([quarto, "render", "beginner-data-package.qmd", "--to", "html",
+                        "--output", "index.html"], cwd=work, check=True)
+        # Quarto puts include-before-body inside main.content. The site's wide
+        # header must sit outside that article grid and its descendant rules.
+        rendered = (work / "index.html").read_text()
+        header = re.search(r'<nav class="glc-navbar">.*?</nav>', rendered, re.DOTALL)
+        if header is None:
+            raise ValueError("Rendered tutorial is missing the GLC navigation")
+        rendered = rendered[:header.start()] + rendered[header.end():]
+        rendered = re.sub(r"(<body\b[^>]*>)", lambda match: match[0] + "\n" + header[0],
+                          rendered, count=1)
+        destination = output / "docs/tutorial"
+        destination.mkdir(parents=True, exist_ok=True)
+        (destination / "index.html").write_text(rendered)
+        shutil.copytree(source / "practice", destination / "practice", dirs_exist_ok=True)
 
 
 def assemble(builder, registry, output, base_url):
@@ -153,6 +195,8 @@ def main():
         command.add_argument("--base-url", required=True)
     args = vars(parser.parse_args())
     command = args.pop("command")
+    if command == "assemble":
+        render_tutorial(args["output"])
     (prepare if command == "prepare" else assemble)(**args)
 
 

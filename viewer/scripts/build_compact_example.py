@@ -1,134 +1,113 @@
 #!/usr/bin/env python3
-"""Build a compact, valid GLC 3.0.2 example from the MeLiDos IZTECH package."""
-
-from __future__ import annotations
+"""Refresh the reviewed teaching example's recordings from the full IZTECH package."""
 
 import argparse
 import csv
+from decimal import Decimal
+from itertools import islice
 import json
-import shutil
 from pathlib import Path
+import shutil
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
+EXAMPLE = Path(__file__).resolve().parents[1] / "example"
 PARTICIPANT_ID = "IZTECH_S004"
-DATASET_ID = "MELIDOS_IZTECH_S004"
-EXAMPLE_FILES = {
-    "data/files/questionnaires/IZTECH_S004_acceptability.csv",
-    "data/files/longitudinal-reports/IZTECH_S004_experiencelog_AL03.csv",
-    "data/files/longitudinal-reports/IZTECH_S004_experiencelog_AL04.csv",
-}
+LIGHT_FILE = "data/files/light/IZTECH_S004_light_glasses_example.csv"
+LIGHT_SOURCE = "data/files/sensor/IZTECH_S004_light_glasses_AL03.csv"
 
 
-def read_json(path: Path):
-    return json.loads(path.read_text(encoding="utf-8"))
+def build(source, target, archive=None):
+    """Use the curated metadata as the specification of the subset to extract."""
+    descriptor = json.loads((EXAMPLE / "datapackage.json").read_text())
+    source_descriptor = json.loads((source / "datapackage.json").read_text())
+    version = descriptor["schema_version"]
+    if source_descriptor["schema_version"] != version or source.resolve() == target.resolve():
+        raise ValueError(f"Supply a separate complete IZTECH package using schema {version}")
+    metadata = ["datapackage.json", "json-entity-resource.json"]
+    metadata.extend(r["path"] for r in descriptor["resources"] if r["path"].endswith(".json"))
+    metadata.extend(p.relative_to(EXAMPLE).as_posix() for p in (EXAMPLE / "schemas" / version).glob("*.json"))
+    members = list(metadata)
+    for name in metadata:
+        dest = target / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if dest.resolve() != (EXAMPLE / name).resolve():
+            shutil.copyfile(EXAMPLE / name, dest)
 
+    for resource in descriptor["resources"]:
+        name = resource["path"]
+        if not name.endswith(".csv"):
+            continue
+        with (source / name).open(newline="", encoding="utf-8-sig") as src:
+            reader = csv.DictReader(src)
+            rows = [r for r in reader if r["participant_internal_id"] == PARTICIPANT_ID]
+            if not rows:
+                raise ValueError(f"Missing {PARTICIPANT_ID} in {name}")
+            with (target / name).open("w", newline="", encoding="utf-8") as dest:
+                writer = csv.DictWriter(dest, fieldnames=reader.fieldnames)
+                writer.writeheader()
+                writer.writerows(rows)
+        members.append(name)
 
-def write_json(path: Path, value) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(value, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
+    dataset, = json.loads((EXAMPLE / "data/datasets.json").read_text())
+    source_dataset = next(d for d in json.loads((source / "data/datasets.json").read_text())
+                          if d["dataset_internal_id"] == dataset["dataset_internal_id"])
+    source_groups = {name: g for g in source_dataset["dataset_file"] for name in g["dataset_file_names"]}
+    for group in dataset["dataset_file"]:
+        for name in group["dataset_file_names"]:
+            dest = target / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            if name == LIGHT_FILE:
+                fields = [v["dataset_file_variables_name"] for v in group["dataset_file_variables"]]
+                with (source / LIGHT_SOURCE).open(newline="", encoding="utf-8-sig") as stream:
+                    rows = list(islice((r for r in csv.DictReader(stream)
+                                        if r["Datetime"] >= "2025-01-20 14:09:00"), 12))
+                if len(rows) != 12 or rows[0]["Datetime"] != "2025-01-20 14:09:00":
+                    raise ValueError("Missing the start or end of the example recording")
+                with dest.open("w", newline="", encoding="utf-8") as stream:
+                    writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
+                    writer.writeheader()
+                    for row in rows:
+                        for field in fields[1:]:
+                            row[field] = format(Decimal(row[field]), "f")
+                        writer.writerow(row)
+            else:
+                # The teaching package represents coded survey responses as labels.
+                variables = {v["dataset_file_variables_name"]: v
+                             for v in group["dataset_file_variables"]}
+                mappings = {}
+                for var in source_groups[name]["dataset_file_variables"]:
+                    field = var["dataset_file_variables_name"]
+                    accepted = {level["value"] for level in
+                                variables[field].get("dataset_file_variables_factor_levels", [])}
+                    if accepted:
+                        mappings[field] = {level["value"]: level["label"]
+                                           for level in var["dataset_file_variables_factor_levels"]
+                                           if level["value"] not in accepted and level["label"] in accepted}
+                with (source / name).open(newline="", encoding="utf-8-sig") as src, dest.open(
+                    "w", newline="", encoding="utf-8"
+                ) as stream:
+                    reader = csv.DictReader(src)
+                    writer = csv.DictWriter(stream, fieldnames=reader.fieldnames, lineterminator="\n")
+                    writer.writeheader()
+                    for row in reader:
+                        for field, codes in mappings.items():
+                            row[field] = codes.get(row[field], row[field])
+                        writer.writerow(row)
+            members.append(name)
 
-
-def filter_csv(source: Path, target: Path, id_column: str) -> None:
-    with source.open(newline="", encoding="utf-8-sig") as stream:
-        reader = csv.DictReader(stream)
-        rows = [row for row in reader if row[id_column] == PARTICIPANT_ID]
-        fieldnames = reader.fieldnames
-    if not rows or not fieldnames:
-        raise ValueError(f"No {PARTICIPANT_ID} row found in {source}")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def build(source: Path, target: Path) -> None:
-    if target.exists():
-        shutil.rmtree(target)
-    target.mkdir(parents=True)
-
-    descriptor = read_json(source / "datapackage.json")
-    descriptor["name"] = "melidos-iztech-glc-compact-example"
-    descriptor["title"] = "Compact MeLiDos IZTECH GLC 3.0.2 example"
-    write_json(target / "datapackage.json", descriptor)
-
-    study = read_json(source / "data/study.json")
-    study[0]["study_sample"] = (
-        "One-participant subset of the MeLiDos IZTECH package for viewer and "
-        "validation testing."
-    )
-    study[0]["study_groups"][0]["study_group_size"] = 1
-    study[0]["study_groups"][0]["study_group_datasets"] = [DATASET_ID]
-    study[0]["study_datasets"] = [DATASET_ID]
-    write_json(target / "data/study.json", study)
-
-    datasets = [
-        dataset
-        for dataset in read_json(source / "data/datasets.json")
-        if dataset["dataset_internal_id"] == DATASET_ID
-    ]
-    if len(datasets) != 1:
-        raise ValueError(f"Expected exactly one {DATASET_ID} dataset")
-    datasets[0]["dataset_file"] = [
-        group
-        for group in datasets[0]["dataset_file"]
-        if set(group["dataset_file_names"]) & EXAMPLE_FILES
-    ]
-    write_json(target / "data/datasets.json", datasets)
-
-    linked_devices = {
-        group["dataset_file_crossref_device_id"]
-        for group in datasets[0]["dataset_file"]
-        if "dataset_file_crossref_device_id" in group
-    }
-    devices = [
-        device
-        for device in read_json(source / "data/devices.json")
-        if device["device_internal_id"] in linked_devices
-    ]
-    write_json(target / "data/devices.json", devices)
-    write_json(
-        target / "data/device_datasheets.json",
-        read_json(source / "data/device_datasheets.json"),
-    )
-
-    filter_csv(
-        source / "data/participants.csv",
-        target / "data/participants.csv",
-        "participant_internal_id",
-    )
-    filter_csv(
-        source / "data/participant_characteristics.csv",
-        target / "data/participant_characteristics.csv",
-        "participant_internal_id",
-    )
-
-    for relative_path in EXAMPLE_FILES:
-        destination = target / relative_path
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source / relative_path, destination)
-
-    shutil.copytree(source / "schemas", target / "schemas")
-    shutil.copy2(
-        source / "json-entity-resource.json",
-        target / "json-entity-resource.json",
-    )
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("source", type=Path, help="Complete IZTECH package")
-    parser.add_argument(
-        "--target",
-        type=Path,
-        default=Path(__file__).resolve().parents[1] / "example",
-    )
-    args = parser.parse_args()
-    build(args.source.resolve(), args.target.resolve())
+    if archive:
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        with ZipFile(archive, "w") as package:
+            for name in sorted(members):
+                package.writestr(ZipInfo(f"example/{name}"), (target / name).read_bytes(),
+                                 compress_type=ZIP_DEFLATED)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path, help="Complete IZTECH package")
+    parser.add_argument("--target", type=Path, default=EXAMPLE)
+    parser.add_argument("--archive", type=Path, help="Also write the downloadable package ZIP")
+    args = parser.parse_args()
+    build(args.source, args.target, args.archive)

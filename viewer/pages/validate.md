@@ -348,41 +348,24 @@ fork to `GlobalLightCommons/glc-framework:main`.
 
 ### Metadata-only requests: add a justification
 
-**If your package contains recordings, your dataset-list change is sufficient;
-no justification template is required.**
+For a metadata-only package, add a short explanation of the ethical, consent-related, or legal constraints on sharing the recordings. Use the exact repository name in the heading. Omit participant information and confidential details.
 
-**Only metadata-only requests need the additional explanation below.** Both
-types of submission still require an entry in the dataset list and a passing
-validation run.
+[Open the metadata-only pull request template](https://github.com/GlobalLightCommons/glc-framework/compare?expand=1&template=metadata-only-inclusion.md) and select the branch containing your dataset-list change. For an existing pull request, copy the following into its description and fill it in for each metadata-only package.
 
-For a metadata-only request, use the [metadata-only pull-request template](https://github.com/GlobalLightCommons/glc-framework/compare?expand=1&template=metadata-only-inclusion.md),
-selecting the branch or fork containing your dataset-list change. If a request
-is already open, copy the [template contents](https://github.com/GlobalLightCommons/glc-framework/blob/main/.github/PULL_REQUEST_TEMPLATE/metadata-only-inclusion.md)
-into its description. You can also copy the template below. No separate form is required.
-
-<details markdown="1">
-<summary>Metadata-only justification template — copy into the PR description</summary>
+<details class="glc-pr-template" markdown="1">
+<summary>Show justification template</summary>
 
 ```markdown
 ## Metadata-only justification
 
-A GLC maintainer will review this justification before approving registry inclusion.
-Passing validation alone does not guarantee inclusion.
-
 ### owner/repository
 
-<!-- Replace owner/repository with your repository name. Explain the ethical,
-consent-related or legal constraints preventing public sharing of recordings.
-Do not include confidential details or participant information. -->
+<!-- Explain why the recordings cannot be shared publicly. -->
 ```
 
 </details>
 
-For each metadata-only package, replace `### owner/repository` with the exact
-repository slug in your entry and supply a short justification beneath it.
-Do not include confidential details or participant information. For packages
-containing recordings, this justification is not required. Repository targets
-and validation results are read automatically, so do not enter those manually.
+Packages that include recordings can skip this justification.
 
 The **Registry inclusion checks** workflow reads verified validation evidence,
 not a contributor's claim about scope. It fails if a metadata-only justification
@@ -412,7 +395,3 @@ The automated pull-request check:
 After publication, the registry displays the validated repository, commit,
 schema version, status and validation time. The result applies only to that
 commit and schema version—not to later commits or later GLC schema versions.
-
-The **Send to LLW** action is a separate optional step for passing packages
-that should be sent to LightLogWeb. Registry inclusion alone does not transfer
-the dataset.

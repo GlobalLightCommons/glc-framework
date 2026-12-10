@@ -12,14 +12,14 @@ for other researchers to understand and reuse.
 
 ## Start here
 
+[Follow the tutorial to create your first GLC data package](https://globallightcommons.github.io/glc-framework/docs/tutorial/). You’ll prepare your files, describe them in the builder, and validate the result.
+
 1. **Understand the standard.** Start with the
    [populated example package]({{ '/example-package/' | relative_url }}) to see
    how measurement files and their descriptions fit together.
 2. **Create metadata.** Use the
    [Metadata Builder](https://builder.globallightcommons.org/) to describe
    your study, participants, devices, and files, then export the package.
-   Before adding dataset records, read
-   [Organizing datasets and file groups]({{ '/organizing-datasets/' | relative_url }}).
 3. **Validate your data package.** Follow the
    [validation guide]({{ '/validate/' | relative_url }}) to add your measurement
    files, run the checks, and correct errors.

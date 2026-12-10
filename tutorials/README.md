@@ -1,17 +1,44 @@
-# Beginner tutorial draft
+# Beginner tutorial
 
-[`beginner-data-package.qmd`](beginner-data-package.qmd) is a Quarto tutorial draft, with explicit audience assumptions, a fictional cleanup exercise, builder guidance, GitHub validation, and registry-review instructions. It is not linked into the published ecosystem pages yet: audience assumptions and a novice walkthrough should be reviewed first.
+`beginner-data-package.qmd` is the maintained source for **Your first GLC data
+package**, published at `/docs/tutorial/` on the combined ecosystem site. It is
+linked from the ecosystem navigation, documentation overview, and framework home.
 
-The draft assumes basic folder and spreadsheet/text-file handling and access to study records. It teaches GitHub and GLC concepts without requiring Git, JSON editing, a terminal, R, Python, or Docker. Cleanup instructions are tool-neutral; the choice of application-specific examples is open for review.
+The tutorial introduces metadata and GitHub from first principles, states its
+starting assumptions, and supplies learning milestones and checkpoints. It covers
+file preparation, builder backups, dataset/file-group decisions, reusable templates,
+recording paths, metadata-only submissions, GitHub validation, report interpretation,
+registry review, and maintenance. There are no executable code chunks, and rendering
+needs no R or Jupyter environment. The site assembly helper uses Python. Readers
+need no Quarto installation.
 
-Intended learning objectives frame the tutorial and connect each skill to an observable checkpoint. GitHub basics are introduced in context, with official external tutorials for the first repository, connecting a local working folder, and cloning an existing repository. Computing fundamentals and detailed application installation are outside scope.
+## Render for review
 
-Render for review with an installed Quarto CLI (RStudio also bundles one):
+Install Quarto 1.5.57 (the version used in framework CI), then run from the root:
 
 ```sh
-quarto render tutorials/beginner-data-package.qmd
+python -c 'from pathlib import Path; from scripts.framework_site import render_tutorial; render_tutorial(Path("framework_out"))'
 ```
 
-Open the generated HTML alongside the `practice/` directory so the exercise download links work. Readers do not need Quarto. The source includes no executable code chunks and needs no R/Python environment. Generated HTML is ignored by Git; the `.qmd` and practice files are the maintained sources.
+Open `framework_out/docs/tutorial/index.html`. The CSS, navigation, and Quarto
+assets are embedded; practice downloads are copied alongside the HTML. Same-site
+navigation expects the full framework output, or a server with that directory
+layout. `render_tutorial` accepts an optional second argument for a Quarto
+executable outside PATH, including the one bundled with RStudio.
 
-The practice CSVs are fictional, not a complete GLC package, and must not be submitted to the real registry. The field notes explain exactly which cleanup decisions are justified. Do not generalize the exercise's duplicate-removal or missing-value policy without checking the source data.
+The normal `framework_site.py assemble` step renders the tutorial automatically.
+The framework workflow installs Quarto, watches `tutorials/**`, and checks the
+rendered tutorial's links along with the rest of the site. Sources are rendered
+in a temporary directory; generated artifacts do not modify the maintained source.
+
+Use the render helper above for content previews too: it copies the canonical
+`viewer/assets/css/glc.css` and `navbar.css` and generates the header from
+`viewer/_includes/navbar.html`, embedding the real GLC logo. `tutorial.css` adds
+only tutorial layout adjustments; `theme.scss` aligns Bootstrap defaults with
+the site. This avoids maintaining a separate tutorial brand or navigation.
+
+The practice CSVs are fictional. Their field notes justify the specific duplicate
+and missing-value decisions; do not generalize those decisions without evidence.
+They are a cleanup exercise, not a complete GLC study package. The existing
+populated 4.0.0 example supplies a separate complete-package validation exercise.
+Neither practice route should create a new registry listing.

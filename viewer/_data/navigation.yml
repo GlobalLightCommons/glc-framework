@@ -2,14 +2,14 @@
 
 - text: Overview
   href: /
+- text: Tutorial
+  href: https://globallightcommons.github.io/glc-framework/docs/tutorial/
 - text: Standard
   menu:
   - text: Package profile
     href: /profile/
   - text: Resource schemas
     href: /schemas/
-  - text: Organizing datasets and file groups
-    href: /organizing-datasets/
   - text: Example package
     href: /example-package/
 - text: Registry

@@ -4,6 +4,7 @@ import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
+from zipfile import ZipFile
 
 from framework_site import site_address
 
@@ -24,7 +25,7 @@ class Links(HTMLParser):
 def check_site(output, base_url):
     origin, base_path = site_address(base_url)
     errors = []
-    for route in ("", "docs", "viewer", "builder", "registry", "docs/profile", "docs/schemas", "docs/validate", "docs/example-package", "docs/organizing-datasets"):
+    for route in ("", "docs", "viewer", "builder", "registry", "docs/profile", "docs/schemas", "docs/validate", "docs/example-package", "docs/organizing-datasets", "docs/tutorial"):
         if not (output / route / "index.html").is_file():
             errors.append(f"Missing route: /{route}")
     for path in output.rglob("*.html"):
@@ -57,6 +58,19 @@ def check_site(output, base_url):
         errors.append("Registry must fetch same-site data")
     for resource in ("example/datapackage.json", "builder/schemas/3.0.2/dataset.schema.json"):
         json.loads((output / resource).read_text())
+    example = output / "example"
+    descriptor = json.loads((example / "datapackage.json").read_text())
+    version = descriptor["schema_version"]
+    expected = {"datapackage.json", "json-entity-resource.json"}
+    expected.update(r["path"] for r in descriptor["resources"])
+    expected.update(p.relative_to(example).as_posix() for p in (example / "schemas" / version).glob("*.json"))
+    datasets = json.loads((example / "data/datasets.json").read_text())
+    expected.update(name for d in datasets for group in d["dataset_file"] for name in group["dataset_file_names"])
+    with ZipFile(output / "assets/downloads/glc-example-package.zip") as archive:
+        if set(archive.namelist()) != {"example/" + name for name in expected}:
+            errors.append("Example ZIP contents differ from the documented package")
+        elif any(archive.read("example/" + name) != (example / name).read_bytes() for name in expected):
+            errors.append("Example ZIP files differ from the viewer")
     for directory in (output / "tests", output / "builder/tests"):
         if directory.exists():
             errors.append(f"Test sources must not be published: {directory}")
