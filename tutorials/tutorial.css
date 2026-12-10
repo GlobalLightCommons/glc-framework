@@ -1,0 +1,33 @@
+/* Tutorial layout only. Branding and navigation come from the site's shared CSS. */
+body { font-size: 1rem; line-height: 1.4; }
+.glc-navbar { width: 100%; margin-bottom: 0; }
+#title-block-header { margin-top: 2.5rem; margin-bottom: 2rem; }
+#title-block-header h1 { color: var(--glc-accent-dark); font-weight: 800; letter-spacing: -.025em; }
+main h2 { margin-top: 2.25rem; margin-bottom: 1rem; font-size: 1.45rem; line-height: 1.25; font-weight: 600; border-bottom-color: var(--glc-line); }
+main h3 { margin-top: 1.75rem; font-size: 1.2rem; line-height: 1.3; font-weight: 600; }
+li + li { margin-top: .25rem; }
+table { font-size: .95rem; line-height: 1.55; }
+th { background: var(--glc-accent-soft); }
+pre { padding: 1rem; border: 1px solid var(--glc-line); border-radius: .5rem; }
+div.callout-tip.callout { border-left-color: var(--glc-accent); }
+div.callout-tip.callout-style-default > .callout-header { background-color: var(--glc-accent-soft); }
+div.callout-tip .callout-icon { display: none; }
+.callout { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+#TOC { font-size: .9rem; }
+#TOC a:hover, #TOC a.active { color: var(--glc-accent-dark) !important; }
+@media (max-width: 600px) { table { font-size: .9rem; } }
+@media print { .glc-navbar { display: none; } }
+
+/* Explicit subsection controls take precedence over Quarto's scroll expansion. */
+#TOC .tutorial-toc-group { position: relative; padding-left: 1.4rem; }
+#TOC .tutorial-toc-group > ul { height: auto !important; }
+#TOC .tutorial-toc-group[data-expanded="false"] > ul { display: none !important; }
+#TOC .tutorial-toc-group[data-expanded="true"] > ul { display: block !important; }
+#TOC .tutorial-toc-toggle {
+  position: absolute; left: 0; top: 0; width: 1.3rem;
+  padding: 0; border: 0; background: transparent; color: inherit;
+  font: inherit; cursor: pointer; line-height: 1.5;
+}
+#TOC .tutorial-toc-toggle:focus-visible { outline: 2px solid var(--glc-accent-dark); }
+
+#title-block-header .subtitle { color: var(--glc-ink); font-family: inherit; font-size: 1rem; font-weight: 400; font-style: normal; line-height: 1.4; }

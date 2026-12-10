@@ -20,6 +20,9 @@ description: Run trusted GLC validation and request inclusion in the GLC Registr
 
 ## Before you begin
 
+For the complete workflow, including file preparation and builder instructions,
+follow [Your first GLC data package]({{ '/docs/tutorial/' | relative_url }}).
+
 You need:
 
 - a public GitHub repository containing your GLC metadata package;

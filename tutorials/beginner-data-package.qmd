@@ -1,417 +1,1024 @@
 ---
-title: "From messy files to a GLC data package"
-subtitle: "Beginner tutorial — draft for audience and teaching review"
+title: "Your first GLC data package"
+subtitle: "Prepare measurement files, create metadata, validate a package, and request a registry listing"
+lang: en
 format:
   html:
     toc: true
-    number-sections: true
+    toc-title: "In this tutorial"
+    toc-depth: 3
+    toc-expand: 1
+    number-sections: false
     embed-resources: true
+    theme: [default, theme.scss]
+    css: [glc.css, navbar.css, tutorial.css]
+    include-before-body: navigation.inc
+    code-copy: true
+    anchor-sections: true
 execute:
   enabled: false
 ---
 
-This tutorial takes you from inspecting measurement files to describing them,
-assembling a GLC 3.0.2 data package, checking it, and requesting a registry listing.
-You do not need to write code. You will learn the GitHub steps used to run validation.
+## Step 1 · Understand the GLC data package {#understand}
 
-**Draft status:** the audience assumptions and teaching approach below need
-review before this becomes part of the public documentation. The small practice
-files are fictional. Do not request a real registry listing for the exercise.
+Global Light Commons (GLC) helps researchers share light-exposure measurements
+in a consistent format and find data for reuse. A GLC package brings your
+measurement files together with descriptions of how you collected them,
+what their columns mean, and which instruments you used. These descriptions
+are the package's **metadata**.
 
-## Who is this for?
+This tutorial takes you from your existing measurement files to a validated
+GLC package indexed in the registry. You will use the [Metadata Builder](https://builder.globallightcommons.org/) to
+create the descriptions, GitHub to host and validate the package, and a
+registry request to make it discoverable.
 
-### Proposed starting assumptions
+**Start with the files you already have.** You can import participant tables,
+device tables, or existing GLC metadata to prepopulate the builder, then review
+and complete the fields. Selecting a measurement recording also brings its
+column names into the builder and suggests file settings. Steps 4–5 show where
+to import each type of file and what information to add afterward. If you have
+an older GLC package, you can also [import it and update its metadata](#update-an-older-package).
 
-We assume that you:
+### Starting point and learning milestones
 
-- understand the study that produced your files, or can ask someone who does;
-- can create folders, copy files, and open a spreadsheet or text file;
-- have access to study notes, participant codes, device documentation, and the
-  information needed to explain what each measurement means;
-- have permission to prepare the data for the intended sharing arrangement.
+You are preparing data that you own. This guide assumes you can create folders,
+copy files, extract a ZIP archive, and open a spreadsheet. You should be familiar
+with how your measurements were collected and have the study protocol and
+device documentation available. Metadata standards and GitHub are introduced
+as you use them. The steps use a web browser and spreadsheet application.
 
-We **do not assume** that you know GitHub, Git, JSON, GLC terminology, Docker,
-Python, R, or a command-line interface. We introduce the GitHub concepts needed
-for this workflow and link to external setup tutorials. The GLC instructions
-use the GitHub website and the browser-based Metadata Builder.
+By the end of each stage, you will have:
 
-Basic computer use is outside this tutorial's scope: it does not teach how to
-operate a computer, manage folders, install applications, or use a spreadsheet
-from scratch. If those tasks are unfamiliar, get help with them before starting.
+- **Steps 1–3** — an inventory of your files, a sharing plan, and prepared recordings.
+- **Steps 4–6** — metadata describing your study, participants, devices, and recordings,
+  with reusable templates where participants share a protocol.
+- **Steps 7–9** — a complete package hosted on GitHub and a reviewed validation report.
+- **Step 10** — a registry submission and, following approval and publication,
+  a visible registry entry.
 
-We do not assume that a folder full of files is already ready to share. You may
-need help from a study colleague to resolve unidentified participants, uncertain
-units, clock problems, or missing device documentation. The builder cannot recover
-those facts from numbers alone.
+The [registry](https://registry.globallightcommons.org/) is a catalogue that links researchers to your published package.
+In this tutorial, you will store the package in a GitHub **repository**, an online
+project folder that keeps a history of saved changes.
 
-### What you will need by the relevant step
+### Useful terms {#data-metadata-and-the-package}
 
-| Stage | What you need | What you finish with |
-| --- | --- | --- |
-| Inspect and clean | A working copy of the files; a spreadsheet, text editor, or your usual data tool | Documented, consistently formatted measurement files |
-| Describe | Study records and device documentation; a modern browser | Exported GLC metadata and schemas |
-| Validate | A GitHub account and permission to write to the package repository | A validation report for an exact version of the package |
-| Request listing | A current passing run and permission to share the repository | A pull request for maintainer review |
-
-Quarto is an authoring tool for this tutorial. **Readers do not need Quarto** to
-follow it. This draft uses tool-neutral cleanup instructions: the decisions are
-the same whether you apply them with a spreadsheet or a script.
-
-### Choose a route
-
-- **Learning:** use the fictional cleanup files below, then inspect the existing
-  populated GLC example to learn packaging. These are two separate exercises.
-- **Preparing your study:** apply the same checks to copies of your own files,
-  and enter your actual study information in the builder.
-
-The cleanup exercise is deliberately small. It is not itself a complete GLC
-package and does not supply the device and study metadata for your research.
-
-## Intended learning objectives
-
-By the end, you should be able to demonstrate the following:
-
-| Objective | How you check that you have achieved it |
+| Term | Meaning |
 | --- | --- |
-| Distinguish a data package, metadata resource, dataset record, and measurement file | Identify each in the populated example and explain their links. |
-| Inspect source files and make justified cleanup decisions | Produce an inventory, a cleaning log, and an output whose changes you can account for. |
-| Describe the study, participants, devices, and variables using the builder | Export metadata with consistent IDs, units, timestamps, and file references. |
-| Assemble a complete GLC package | Locate every declared file at its exact path relative to `datapackage.json`. |
-| Distinguish local edits, commits, and changes published to GitHub | Identify the repository and commit on GitHub that contain the package you intend to validate. |
-| Run validation and use its results | Find the report, correct an error, rerun, and explain any remaining warnings. |
-| Request a registry listing through review | Prepare an entry and explain why a passing validation and an opened pull request do not themselves publish a listing. |
+| Recording | Measurements collected by an instrument and saved in a data file. |
+| Metadata | Descriptions of your measurements, including units, recording times, instruments, and collection methods. |
+| Data package | A folder containing your recording files, metadata, and a package index called `datapackage.json`. A metadata-only package contains the descriptions and index without the recordings. |
+| Resource | A named collection of metadata, such as the participant table, stored in a file. |
+| JSON | A text format for structured information. GLC uses it for the package index and several metadata resources. |
+| CSV | A text format for tables, with column names in a header row and values separated by commas. |
+| TSV | A text-table format that uses tabs to separate values. |
+| UTC | Coordinated Universal Time, a common reference for timestamps. A local timezone, such as Europe/Berlin, specifies how local clock time relates to UTC. |
+| Schema | Rules specifying a resource's fields, required information, and allowed values. |
 
-For the cleanup exercise, use the supplied expected file to check your work.
-For GitHub setup skills, use the external tutorials below before applying them
-to the GLC package. For a real registry request, check the outcome after
-maintainer review; do not submit fictional practice data.
+This tutorial uses the [Metadata Builder](https://builder.globallightcommons.org/) to create the metadata files. You can
+also create them yourself, using a text editor or code, provided they follow
+the [GLC schemas](https://docs.globallightcommons.org/schemas/).
 
-## Understand the destination
+### What goes in the package
 
-A **measurement file** contains observations. **Metadata** explain what was
-measured, by whom or what, when, and how. A **data package** brings the files and
-metadata together with a descriptor named `datapackage.json`.
+The package index, `datapackage.json`, records which metadata resources belong
+to the package and where to find them.
 
-That descriptor is an index: it tells the validator where the metadata resources
-are. A **resource** is a table or JSON file containing one kind of metadata.
-JSON is a text format for structured information; the builder writes it for you.
 
-| Part | Question it answers |
+Every GLC package includes five core metadata resources — study, participants,
+datasets, devices, and device datasheets. Steps 4–6 explain how to complete
+each resource in the builder.
+
+The filenames below are used by the Metadata Builder when it exports a new package.
+
+| Package component | Question it answers |
 | --- | --- |
-| Study | What was done, who contributed, and what groups were studied? |
-| Participants | Which coded participants belong to which groups? |
-| Devices | Which physical devices collected the measurements? |
-| Device datasheets | What are the model's measurement channels and technical characteristics? |
-| Dataset records | Which files belong to a participant or non-participant-associated recording, and what do their columns mean? |
-| Optional participant characteristics | Which additional participant-level characteristics are supplied? |
+| `datapackage.json` | What is this package, which schema version does it use, and where are its resources? |
+| Study<br>`study.json` | Why and how was the study done? Who contributed? Which groups were studied? |
+| Participants<br>`participants.csv` | Which participants are included, and what are their recorded age, sex, and gender? |
+| Devices<br>`devices.json` | Which physical instruments collected the measurements? |
+| Device datasheets<br>`device_datasheet.json` | What model and sensor characteristics describe those instruments? |
+| Dataset records<br>`datasets.json` | Which files belong to a participant or other measurement context, and how should their columns be read? |
+| Participant characteristics (optional)<br>`participant_characteristics.csv` | Which additional participant-level attributes are supplied? |
 
-In ordinary conversation, “dataset” might mean your whole study. In GLC, one
-**dataset record** links a study to files for one participant, or to measurements
-without a participant association, such as environmental monitoring. One package
-can contain many records. A participant's light measurements and questionnaires
-can belong to one record, with separate file groups for their different structures.
+<details id="package-index-example">
+<summary><strong>Show a datapackage.json example</strong></summary>
 
-Start by opening the
-[populated example](https://globallightcommons.github.io/glc-framework/docs/example-package/).
-Download its ZIP, unzip it, and locate `datapackage.json` and the `data/` folder.
-Do not overwrite the example or treat its study information as your own.
+This excerpt from `datapackage.json` shows two entries in its `resources` list:
+one for the study description and one for the participant table. The other
+resources and package details are omitted here to keep the example short.
 
-**Checkpoint:** you can explain the difference between the complete package,
-one dataset record, one measurement file, and the metadata describing it.
+```json
+{
+  "resources": [
+    {
+      "name": "study",
+      "path": "data/study.json",
+      "profile": "json-entity-resource.json",
+      "mediatype": "application/json",
+      "jsonSchema": "schemas/4.0.0/study.schema.json"
+    },
+    {
+      "name": "participants",
+      "path": "data/participants.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": "schemas/4.0.0/participants.schema.json"
+    }
+  ]
+}
+```
 
-## Preserve the originals and make an inventory
+The entries tell software where to find each resource and how to read and check it:
 
-Create a working folder outside the folder holding your originals:
+| Field | What it means in this example |
+| --- | --- |
+| `name` | Identifies the resource: `study` or `participants`. |
+| `path` | Gives the file's location inside the package. For example, `data/study.json` means `study.json` inside the `data` folder. |
+| `profile` | Specifies the rules for describing this kind of resource in the index. `json-entity-resource.json` is the GLC profile for structured JSON resources, such as the study description. `tabular-data-resource` is the profile for tables, such as the participant table. |
+| `format` | Names the file format. Here, `csv` means a table saved as comma-separated values. |
+| `mediatype` | Gives a standard file-type label that software recognises. `application/json` means JSON and `text/csv` means CSV. It describes the file format, not the scientific content. |
+| `jsonSchema` | Points to rules for the contents of a JSON resource, such as the required fields in `study.json`. |
+| `schema` | Points to rules for the contents of a table, such as the column names and allowed values in `participants.csv`. |
+
+**Why two schema keys?** GLC uses two kinds of rules: **JSON Schema** for
+structured JSON contents and **Table Schema** for rows and columns. The keys
+`jsonSchema` and `schema` tell the validator which kind to use. Both rule files
+are themselves written in JSON, so both filenames end in `.json`.
+
+The builder fills in these entries when you export your package.
+
+</details>
+
+To see these components together, open the [example package viewer](https://docs.globallightcommons.org/example-package/)
+and inspect its Study, Devices, and Datasets sections. You can refer to it
+while describing your own data.
+
+::: {.callout-tip}
+### Checkpoint 1 {.unlisted}
+You understand what the package contains and how a registry listing will
+help other researchers find it. Continue with your own measurement files.
+:::
+
+## Step 2 · Gather your files and plan your package {#prepare}
+
+### Gather the source material
+
+Collect your measurement exports, study protocol, participant IDs and group
+assignments, device inventory, and available calibration records. Use the
+protocol and device documentation to confirm the measurement units, where
+instruments were placed, and whether recording times use local time or UTC.
+If any of these details are unclear, mark them in the inventory below so you
+can resolve them before entering the metadata.
+
+Use a spreadsheet application with CSV import and export, such as Excel or
+LibreOffice Calc, to inspect your recording files as tables.
+
+### Make a working area
+
+In your file manager, create a folder called `glc-preparation`, then create
+the following four folders inside it. Copy the instrument exports into `originals/`.
 
 ```text
-preparation/
-├── originals/             untouched copies of the source exports
-├── working/               files you are inspecting or cleaning
-├── notes/                 inventory, decisions, and cleaning log
-└── package/               only the files intended for the final package
+glc-preparation/
+├── originals/    source exports
+├── working/      files being inspected or prepared
+├── notes/        working notes and saved builder drafts
+└── package/      the complete package you intend to share
 ```
 
-Keep a separate backup of the originals. The folder names above organize your
-work; GLC does not require them. Do not upload the whole `preparation/` folder
-as your package.
+These folder names are a suggested arrangement for this tutorial. Only the
+contents of `package/` will be uploaded in Step 8. All local paths below, such
+as `notes/inventory.xlsx`, start inside `glc-preparation/`.
 
-Create an inventory with one row per source file. Record:
+Create a spreadsheet with one row per recording and save it as
+`notes/inventory.xlsx`. Use these columns to keep track of the files you will
+package and the metadata you need to describe them.
 
-| Column | Example |
+| Filename | Contents | Participant | Physical device | Time basis | Unit | Known issue |
+| --- | --- | --- | --- | --- | --- | --- |
+| `P01 export.csv` | Wrist light | P01 | D01 | Europe/Berlin local time | lux | Decimal commas. Repeated export row |
+
+If you rename or prepare a file, add its new filename and folder to the same
+inventory row. For example, `P01 export.csv` might become
+`working/P01_light.csv`. This keeps the prepared recording linked to its
+source export.
+
+### Decide what you can share
+
+In Step 8, you will upload your completed package to a public GitHub repository,
+where anyone can view and download it. Before preparing that package, establish
+which recordings and metadata you can make public under your study's consent
+and institutional requirements.
+
+::: {.callout-warning}
+### Keep participant identities out of the package {.unlisted}
+**Keep any file linking participant IDs to names or other identifying details
+outside the package.** Store that file in your institution's approved secure
+location.
+
+Review both recordings and metadata for information that could identify a
+participant. Even when names have been removed, precise locations, dates, free
+text, or combinations of participant characteristics may reveal someone's
+identity.
+:::
+
+**GLC recommends sharing recordings together with their metadata.** Researchers
+need the recordings to repeat analyses, compare findings, and use the measurements
+to answer new questions. Metadata explain how to interpret those recordings.
+
+A **metadata-only package** is a last resort when ethical, consent-related, or
+legal restrictions prevent sharing the recordings. It describes what was collected
+so researchers can discover the study, but they would still need access to the
+recordings to analyse the measurements. The published metadata must themselves
+be suitable for public access.
+
+| Package contents | What researchers receive | What validation checks |
+| --- | --- | --- |
+| Metadata and recordings | The descriptions and measurement files | Metadata and supported checks on the recordings |
+| Metadata only | The descriptions, without measurement files | Metadata |
+
+A metadata-only package still includes all five core metadata resources.
+Step 5 shows how to configure a dataset without recording files in the builder.
+When requesting a registry listing in Step 10, you will explain why the recordings
+cannot be shared. Registry maintainers approve inclusion only when they find
+the explanation sufficient to justify a metadata-only listing and the package
+meets the other registry requirements.
+
+::: {.callout-tip}
+### Checkpoint 2 {.unlisted}
+Your original exports are in `originals/`, and `notes/inventory.xlsx` lists
+the recordings you plan to package. You have established which recordings
+and metadata can be published.
+:::
+
+## Step 3 · Prepare recordings for the builder {#clean-files}
+
+The builder needs to know which columns contain measurements, how dates and
+times are written, and which participant and instrument each recording belongs
+to. This step helps you identify that information before entering it in Step 5.
+You can use an existing recording directly if its contents are already suitable
+for sharing and its columns can be read correctly.
+
+### Keep an original and a working copy
+
+Copy the recording you plan to inspect from `originals/` into `working/`.
+Open the copy in `working/` when making changes. Keeping the original export
+lets you compare the prepared recording with what the instrument produced
+and start again if an edit changes something unintentionally.
+
+::: {.callout-important}
+### Prepare separate recordings for each participant {.unlisted}
+**If a recording contains measurements from several participants, create a
+separate file for each person.** Use the participant ID column to select that
+person's rows, retain the column headers, and save each person's recording in
+`working/`, for example `working/P01_light.csv`.
+
+In Step 5, describe this operation in the file group's **Preprocessing
+description**, for example “Selected rows with participant ID P01 from the
+combined export. Measurement values were retained.” This description is exported
+with the package so other researchers can understand how you prepared the files.
+:::
+
+### Identify the information you will enter in Step 5 {#inspect-the-file-format}
+
+Open one recording from `working/` in Excel, LibreOffice Calc, or your usual application for
+viewing measurement tables. For a CSV or TSV file, use the text-file import
+controls and select the separator that places each column in its own cell.
+A **delimiter** is this separator, usually a comma or tab. Import IDs and dates
+as text if the application would otherwise change them automatically.
+
+Use the table below to identify what the builder will ask for. You will enter
+this information in the named fields in Step 5. If you want to note it down
+before then, add the details to `notes/inventory.xlsx`.
+
+| What to inspect in the recording | Where to enter it in the builder |
 | --- | --- |
-| Source filename | `P01 export.csv` |
-| What it contains | Wrist light readings |
-| Participant code | `P01` |
-| Physical device code | `D01` |
-| Time basis | Local wall-clock time, Europe/Berlin |
-| Measurement units | Photopic illuminance, lux |
-| Known issue | Decimal commas; export contains a duplicate row |
-| Planned output | `data/datasets/P01_light.csv` |
+| The row containing column names, such as `timestamp` and `illuminance_lx`. Count lines from the top of the file, starting at 1. Two lines of instrument information above the names would make this header row 3. | **Header row** in the file group. This tells the builder and validator where the measurement table begins. |
+| What each measurement column represents and its unit. | **Label**, **Description / full question**, and **Unit** under **Detected variables**. |
+| How missing measurements appear, such as empty cells or `NA`. | Explain the convention in the affected variable's **Description / full question**, for example “Empty cells indicate missing measurements.” This description tells readers how to interpret the values. Validation in Step 9 checks whether the saved values can be read. |
+| The date order and clock format, for example `2025-01-15 08:00:00`. Establish whether the time is local or UTC from your recording settings or collection records. | The time variable's **Type**, **Format**, and **Timezone**, as explained in Step 5. |
+| Which participant and physical instrument produced the recording. | **Participant ID** for the dataset record and **Device ID** for its file group. |
 
-Determine these facts from records and documentation. An unfamiliar column
-called `Light` is not enough to establish a calibrated quantity or its unit.
-Mark unresolved questions in your notes and resolve them before describing the
-file as if the answers were known.
+### Make changes only where needed
 
-Check sharing readiness before using real files in the public GitHub route:
-remove direct identifiers from the sharing copy and keep any re-identification
-key outside the package. Review dates, free text, location, and device serial
-numbers as well as obvious name columns. Use your institution's process to decide
-what may be shared. This tutorial's public workflow is not a solution for
-restricted participant data.
+Check that measurement values remain in their intended columns. For example,
+a decimal comma in `12,5` must remain part of one numerical value when the file
+is opened. If your import produces separate cells containing `12` and `5`,
+correct the import settings before saving. If you deliberately change decimal
+commas to decimal points for export, apply that change only to measurement
+cells and compare the results with the original values.
 
-**Checkpoint:** every file has an identified purpose, participant association,
-device association where relevant, time basis, and known issues.
+Leave missing measurements empty or retain their documented missing-value code.
+**Do not replace a missing measurement with `0`**, because zero is a measured
+value. If you change a missing-value code, describe both the original and new
+conventions in **Preprocessing description** in Step 5.
 
-## Practice: clean one small export
+A repeated timestamp can represent a genuine observation. Remove a row only
+when your collection records establish that it is an accidental duplicate.
+Explain any removal and its reason in **Preprocessing description**. Similarly,
+describe changes to timestamps, removal of observations, averaging, or other
+processing there so the shared package records how the measurements were prepared.
 
-Use [messy-light.csv](practice/messy-light.csv). Its companion
-[field notes](practice/field-notes.txt) establish the meaning of the columns.
-Read those notes before changing any values.
+Instrument information above the column names can stay in the file when you
+supply the correct **Header row**. If the export has notes below the measurement
+rows, move those notes into the package's README when preparing a table containing
+only the header and observations. Describe that removal in **Preprocessing
+description** as well. Step 7 explains how to complete the README.
 
-The source export is:
+Save any edited recording in `working/` under a new filename. For CSV exports,
+select **UTF-8**, the text encoding you will enter in the builder's **Encoding**
+field. Reopen the saved CSV and compare column names, row counts, measurements,
+and timestamps with the original. If the spreadsheet changes the way dates or
+numbers are displayed, open the CSV in a plain-text editor to inspect the saved text.
+
+For files you changed, select **Processed** under **Data state** in Step 5 and
+complete **Preprocessing description**. For unchanged instrument exports,
+select **Raw**. Include enough detail for a reader to understand the changes
+without access to your private working notes.
+
+### Optional: prepare measurement files with Codex {#optional-prepare-files-with-codex}
+
+[Codex](https://developers.openai.com/codex/quickstart) can help carry out the preparation
+tasks described above, such as saving a separate recording for each participant
+or exporting edited tables. It can save those transformations in reusable
+scripts. Use this option if you want help preparing the recordings you will
+describe in the Metadata Builder in Steps 4–5.
+
+Ask Codex to save the preparation as **scripts**: files containing the instructions
+that transform your source files into the prepared outputs. Keeping these scripts
+with instructions for running them lets you inspect the changes and repeat the
+same preparation when you correct or add data. Codex can write and run the
+scripts for you.
+
+1. Follow the linked setup guide and open `glc-preparation` in Codex—the folder
+   you created in [Step 2: Make a working area](#make-a-working-area).
+   Include the recordings and supporting documentation it needs. Only provide
+   material your institution permits you to use with the service, and keep
+   participant identity keys outside that folder.
+2. Start a chat and paste the prompt below. Tell Codex which files you want to
+   prepare and which documents explain their contents.
+3. Answer its questions about unresolved details, then review the proposed
+   changes before it applies them.
+4. Compare the prepared recordings with the originals using the checks above. Continue to [Step 4](#builder-basics) to enter your metadata in the builder
+   and select the prepared recordings in Step 5.
+
+<details>
+<summary><strong>Show a prompt for preparing measurement files</strong></summary>
+
+```text
+Help me prepare measurement recordings in this glc-preparation folder for
+use with the Global Light Commons (GLC) Metadata Builder. Limit this task
+to preparing recordings and documenting their preparation; I will create
+and review the package metadata in the builder.
+
+Use the GLC schema reference at https://docs.globallightcommons.org/schemas/
+and the metadata builder at https://builder.globallightcommons.org/ as
+references for the required structure and supported import formats.
+
+First inspect the files and explain what they contain. Identify participant
+IDs, devices, measurement columns, units, timestamps, and missing values.
+For each interpretation, tell me which file or document supports it.
+Ask me about anything missing, ambiguous, or contradictory. Do not guess
+units, timezones, calibration, participant associations, or study details.
+
+Propose the preparation steps and wait for my confirmation before changing
+files. Preserve originals/ unchanged and write prepared recordings to
+working/. Preserve measurement values and participant IDs. Explain any
+proposed changes to timestamps, units, missing values, or rows explicitly.
+
+Implement the approved preparation in reusable scripts saved in scripts/.
+Create that folder if needed. Read from originals/ and write to working/;
+never overwrite the source files. Keep study-specific mappings and confirmed
+choices in a separate configuration file, and explain what each setting means.
+
+Write scripts/README.md with the required software and versions, input files,
+output locations, and exact commands to run the preparation again. Record
+any manual steps or external inputs needed to reproduce the result. Run
+the scripts and check that rerunning them produces the same recordings
+without duplicating rows or mixing new outputs with old ones.
+
+Record each applied change and its reason in notes/preparation-log.txt.
+Include the source-to-output file mapping and checks of row counts, participant
+IDs, measurement values, timestamps, and missing values. Explain any expected
+differences, such as splitting one source table into several participant files.
+Finish by listing the prepared recordings in working/, the checks performed,
+and any unresolved questions about their contents. Do not generate package
+metadata, assemble a package, or upload files. I will describe the recordings
+in the builder and validate the assembled package later in the tutorial.
+```
+
+</details>
+
+::: {.callout-tip}
+### Checkpoint 3 {.unlisted}
+Your prepared recordings are in `working/`. You know which participant and
+instrument each belongs to, which row holds the column names, and how the
+measurements and times should be described in the builder.
+:::
+
+## Step 4 · Create the study, participants, and devices {#builder-basics}
+
+Open the [Metadata Builder](https://builder.globallightcommons.org/) in another
+tab. Asterisks mark required fields. Some choices reveal additional fields.
+For example, selecting **Light** as a sensor modality requires a calibration
+range, and choosing **Processed** as a recording's data state requires a
+preprocessing description.
+
+### Open the project setup
+
+1. Select **Get started** to open **Project setup**.
+2. Select schema **4.0.0**, the current release used in this tutorial. The schema
+   version determines which metadata fields the package uses. The supplied
+   validation workflow in Step 9 selects compatible validator software for you.
+3. For a new package, enter a short package name such as `your-study-light-package` and a readable
+   title describing your study.
+4. Select **Next: Study**. You can move between pages using the builder's
+   navigation menu as you complete the project.
+
+### Start with your existing files
+
+To prepopulate a metadata page, select your file in that page's file chooser,
+then select the button labelled **Import selected…**. The Datasets page calls
+this button **Import dataset records**. Review the entries that appear and
+complete any fields the file did not supply.
+
+If you are starting with measurement recordings, select them in the **Dataset
+file assistant** in Step 5. The builder reads their column names and suggests
+file settings. You then add the study, participant, instrument, and measurement
+descriptions needed to interpret those columns.
+
+| Page or section | Files you can import |
+| --- | --- |
+| Study | A GLC `study.json` file |
+| Study contributors | CSV, TSV, or JSON containing contributor details |
+| Participants | CSV, TSV, or JSON containing participant IDs and attributes |
+| Participant characteristics | CSV, TSV, or JSON containing additional participant attributes |
+| Devices | GLC `devices.json`, or a CSV/TSV device table |
+| Device datasheets | GLC datasheet JSON, or CSV/TSV datasheet tables |
+| Datasets | GLC `datasets.json` containing dataset records |
+
+CSV and TSV imports need the field names listed beside the file chooser as
+column headings. JSON imports need the GLC structure for that resource.
+Use your study protocol and instrument documentation as sources when filling
+the fields manually.
+
+If you already have a complete GLC package:
+
+1. Extract its ZIP archive, if needed, so you have a folder containing
+   `datapackage.json` and the metadata files.
+2. Open **Project setup** and find **Open an existing GLC package**.
+3. Use its folder chooser to select the extracted package folder, then select
+   **Open selected package folder**.
+4. Open **Study**, **Participants**, **Devices**, and **Datasets** to review
+   the imported entries. Complete any missing fields before exporting.
+
+### Update an older package {#update-an-older-package}
+
+You can use an older GLC package as a starting point. Importing it fills the
+builder with its existing metadata, which you can edit and complete for the
+current schema.
+
+1. Keep the original package folder. Save any work already open in the builder
+   using [Save builder draft](#save-your-work-and-resume-later) before importing.
+2. Follow **Open an existing GLC package** above to select the older package
+   folder. If you only have individual metadata files, import them on the
+   corresponding pages using the table above.
+3. In **Project setup**, check **Schema version**. The current builder imports
+   older metadata into schema **4.0.0**. Read the
+   [release notes](https://github.com/GlobalLightCommons/glc-framework/releases)
+   for the changes from your package's version.
+4. Review **Study**, **Participants**, **Devices**, and **Datasets**. Complete
+   missing required fields and check the imported values. On **Datasets**, review
+   each file group's date and time columns, including their type, format, and
+   timezone, as described in [Step 5](#describe-files).
+5. Open **Export** and resolve the listed problems. Follow [Step 7](#assemble),
+   using a new folder such as `package-updated/` to preserve the older package.
+   Validate the assembled package using Steps 8–9 before replacing your published files.
+
+Importing helps transfer existing information. You still need to supply any
+newly required details that were absent from the older package.
+
+### Save your work and resume later
+
+A **builder draft** stores the form entries, templates, and links you have created,
+so you can reopen the project and continue editing.
+
+1. Select **Export** in the builder's navigation menu.
+2. Select **Save builder draft (.json)**. Your browser downloads a file called
+   `glc-builder-project.json` containing your current project.
+3. Find the downloaded `glc-builder-project.json` in your browser's download
+   location (usually your computer's **Downloads** folder). Move that file into
+   `glc-preparation/notes/`, the folder created in Step 2. To keep earlier
+   drafts, give each downloaded file a dated name, such as
+   `glc-builder-project-2026-12-10.json`.
+4. Return to the page you were editing using the navigation menu. Download a
+   new draft after a session of work and before importing replacement metadata.
+
+To resume a saved project, open **Project setup**, find **Resume a builder
+draft**, and select the builder draft JSON you saved in `notes/`.
+The builder restores the entries
+from that file. If you already have another project open, save that project's
+draft first, because loading the saved file replaces the project on screen.
+
+The builder also remembers your entries in the browser you are using. This can
+restore your work when you return on the same computer, but it can be erased
+when browser data are cleared. The downloaded draft is the copy you can keep
+and open on another computer. Keep the prepared recordings in `working/`, because the draft
+contains their descriptions and filenames rather than the measurement files.
+
+### Describe the study
+
+On **Study**, enter the title, purpose, sample, setting, and geographical location.
+Choose a **Study internal ID**, such as `STUDY01`. Later, selecting `STUDY01`
+in a dataset record tells the package that those recordings belong to this
+study. Use the same ID throughout the project.
+
+Complete as much of the optional information as your records support. Details
+about study design, eligibility criteria, groups, funding, and contributors help
+other researchers interpret and reuse the package without needing to contact
+you for basic context. A contributor is someone who helped collect, prepare,
+or describe the data. Use **Add contributor** to enter their details and roles.
+
+A study group could be a control group or a group receiving a light intervention.
+Use **Add study group** to enter each group's name, description, size, and
+eligibility criteria. You will link the group's recordings after creating them
+in Steps 5–6. Step 7 includes that action before export.
+
+**All study datasets** will list the dataset IDs you create, providing an index
+of the recordings associated with this study. The builder updates this field
+automatically as you add dataset records.
+
+### Add participants
+
+1. Open **Participants** and find **Participant roster**.
+2. Fill the first participant row. Enter the Participant ID exactly as it appears
+   in your inventory. `P01`, `p01`, and `P1` are different IDs.
+3. Enter age at first participation as recorded in your study. Exact ages such
+   as `35`, inclusive age bands such as `26-30`, and open-ended bands such as
+   `65-inf` (65 years or older) are supported in schemas 3.2.0 and 4.0.0.
+   Preserve age bands instead of estimating an age from their midpoint.
+   Complete sex and gender when recorded and suitable for sharing.
+4. Use **Add participant** for each additional person.
+
+To import a participant table instead, prepare a CSV or TSV with these column
+headings. For example, a CSV could contain:
 
 ```csv
-Participant,Date,Clock,Light [lux],Device
-P01,15/01/2025,08:00:00,"12,5",D01
-P01,15/01/2025,08:01:00," 20,0 ",D01
-P01,15/01/2025,08:01:00," 20,0 ",D01
-P01,15/01/2025,08:02:00,NA,D01
-P01,15/01/2025,08:03:00,"8,0",D01
+participant_internal_id,participant_age,participant_sex,participant_gender
+P01,26-30,female,woman
+P02,35,male,man
 ```
 
-The notes say these are fictional photopic illuminance measurements in lux,
-recorded at one-minute intervals in Europe/Berlin. `NA` means missing, not zero.
-The identical repeated 08:01 row is a confirmed export duplication.
+Use your actual participant IDs and recorded values. Save the table as
+`working/participants.csv` (or `.tsv`). Under **Participant roster**,
+choose that saved table, then select **Import selected participants
+file**. Review the rows that appear and fill any missing information. If the page
+already contains work you need to keep, first download your current project using
+**Export → Save builder draft (.json)** as described above.
 
-### Inspect before transforming
+**Participant characteristics** is an optional section for additional attributes.
+Select **Add characteristic**, choose the Participant ID, and enter the
+attribute name, value, unit, and description. For example, a row could link
+P01 to height `172` with unit `cm`.
 
-Open a copy using your tool's CSV import controls. Choose a comma delimiter and
-keep participant codes, dates, and clocks as text while inspecting them. Review
-the import preview: a quoted decimal comma must stay inside one cell.
+### Add physical devices and model datasheets
 
-Do not double-click an unfamiliar CSV and assume the application's automatic
-conversions preserved everything. Watch for dates being swapped, leading zeroes
-being removed from IDs, or values being displayed as scientific notation.
+On **Devices**, create the model description first so it is available when you
+connect the instrument to it.
 
-### Make explicit cleanup decisions
+1. Find **Device datasheets** and select **Add datasheet**.
+2. Assign a Datasheet ID, such as `model01`, and enter the manufacturer, model,
+   and instrument type from its documentation. Datasheet IDs use lowercase
+   letters, digits, dots, underscores, or hyphens, beginning with a letter or
+   digit. For example, use `model01` or `actiwatch-v1`.
+3. Select its **Sensor modalities**, meaning the kinds of measurements it
+   collects, such as Light. Complete the required fields that appear for those
+   choices. For Light, enter the documented **Calibration range**. Under
+   **Channels**, select **Add channel** for each measurement channel, enter
+   its number and name, and add its unit and description. A channel is a
+   measurement output from the instrument, such as photopic illuminance.
+4. Under **Device inventory**, select **Add device**. Enter a Device ID,
+   manufacturer, model, and serial number for the physical instrument.
+5. In that device's **Datasheet ID** menu, select the datasheet you just created.
+6. Complete its calibration declaration as described below.
 
-1. **Use one header row.** Rename the measurement column to `illuminance_lx`.
-   This is a tutorial naming choice, not a GLC requirement. Original names can
-   be retained if their meaning is documented and metadata match exactly.
-2. **Normalize numbers.** Trim spaces and convert decimal commas to decimal
-   points in the numeric field only: `" 20,0 "` becomes `20.0`. Do not replace
-   every comma in a CSV: some commas separate columns.
-3. **Represent missing values.** Convert `NA` to an empty measurement cell
-   for this exercise. Do not fill it with `0`, interpolate it, or delete the
-   observation just to obtain a clean-looking file.
-4. **Remove the confirmed export duplicate.** Keep one copy of the identical
-   08:01 row and record the decision. Repeated timestamps alone do not prove
-   that rows are duplicates in real data.
-5. **Make the timestamp unambiguous.** Combine date and clock into
-   `2025-01-15 08:00:00`, using the documented day/month order. Keep local time
-   and describe its timezone as `Europe/Berlin`. Formatting a timestamp is
-   different from converting its timezone.
-6. **Keep the participant and device mapping.** This output contains only P01
-   and D01. Record that association in the inventory and later in GLC metadata.
-   A file mixing participants must first be split or otherwise reorganized to
-   match the participant association of the dataset records.
-7. **Export a separate UTF-8 CSV.** Save to `working/P01_light.csv`. Export the
-   actual values, then inspect the resulting text file, rather than relying
-   on how cells look in the spreadsheet.
+For two instruments of the same model, `D01` and `D02` identify the two
+physical units. `model01` might identify their shared datasheet. A replacement
+physical instrument needs a separate device ID. It can reference the same model
+datasheet if appropriate.
 
-For a real recording, check daylight-saving transitions, clock corrections,
-missing intervals, and device changes. Local timestamps repeated at a clock
-change cannot be resolved by sorting or guessing. Recover the time basis from
-source records and document any transformation.
+Add firmware (the software version installed on the instrument) and any
+additional sensor details when available. Use the instrument's calibration
+records to complete the calibration declaration.
 
-### Compare your output
+In each device's **Calibration declaration** menu, choose **Provide calibration
+date** and enter the most recent calibration date applicable to those measurements.
+If that date is unavailable, choose **Uncalibrated / calibration date unavailable**.
+This produces a warning in the validation report and allows an otherwise valid
+package to pass.
 
-Expected output:
+::: {.callout-tip}
+### Checkpoint 4 {.unlisted}
+You have a downloaded builder draft. Your study, participant, device, and datasheet IDs are consistent, and you can explain the difference between
+a physical instrument and its model description.
+:::
 
-```csv
-timestamp,illuminance_lx
-2025-01-15 08:00:00,12.5
-2025-01-15 08:01:00,20.0
-2025-01-15 08:02:00,
-2025-01-15 08:03:00,8.0
-```
+## Step 5 · Describe one dataset and its files {#describe-files}
 
-Compare with [the expected CSV](practice/P01_light.csv). There are four
-observations, one missing illuminance value, and no confirmed export duplicate.
-The surviving non-missing measurements have not changed numerically.
+### Decide what belongs together
 
-Use [the cleaning log](practice/cleaning-log.csv) as a model for recording the
-source, output, transformation, and reason. Use
-[the data dictionary](practice/data-dictionary.csv) to record each column's
-meaning, type, unit, and missing-value convention.
+::: {.callout-important}
+### One dataset record describes one participant in one measurement context {.unlisted}
+A **dataset record** brings together the recordings for one participant during
+one monitoring period or visit. For example, P01's baseline light and activity
+recordings can belong to one record, while P01's follow-up recordings belong
+to another.
 
-**Checkpoint:** reopening the exported file preserves its header, four rows,
-timestamps, values, and empty cell. You can account for the one removed row.
+For measurements such as an outdoor monitoring station, a dataset record can
+have **no participant association**. Select that option when the measurements
+were collected independently of any participant.
+:::
 
-## Apply the checks to your own files
+A **file group** lets you describe several recordings together when they share
+the same columns, units, instrument, placement, and collection settings. The
+recordings remain separate files.
 
-Work one file type at a time. Do not combine unlike files just to reduce the
-file count. Check:
-
-- **IDs:** spelling and case are consistent across files and metadata;
-- **rows:** each row has the expected number of columns; stray export headings
-  or footer notes are handled explicitly;
-- **variables:** every column has a meaning, appropriate type, and unit where
-  needed; categorical values have documented levels;
-- **time:** timestamp source, format, timezone, and sampling arrangement are
-  understood; actual gaps remain visible;
-- **device changes:** a replacement physical device has its own ID and the
-  affected files have the right link;
-- **transformations:** scaling, calibration, exclusions, and missing-value
-  handling are documented and scientifically justified;
-- **paths:** filenames are stable and can be reproduced exactly, including case.
-
-Cleaning does not necessarily mean resampling, averaging, removing outliers,
-or converting every source file into a new form. Those are study-specific
-analytical decisions. A formatting change and an analytical transformation
-should be distinguishable in your log.
-
-If many files need the same transformation, have a colleague help create a
-repeatable script rather than manually editing hundreds of files. Retain the
-script and its version with your preparation records.
-
-**Checkpoint:** the files are understandable and internally consistent, and
-unresolved scientific questions are recorded rather than hidden.
-
-## Create the metadata with the builder
-
-Open the [Metadata Builder](https://globallightcommons.github.io/glc-framework/builder/).
-The steps below describe its existing sequence. Required fields are marked
-with an asterisk; use the field help and actual study documentation to complete
-them. The short tables below explain key links, not every required field.
-
-### Project setup
-
-Select **Get started**, use the current schema **4.0.0**, and provide a package name
-and title. Use a descriptive package name, such as `your-study-light-package`.
-Save a builder draft as you work. Browser autosave is local to that browser and
-device; it is not a substitute for an exported draft or a backup.
-
-### Study and contributors
-
-Describe the purpose, sample, study design, groups, and contributors using your
-actual records. “Study sample” describes the overall sample; group descriptions
-explain the individual groups. Neither is a structured summary-statistics table.
-
-Choose a stable Study ID. Do not change IDs casually after linking records.
-The builder fills study-to-dataset references from the dataset records you add.
-
-### Participants
-
-Add coded participant IDs and group membership. Use the exact same codes as in
-your inventory. Supply optional participant characteristics only when you intend
-to include them and can describe them accurately.
-
-A participant ID is a code within this package, not a row number automatically
-assigned by a spreadsheet.
-
-### Devices and datasheets
-
-Distinguish the **physical device** from its **model-level datasheet**. Two
-physical devices of the same model can refer to one datasheet. Record a device
-replacement as separate physical devices, not as a silent change to one record.
-
-Use documented measurement channels, units, model information, and calibration
-information. For each device, choose **Provide calibration date** and enter the
-applicable date, or explicitly choose **Uncalibrated / calibration date unavailable**
-if no applicable date can be supplied. This includes missing historical records.
-The latter choice exports `uncalibrated` and produces a calibration warning;
-an otherwise valid package can pass. Do not invent a date or enter `unknown`.
-
-Do not copy technical specifications from an example merely to
-satisfy a required field. Ask the device or study expert if information is missing.
-
-### Dataset records and file groups
-
-Before adding records, read
-[Organizing datasets and file groups](https://globallightcommons.github.io/glc-framework/docs/organizing-datasets/).
-It explains participant associations, repeated study periods, multiple devices,
-and the metadata that files must share to belong to one group.
-
-For a participant's recording, add a dataset record, select the Study ID,
-set **Participant associated** to **Yes**, and select the participant.
-Use **No** only for measurements without participant-associated data, such as
-purely environmental monitoring.
-
-A **file group** describes files with shared structure and acquisition metadata.
-Add different structures as separate groups. Questionnaires, diaries, and wear
-logs use their own groups rather than being combined with sensor modalities.
-
-For example, with 20 participants and one light file plus one activity file per
-participant, create 20 dataset records with two file groups each: light and
-accelerometry. For `P01`, create `DS_P01` and add their two files as separate
-groups. Repeat with the correct participant and device references for `P02`
-through `P20`. A change of device or body/device location within the same
-measurement context needs a separate group, not automatically a new dataset.
-
-If `P01` has seven daily light files with the same structure and acquisition
-metadata, list those files in one light group and describe the variables once.
-Files from other participants belong in those participants' dataset records.
-Distinct baseline and follow-up visits can have separate records linked to the
-same participant; a related questionnaire can be a separate supporting group.
-
-The builder detects column names from headers and can save a draft so you can
-resume later. Reusable dataset template controls are not currently available.
-For many participants, a colleague can help generate repeated metadata from a
-reviewed example and import the resulting JSON, checking all IDs, file paths,
-device references, and participant-specific differences before validation.
-
-For a cleaned file like the exercise, the important settings would be:
-
-| Builder item | Exercise meaning |
+| Situation | Organization |
 | --- | --- |
-| Dataset ID | A stable record ID, for example `DS_P01` |
-| Participant | `P01` |
-| Timestamp variable timezone | `Europe/Berlin` |
-| Modality | Light |
-| Device | The physical device linked to this file, `D01` in the exercise |
-| Temporal resolution | Fixed interval, value `60`, unit `second` |
-| Format / encoding / header row | `csv` / `UTF-8` / `1` |
-| File role | Primary, if this is the principal measurement file |
-| Data state / preprocessing | Processed; describe the cleanup actually applied |
-| Main timestamp source | Column `timestamp` |
-| Timestamp variable | Type `datetime`, format `YYYY-MM-DD HH:mm:ss`, timezone `Europe/Berlin` |
-| Measurement variable | Exact column name `illuminance_lx`, numeric, unit `lx`, photopic illuminance |
+| P01 and P02 were both measured | Separate dataset records, each linked to its participant |
+| P01 has a distinct baseline and follow-up visit | Normally two dataset records, both linked to P01 |
+| P01 has wrist and chest recordings in the same period | One record, separate file groups with the correct devices and placements |
+| P01 has seven daily files with the same structure and acquisition metadata | Those files may share one group |
+| Columns, units, device, placement, sampling, instructions, processing state, or role differ | Use separate groups so the metadata apply to every file in each group |
+| A sensor file contains light and activity columns | One group may have both sensor modalities |
+| A questionnaire accompanies a light recording | A separate questionnaire group in the same participant context |
 
-Also complete collection instructions, device placement, dataset location, and
-other required fields from the study records. These facts are not supplied by the
-cleanup CSV. The exercise does not constitute a filled-out real-study package.
+Further examples are available in the
+[dataset organization guide](https://docs.globallightcommons.org/organizing-datasets/).
 
-When selecting a file, inspect the detected headers and variable descriptions.
-Check every column, not just the main light variable. Keep the exact filenames
-and paths shown for the group; record where you must copy the files after export.
+### Create the first record
 
-**Checkpoint:** the study, participants, devices, and dataset records link to
-one another without spelling mismatches, and every measurement column is described.
+1. Select **Datasets** in the navigation menu. In the first record, enter a
+   **Dataset ID**, such as `DS_P01_BASELINE`. Use a different ID for each record
+   so its recordings can be identified throughout the package.
+2. Set participant association to **Yes** and select P01 if that is the actual
+   association. For independent environmental measurements choose **No** and
+   leave the participant ID empty.
+3. Check that **Study ID** matches the study you entered in Step 4. You will
+   enter timezones for the individual date/time columns below.
+4. Enter **Dataset location: latitude** and **Dataset location: longitude** as
+   decimal coordinates for the location represented by the dataset. Use the
+   location information you have reviewed for public sharing in Step 2.
+5. If you supply recording duration, also supply its unit and **contiguity**,
+   which describes whether the recording is continuous or split into sessions.
+   Count only usable recording time, excluding gaps and invalid segments.
+   If you need to explain separate sessions, describe their dates and purpose
+   in the package README in Step 7.
+6. Leave **Describe recording files for this dataset** checked when you will
+   supply recordings. Continue below for its first file group.
 
-### Other temporal columns
+For a **metadata-only package**, uncheck **Describe recording files for this
+dataset** in every record. Complete the dataset ID, study, participant association,
+and location, then continue to Step 6 or Step 7. The file-group and column
+instructions below apply to recordings you will include in the package.
 
-In schema 4.0.0, declare every temporal column as `datetime`, `date` or `time`,
-with its own format. Datetimes require a timezone such as `Europe/Berlin` or
-`UTC`, including when the values contain UTC offsets. For a `time`, answer
-whether it belongs to a date column and select that column when it does.
-For example, `wake_time` can reference `wake_date`; a usual bedtime can be
-standalone. A paired time requires a timezone. Date-only columns omit timezone.
+### Configure a file group
 
-The common settings at the top of a file group populate empty variable fields;
-review the visible values and override individual columns as needed. Changing
-a common setting does not overwrite existing values unless you explicitly apply
-it to selected variables. Exported JSON stores only the variable settings.
-The main anchor can alternatively be a fixed collection date/datetime in metadata.
+In the **Dataset file assistant**, use the file picker to select the recording
+from `working/` that you inspected in Step 3. Supported text-table formats include CSV, TSV
+(tab-separated values), and TXT (plain text). The builder reads the file in
+your browser to detect its columns. You will copy the recording into the
+finished package in Step 7.
 
-## Export and assemble the complete package
+The builder copies column names from the recording and may suggest values
+such as the file format. Complete the settings below using your study records.
+For example, a column called `Light` still needs its measured quantity and unit
+entered so someone else can interpret the values.
 
-Export the metadata package and unzip it into `package/`. The builder exports
-descriptions and schemas. It does not retain the measurement-file contents you
-selected in the browser, so you must add those files to the exported package.
+| Setting | How to decide |
+| --- | --- |
+| File modalities | Select what the file measures, such as Light. You can select more than one measurement category |
+| Device ID, Device location, and Device location type | Select the physical instrument, describe its placement, and choose Body worn, Near participant, or Environmental |
+| Temporal resolution type, value, and unit | These describe how often measurements are recorded. For one measurement each minute, choose Fixed interval, value `60`, and unit `second`. Use Event based when observations are triggered by events |
+| File-group instructions | Enter the collection instructions, such as “Wear the device on the non-dominant wrist during waking hours.” |
+| File format, Encoding, Header row | Enter the saved format and encoding, such as `csv` and `UTF-8`, and the line number of the column names identified in Step 3 |
+| File role | Choose **Primary** for principal analysis data or **Supporting** for contextual data |
+| Data state and Preprocessing description | Select **Raw** for unchanged instrument exports or **Processed** for prepared files. For processed files, enter the changes you made in Step 3 |
+| File-group description | Add information needed to interpret these recordings, such as why a monitoring period ended early |
 
-A builder-exported package typically looks like:
+For a questionnaire, diary, or wear log, use a separate group and complete the
+instrument name, collection method, software details when applicable, and who
+recorded it. For a wear log covering only D01, select D01 in **Device ID**.
+For a diary covering several instruments or general daily activities, leave
+the device link empty.
+
+### Describe the columns and timestamps
+
+Under **Detected variables**, each row describes one column from your recording.
+A **variable** is the measurement or attribute in that column, such as illuminance.
+Check that **File column** matches the recording's header. Enter a readable
+**Label** and use **Description / full question** for details such as measurement
+meaning, questionnaire wording, or missing-value conventions.
+
+Choose **Type** to match the values. Use **numeric** for measurements with decimal
+values, **integer** for whole numbers, **string** for text, and **boolean** for
+true/false values. Use **factor** for categories. In **Factor levels**, enter one category per
+line as `value | label | optional description`, for example `1 | Morning shift`. The date/time types are explained below. Numeric and integer
+variables also need a **Unit**, such as `lx` for lux.
+
+For a file containing a timestamp and photopic illuminance, the column descriptions
+might look like this. Use the actual names and conventions in your file:
+
+| Column | Meaning | Type/convention |
+| --- | --- | --- |
+| `timestamp` | Local observation time | Select type **datetime**, format `YYYY-MM-DD HH:mm:ss`, timezone `Europe/Berlin` |
+| `illuminance_lx` | Photopic illuminance | Select type **numeric**, unit `lx`. An empty cell represents a missing measurement |
+
+For this example, select the **Primary variable** checkbox for
+`illuminance_lx`. Primary variables identify the measurements to display by
+default in LightLogR, a tool for analysing light-exposure data. You can select up to four, and we recommend one per
+measurement category where possible, such as melanopic EDI for light and one
+activity variable for accelerometry. All other columns remain available for
+analysis.
+
+The **Semantic term** menu connects a column to a shared measurement concept.
+If the menu contains only **Other**, keep that selection and enter a meaningful
+**Other name**, such as `photopic_illuminance`. The file column name remains
+unchanged. To add a shared term, use **Add term** in the file group's term list,
+enter its **Term token** (the short identifier) and **Human-readable label**,
+then select it in the variable's **Semantic term** menu.
+
+### Describe dates and times in schema 4.0.0
+
+For the `timestamp` example above:
+
+1. Under **Detected variables**, select **datetime** as the column's **Type**.
+2. In the fields that appear for that variable, enter `YYYY-MM-DD HH:mm:ss` in
+   **Format** and `Europe/Berlin` in **Timezone**, if these match your recording.
+   Use `UTC` for UTC timestamps. The timezone names describe the recording's
+   clock convention. Entering one leaves the measurement timestamps unchanged.
+3. Under **Datetime for this file group**, choose **Stored in file column(s)**
+   and select `timestamp` as the **Date or datetime column**. This identifies
+   the main observation time for the recording.
+4. Leave **Separate time column** empty, because the timestamp already contains
+   both the date and clock time.
+
+The format describes how to read the saved text. In `YYYY-MM-DD HH:mm:ss`,
+`YYYY` is the year, `MM` the month, `DD` the day, `HH` the hour, `mm` the minute,
+and `ss` the second. Match the separators and order in your actual values.
+
+For separate date and time columns, set the date variable's **Type** to **date**
+and enter its **Format**, for example `YYYY-MM-DD`. Set the clock variable's
+**Type** to **time**, enter its format, such as `HH:mm:ss`, and timezone.
+For **Does this time belong to a date column?**, choose **Yes — select a date
+column** and select that date variable under **Corresponding date column**.
+Then select both columns under **Datetime for this file group**. This tells
+software which date belongs to each clock time, including when a file contains
+several date columns.
+
+For a standalone clock time such as a participant's usual bedtime, choose
+**No — standalone clock time**. For a recording whose collection date is supplied
+outside the file, choose **Enter a fixed collection date/time in metadata**.
+Enter the value, its format, and **Collection value type**. A datetime also needs
+**Collection timezone**. Use only the date or time precision supported by your
+collection records.
+
+When several columns share a format or timezone, enter those values under
+**Common temporal settings**. Select **Apply common settings** beside the
+variables you want to update, then choose **Apply defaults to checked temporal
+variables**. Check their **Format** and **Timezone** fields afterward to ensure
+the shared values apply to each selected column.
+
+### Check where the file will go
+
+A **path** gives a file's location through its folders. Recording paths start
+from the **package root**, the folder containing `datapackage.json`. For example,
+`data/recordings/DS_P01_BASELINE/P01_light.csv` means opening `data`, then
+`recordings`, then `DS_P01_BASELINE`, to find `P01_light.csv`.
+
+Under **Recording paths in the package**, inspect the paths the builder will
+export. Newly selected recordings default to:
+
+```text
+data/recordings/<dataset ID>/<filename>
+```
+
+For `DS_P01_BASELINE`, that could be
+`data/recordings/DS_P01_BASELINE/P01_light.csv`. Imported paths are preserved.
+Use the path shown in the builder exactly, including capital letters. If an ID
+contains spaces or special characters, the generated folder name may use a
+substitution such as `%20` for a space. Copy the displayed path when making
+the package folders.
+
+You may enter custom paths, one per file, such as `files/P01/light.csv`.
+Use forward slashes and paths inside the package. When you assemble the
+package in Step 7, copy each recording from `working/` to its specified
+location inside `package/`.
+Choose **Use default recording paths** to return to the builder's suggested
+folder arrangement. If the builder warns that two recordings have the same
+path, give them separate paths unless both entries intentionally refer to
+the same file.
+
+Use **Add file group** for recordings that need a different description, such
+as activity measurements or a wear log.
+
+For example, seven daily light files from P01 can share one group if all seven
+have the same column names, units, instrument, placement, and sampling settings.
+Select all seven files in that group's file chooser. If the instrument changed
+on day four, create one group for days 1–3 and another for days 4–7, each with
+the **Device ID** of the instrument used on those days. The settings you enter for a group must describe
+every recording selected in it.
+
+::: {.callout-tip}
+### Checkpoint 5 {.unlisted}
+On **Datasets**, compare the selected **Study ID**, **Participant ID**, and
+**Device ID** with your inventory. Each recording has its columns, units, time
+settings, and package path described. Save the project with
+**Export → Save builder draft (.json)** before creating further records.
+:::
+
+## Step 6 · Make a reusable template and add participants {#templates}
+
+A **dataset template** is a reusable pattern of file groups, variables, and
+shared metadata. It saves repeated entry when participants follow the same
+protocol. Participant-specific files, devices, dates, and other values still
+need to be completed and reviewed for each generated record.
+For one record, you can go directly to Step 7. If you have several records with
+different structures, use **Add dataset record** on the Datasets page and describe each
+one individually.
+
+### Save a reviewed record as a template
+
+Suppose P01 and P02 each have light and activity files from the same monitoring
+protocol, with separate column structures. First configure and review both
+file groups for P01 in Step 5.
+
+1. Near the end of **Datasets**, find **Reuse this dataset for other participants
+   (optional)**.
+2. Enter a descriptive **New template name**, such as `Wrist light and activity`.
+3. Select **Save and download template**. Keep the downloaded
+   `.glc-template.json` file in `notes/` for reuse.
+4. The builder reveals **Create datasets from a template** and takes you there.
+   Choose the saved template.
+5. Select **only the remaining participants**, such as P02. The configured P01
+   record is kept. Selecting P01 again can create an unwanted additional record.
+6. Select **Create dataset records from template**.
+7. Select each new record in the **Dataset records** list. Enter its own
+   **Dataset ID**, check the assigned **Participant ID**, **Study ID**, and
+   location, then select that participant's recordings in each file group.
+   Check **Device ID**, placement, date/time settings, and recording paths
+   against your inventory.
+
+The template supplies the shared descriptions. The selected participants are
+assigned to the new records, while dataset IDs, recording files, and fixed
+collection dates still need to be completed. For 20 participants with separate
+light and activity structures, you normally end with 20 records and 40 file groups.
+
+### Edit shared settings without losing exceptions
+
+Use **Manage saved templates** to open a saved template, change its shared
+structure, and choose **Update selected template**. Records created from that
+template stay linked to it. Shared values update when you edit the template.
+If you change a value in an individual record, that edit is called an **override**
+and is retained when the template changes. After an update, open the linked
+dataset records and check the changed fields and any participant-specific
+exceptions you previously entered.
+
+Removing a file group supplied by the template from one record excludes it
+for that record.
+Use **Restore excluded file group** if you need it back. Use **Detach current
+dataset from template** when a record should stop receiving later template
+updates. Before editing a template used by many records, download the current
+project with **Export → Save builder draft (.json)** so you can restore it
+if the update has an unintended effect.
+
+### Reuse a template later
+
+In the same or a new project, first set up the actual study, participants, and
+devices. On **Datasets → Load a dataset template**, choose the saved
+`.glc-template.json` file from `notes/`. It loads the structure without replacing the study or
+existing records. Then select participants under **Create datasets from a template**
+and generate their records.
+
+In every generated file group, select the instrument that collected that
+participant's measurements in **Device ID**. If the template came from another
+study, its device IDs may be absent from this project or identify different
+instruments. Add any missing instruments on **Devices** before selecting them.
+
+Save the project with **Export → Save builder draft (.json)** to keep its
+editable templates and individual changes. The metadata package exported in
+Step 7 contains the completed records for sharing.
+
+### Optional: draft metadata for import with Codex {#codex-metadata-drafts}
+
+After reading Steps 4–6, you can use Codex to draft any of the metadata you
+have learned to describe, including datasets, file groups, and variables.
+This can help when many recordings need similar descriptions. Use this option
+for metadata you still need to prepare; keep entries you have already reviewed.
+**These files are drafts for import into the Metadata Builder.** Import each
+file on its corresponding page—for example, `datasets.json` on **Datasets**—
+then review and complete the entries before exporting your package.
+
+1. Open `glc-preparation` in Codex using the [setup instructions in Step 3](#optional-prepare-files-with-codex).
+   Identify the source tables or documents it may use, then paste the prompt below.
+2. Review its proposed mappings and answer questions about missing information.
+3. Import the generated files from `working/metadata-drafts/` on the builder
+   pages listed in Codex's handoff notes. Save your current builder draft first
+   using [Save your work](#save-your-work-and-resume-later).
+4. Compare the imported entries with the source documents and complete any
+   missing fields on the relevant builder pages. For imported datasets, check
+   participant and device links, file groups, column descriptions, time settings,
+   and recording paths using Step 5. Continue to Step 7 to export the package.
+
+<details>
+<summary><strong>Show a prompt for drafting metadata for builder import</strong></summary>
+
+```text
+Help me turn my existing tables and documents into draft metadata files
+for the GLC Metadata Builder, using schema 4.0.0. These may cover study,
+participants, devices, model datasheets, and datasets with their recording
+file groups and variables. Ask which resources I still need to prepare.
+Preserve metadata I have already reviewed and flag conflicts before replacing it.
+
+Use https://docs.globallightcommons.org/schemas/ and the import instructions
+at https://builder.globallightcommons.org/ to check the required JSON
+structures and accepted CSV/TSV column headings. Ask which source files
+you may use before reading additional material.
+
+First propose which metadata files to draft and how the source information
+maps to GLC fields. Identify the source file, sheet, column, or document passage
+supporting each value. Ask me to resolve missing or conflicting information.
+Never invent units, timezones, calibration, participant associations, or
+study details to satisfy a required field. Keep unresolved fields in a
+separate questions list; do not put guessed values into the draft.
+
+For datasets, propose how recordings belong to participants and measurement
+contexts, and which files can share a file group. Use the actual prepared
+recordings to describe columns, missing values, and timestamp formats.
+Ask me to confirm units, timezones, instrument links, and other information
+not established by the files. Use consistent study, participant, device, and
+dataset IDs, and list the intended package path for each recording.
+
+After I confirm the mappings, create scripts in scripts/ to generate the
+drafts in working/metadata-drafts/, preserving the source files. Document
+the mappings, dependencies, and commands for rerunning them. Check the
+output against the relevant schemas and report any remaining problems.
+
+Write notes/metadata-import-guide.txt listing each generated filename,
+the builder page and import control to use, its supporting sources, and
+fields I must review or complete. Identify any fields the import cannot
+populate so I can enter them manually.
+
+Do not change measurement recordings, assemble a final package, or publish
+anything. Finish by guiding me to import, review, and complete these drafts
+in the builder. I will export the package from the builder and run full
+package validation in the later tutorial steps.
+```
+
+</details>
+
+::: {.callout-tip}
+### Checkpoint 6 {.unlisted}
+Review each generated record for the correct participant,
+individual recording files, device, dates, and paths. Count records and groups
+against your inventory and check for accidental duplicates.
+:::
+
+## Step 7 · Export and assemble the complete package {#assemble}
+
+If you created study groups, first open **Study → Study groups**. Under each
+group's **Select datasets for this group**, use the **Add dataset** menu to
+select one dataset ID. It appears in the list below the menu. Repeat for each
+record belonging to that group, then check the selected count and listed IDs.
+For example, add each control participant's baseline and follow-up records to
+“Control”. This stores group membership in the study metadata.
+
+1. Select **Export** in the builder. If it lists issues, read the section and
+   field named in each message, return there using the navigation menu, and
+   complete or correct the entry. Then return to **Export** to check the list
+   again. You will run the full package validator in Step 9.
+2. Select **Save builder draft (.json)** and save the downloaded draft in
+   `notes/`, as in [Step 4](#save-your-work-and-resume-later), to preserve your editable project.
+3. Select **Download metadata package .zip**. Extract the downloaded ZIP, then
+   copy its contents into `glc-preparation/package/`. Opening `package/` should show
+   `datapackage.json`, `data/`, and `schemas/`.
+4. For a package with recordings, open `package/data/datasets.json` in a text
+   editor. Search for `dataset_file_names` to find the required location of
+   each recording, such as `data/recordings/DS_P01_BASELINE/P01_light.csv`.
+5. Create each recording's destination folder inside `package/` and copy the
+   recording from `working/` into it. For the path above, copy `working/P01_light.csv`
+   to `package/data/recordings/DS_P01_BASELINE/P01_light.csv`.
+   **The metadata ZIP excludes recordings,
+   even when you selected them in the builder.** The file chooser lets the
+   builder read a recording's columns and create its description. The export
+   contains those descriptions and the schemas. You add the measurement files
+   yourself to complete the package.
+6. Keep the metadata files and `schemas/` folder from the ZIP together. The
+   package index refers to these files, and validation needs them at their
+   exported locations.
+
+A new package might look like this after adding the recording:
 
 ```text
 package/
@@ -425,225 +1032,403 @@ package/
     ├── devices.json
     ├── device_datasheet.json
     ├── datasets.json
-    └── datasets/
-        └── P01_light.csv
+    └── recordings/
+        └── DS_P01_BASELINE/
+            └── P01_light.csv
 ```
 
-Optional resources may add files. The populated example uses some different
-filenames: **the paths declared in your descriptor and dataset metadata are the
-authority**, not the exact tree printed in this tutorial.
+Optional resources add files. Imported packages can have different names and
+folders. Follow the filenames and locations in **your `datapackage.json` and `data/datasets.json`**.
 
-Copy each measurement file into the declared location. A path such as
-`data/datasets/P01_light.csv` starts at the package root, the folder containing
-`datapackage.json`. It is not an absolute path on your own computer. Compare the
-paths with `data/datasets.json`, including capitalization and extensions.
+### Write a useful README
 
-Keep preparation originals, participant re-identification keys, unrelated exports,
-and private notes outside the package intended for public sharing.
+A **README** is the introductory document someone opens to understand your
+package. The builder includes a starting version.
 
-Write a README describing the study, package contents, column conventions,
-preprocessing, known gaps, intended reuse, and applicable sharing/license
-information. Metadata plus a useful README help readers; passing validation
-alone will not explain every scientific decision.
+Open `package/README.txt` in a text editor and replace the starter text with
+your study title, a short description, a contact address, and citation instructions.
+Explain the folder contents and ID naming convention so readers can find a
+participant's recordings and their metadata. Add known gaps or limitations and
+point to the metadata for column definitions and preprocessing details.
 
-**Checkpoint:** opening the package root shows `datapackage.json` immediately,
-and every referenced metadata and measurement file exists at the declared path.
+State the terms under which people may reuse the package, using the license
+chosen for your study, and identify any access restrictions. Include links to
+related publications or documentation where they help explain the data.
 
-## Put the package on GitHub
+Before uploading, open `package/` and check that it contains only the metadata,
+recordings, and supporting documents you intend to publish. Keep participant
+identity keys and private working notes outside this folder. For a metadata-only
+package, leave **Describe recording files for this dataset** unchecked for every
+dataset before exporting.
 
-A **repository** is the online project holding your files. A **commit** is a
-recorded version of those files. A **branch** is a line of work; this guide uses
-`main`. A **workflow** is an instruction file that tells GitHub to run a task.
+::: {.callout-tip}
+### Checkpoint 7 {.unlisted}
+Open `package/` and see `datapackage.json` immediately. Starting there, locate
+every declared metadata and recording file. Someone else can read the README
+and understand what is included and what is unavailable.
+:::
 
-### GitHub preparation and external tutorials
+## Step 8 · Put the package on GitHub {#github}
 
-If these concepts are new, work through GitHub's
-[Hello World tutorial](https://docs.github.com/en/get-started/using-github/hello-world)
-first. It introduces repositories, branches, commits, and pull requests using
-a small practice project. Return here when you can find your repository and
-identify a recorded change.
+### The few GitHub concepts you need
 
-“Linking a computer directory to GitHub” means establishing a local Git
-repository and its connection to an online repository. A folder of files, a ZIP
-download, and a cloned repository are different things. Saving a file locally
-does not automatically publish the change to GitHub.
+**GitHub** is a website that hosts projects and records changes. A **repository**
+is one project and its file history. Its address has an **owner** and
+**repository name**, such as `your-team/your-study-glc`.
 
-Use the external guide that matches your situation:
+A **commit** is a recorded version of files with a description of the change.
+A **branch** is a line of work. This route uses the `main` branch. A
+**workflow** is a saved instruction for an automated task. **GitHub Actions** is
+the part of the website that runs workflows, including the GLC validator.
 
-| Situation | External guide | Check before returning |
+Saving a file on your computer does not update GitHub. Uploading and committing
+records the online change. Downloading a repository ZIP gives you a copy, not an
+automatically synchronized folder.
+
+### Create a repository
+
+If your study already has a GitHub repository that you can edit, open it and
+continue to **Upload the package contents** below. To create a new repository:
+
+1. Go to [GitHub](https://github.com/), create an account if needed, and sign in.
+2. Use the **+** menu near the top of the page and select **New repository**.
+3. Choose the correct personal or team owner and a descriptive repository name,
+   such as `your-study-glc`.
+4. Choose **Public** for a package you are ready to share. **The repository must
+   be public to be indexed in the GLC registry.** Anyone can then view and download
+   its contents. You can run validation while preparing a private repository,
+   then make it public before requesting registry inclusion.
+5. Enable **Add a README file**, then select **Create repository**. GitHub
+   creates `README.md`. After uploading your package, open that file, select
+   the pencil icon, and replace its starter text with the introduction you
+   wrote in your local `package/README.txt`. Select **Commit changes** so the repository
+   homepage explains the package.
+
+### Upload the package contents
+
+1. In the repository's **Code** tab, select **Add file → Upload files**.
+2. In your file manager, open the local `package/` folder. Drag its **contents**,
+   including `data/` and `schemas/`, into the upload area. Use folder drag-and-drop
+   in a browser that supports it. A file picker may select only individual files.
+3. Check the displayed paths. The top-level file must be `datapackage.json`,
+   not `package/datapackage.json`. Do not upload just a ZIP.
+4. Add a commit message such as `Add initial GLC package`, select the option to
+   commit to `main` if your repository permits it, and select **Commit changes**.
+5. On the **Code** tab, confirm `main` is selected. Open `datapackage.json`,
+   `data/datasets.json`, and, if included, one recording to confirm that the
+   expected files are present in their folders.
+
+### Uploading larger collections
+
+The browser accepts up to 100 files per upload, each no larger than 25 MiB.
+For more than 100 files, upload them in batches while keeping their folder
+structure. For individual files between 25 and 100 MiB, use GitHub Desktop or
+Git's command-line upload. GitHub provides instructions for these alternatives.
+[File-upload guide](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository),
+[GitHub Desktop guide](https://docs.github.com/en/desktop/adding-and-cloning-repositories/cloning-and-forking-repositories-from-github-desktop).
+
+Files larger than 100 MiB require **Git Large File Storage (Git LFS)**. It stores
+the large file contents separately while keeping their filenames and paths in
+your repository. Configure Git LFS before adding those recordings, using GitHub's
+setup instructions. The supplied GLC workflow downloads LFS recordings before
+validating them, so the paths in your metadata can stay the same.
+[Git LFS setup](https://docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage).
+
+### If your branch has a different name
+
+These instructions use `main`. If your package is on a branch called `master`,
+for example, make these two changes:
+
+1. In the workflow you add in Step 9, change `branches: [main]` under `push:` to
+   `branches: [master]`. This makes updates to `master` trigger validation.
+2. In your registry entry in Step 10, use `branch: master`. This tells the
+   registry which version of the repository to check.
+
+Use your actual branch name wherever the remaining instructions say `main`,
+including when saving changes and choosing **Run workflow**. The destination
+branch for the registry pull request is still the framework repository's `main`.
+
+::: {.callout-tip}
+### Checkpoint 8 {.unlisted}
+On the repository's **Code** tab, `datapackage.json`, `data/`, and `schemas/`
+appear in the top-level file list. Copy the address from your browser into
+`notes/repository-url.txt` so you can return to this repository.
+:::
+
+## Step 9 · Run validation, understand it, and repair problems {#validate}
+
+The **validator** is software that checks your package against the GLC rules.
+GitHub runs it using a workflow file you add to the repository. Each execution
+is called a **run**, and its report describes the results for that version
+of your package.
+
+### Add the supplied workflow
+
+1. Open the [GLC workflow template](https://github.com/GlobalLightCommons/glc-framework/blob/validator-v0.8.0/validator/templates/github-actions/validate-glc-dataset.yml)
+   in another tab. Select **Copy raw file** above the code to copy the workflow
+   text to your clipboard.
+2. Return to your package repository. Select **Add file → Create new file**.
+3. Enter `.github/workflows/validate-glc-dataset.yml` as the full name. GitHub
+   creates the nested folders automatically. Paste the template contents.
+4. If you use another branch name, adjust `branches: [main]` before saving.
+   Select **Commit changes**, enter a message such as `Add GLC validation`,
+   and save the workflow on the branch containing your package.
+
+You only need this small instruction file. The workflow uses the released
+validator. You do not need to copy validator code or install it locally. For
+the maintained technical details, use the [validation guide](https://docs.globallightcommons.org/validate/).
+
+### Run it and download the report
+
+Once the workflow is saved, **validation runs automatically whenever you push
+changes to the configured branch**, including changes saved through GitHub's
+**Commit changes** button. A push sends commits from your computer to GitHub.
+The workflow also runs for pull requests. Each run checks the package as it
+exists in that commit, so you get a new result after updating the files.
+
+1. Open the repository's **Actions** tab.
+2. Select **Validate GLC Dataset** and open the run for your latest commit.
+   Adding the workflow normally starts a run. To start another manually, choose
+   **Run workflow**, select `main`, and press the green **Run workflow** button.
+3. Wait for completion. A green check indicates success. A red cross indicates
+   failure and needs investigation. A pass may still have warnings.
+4. On the run's summary page, find **Artifacts**, the files saved by the workflow,
+   and download
+   **validation-report**. Sign in if the download is unavailable.
+5. Extract the **validation-report** ZIP into `notes/validation-report/`.
+   Open `validation.html` from that extracted folder in your browser.
+
+If **validation-report** is absent, click the failed job on the run page and
+expand the step marked with a red cross. Its log shows why the workflow stopped.
+For example, it may report that GitHub Actions is disabled or a file could not
+be downloaded. Copy the error into a support request using the instructions at
+the end of this tutorial if you cannot resolve it.
+
+### Read what was actually checked
+
+Start with `validation.html` and check these results in order.
+
+1. **Scope** tells you whether the submission includes recordings or metadata only.
+2. **Outcome** tells you whether validation passed or failed.
+3. **Coverage** shows which checks ran for each file. Confirm that the recordings
+   you intended to share were checked.
+4. **Errors and warnings** identify issues to investigate. Errors prevent a pass.
+   Warnings allow a pass but still need review.
+
+The validator first checks metadata and whether the referenced files exist.
+If these checks fail, correct those errors before expecting recording results.
+Compare the report's recording list with your inventory to spot any files you
+forgot to describe in the builder.
+
+The download also includes `validation.log` for searching the messages as text
+and `validation.json` for automated use by the registry. Use `validation.html`
+for the walkthrough below.
+
+### Correct a problem and rerun
+
+Use the named file/resource and field or column in each message to find the source.
+
+| Message or symptom | What to inspect | Typical repair |
 | --- | --- | --- |
-| You need a new project folder connected to GitHub | [Create and publish your first repository with GitHub Desktop](https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop) | You know which local folder belongs to the repository and can see a committed change on GitHub after publishing or pushing it. |
-| Your team already has the repository on GitHub | [Clone it to your computer with GitHub Desktop](https://docs.github.com/en/desktop/adding-and-cloning-repositories/cloning-a-repository-from-github-to-github-desktop) | You can open the local working folder and identify its matching online repository. Downloading a ZIP does not establish this connection. |
+| Referenced file missing | Exact path in `datasets.json` and uploaded tree | Add the intended file at that path, or correct the metadata if the path was wrong |
+| Unknown participant/device/datasheet | The selected ID and the corresponding entry on Participants or Devices | Add the missing participant, instrument, or datasheet, or select the correct existing ID |
+| Required field absent | Named metadata field and its conditions | Return to the builder and enter the documented value |
+| Header mismatch | The column-name row in the recording and Header row in the file group | Correct Header row, then select the prepared file again and review Detected variables |
+| Numeric/type error | The reported cell in the recording and the variable's Type in the builder | Correct an export error or choose the type matching the values, such as numeric for measurements or string for text |
+| Timestamp error | Actual values, column selection, format, timezone | Describe the real format or repair a documented export mistake |
+| Empty-value warning | The affected cell and original recording | If the measurement is genuinely missing, keep it missing and explain the convention in the variable's Description / full question |
+| Calibration warning | Device's calibration record | Supply a supported date if known, or retain the documented calibration-unavailable status |
+| Actions failure with no report | Failed job logs and permissions | Resolve the workflow/environment problem with the maintainer |
 
-For an ordinary folder of prepared package files, a straightforward beginner
-route is to create or clone the intended repository using those guides, then
-copy the **contents** of the package into that working folder. Keep
-`datapackage.json` at its root and review the proposed changes before committing
-and publishing them. If a folder is already managed with Git, ask your team's
-maintainer how to use its existing connection rather than creating a second
-repository or replacing its history.
+For example, if metadata name `data/recordings/DS_P01_BASELINE/P01_light.csv`
+but you uploaded `data/P01_light.csv`, the validator cannot follow the declared
+path. Copy the recording into `package/data/recordings/DS_P01_BASELINE/`,
+or correct **Recording paths in the package** in the builder if the intended
+location is `data/P01_light.csv`. Apply the correction using the steps below.
 
-The remaining GLC steps use the browser upload route for a small package;
-the connected-folder route is an alternative for ongoing work. Choose one
-working copy and keep track of which changes have reached GitHub. Detailed
-installation and Git setup belong to the linked guides.
+To apply a correction:
 
-### Upload the complete package
+1. In **Project setup → Resume a builder draft**, select your latest draft JSON
+   from `notes/` and
+   edit the field named in the report. If the recording itself needs correction,
+   edit its copy in `working/` and update **Preprocessing description**.
+2. Save the updated builder draft in `notes/`. Follow [Step 7](#assemble) to
+   download the metadata ZIP and assemble it with recordings in a new folder,
+   such as `package-corrected/`, preserving the previous package for comparison.
+3. In your package repository, use **Add file → Upload files** to upload the
+   contents of `package-corrected/` at
+   the same paths and choose **Commit changes**. If a file was renamed, remove
+   the obsolete copy from the repository after checking that no metadata still
+   refers to it.
+4. Open **Actions**, select the run for this new commit, and download its
+   **validation-report**. Open the new `validation.html` to check the correction.
+   Repeat until validation passes, and review any remaining warnings.
 
-For the practice route, use only material approved for public sharing. Create
-an account at [GitHub](https://github.com/) if needed and complete its own setup.
-For a real study, use the repository and access arrangement agreed by your team.
+### Review the scientific accuracy
 
-1. Create a repository or open the study repository you are allowed to edit.
-2. Use **Add file → Upload files** to upload the **contents** of `package/`,
-   including its subfolders. Do not upload the ZIP as the package.
-3. Enter a short description of the change and select **Commit changes**.
-4. Check the repository's default branch is `main`, which the supplied template
-   uses for automatic validation.
-5. Open `datapackage.json` in the repository and confirm it is at the root.
-   If you have to open an extra `package/` folder first, the upload is nested
-   one level too deeply for the supplied workflow.
+A pass confirms that this version of the package meets the validator's
+structural and consistency checks. Before requesting a registry listing, compare
+**Temporal resolution** with the actual recording intervals and verify any
+summary statistics using your analysis records. These scientific checks, along
+with accurate calibration information and permission to share, remain your
+responsibility as the data owner.
 
-The browser upload route suits small packages. Large files or many files may
-require a different supported GitHub upload arrangement. Ask your maintainer
-before splitting, deleting, or truncating scientific data to fit an upload limit.
-Do not assume a pointer file or an external link will be fetched as measurement
-content by the validator.
+::: {.callout-tip}
+### Checkpoint 9 {.unlisted}
+The latest intended `main` commit passes. You have checked the report's scope,
+coverage, and warnings, and can explain the repairs made. An older passing run
+does not validate newer commits.
+:::
 
-**Checkpoint:** the online file tree matches the complete local package, and
-`datapackage.json` is at the repository root.
+## Step 10 · Request a registry listing {#registry}
 
-## Add and run validation
+Once your package passes validation, submit it for registry review using the
+steps below. You will propose an addition to the registry through a **pull
+request** (PR), which asks the maintainers to review your change. **Merging**
+means accepting it into the registry repository. Your listing appears when
+the updated site is published.
 
-The [validation guide](https://globallightcommons.github.io/glc-framework/docs/validate/)
-is the maintained reference for the workflow and report files.
+### Propose an entry
 
-1. Open the [workflow template](https://github.com/GlobalLightCommons/glc-framework/blob/main/validator/templates/github-actions/validate-glc-dataset.yml).
-2. In your package repository, choose **Add file → Create new file**.
-3. Name it `.github/workflows/validate-glc-dataset.yml`.
-4. Copy the complete template into the file and commit it. Keep the permissions
-   and reusable-workflow reference intact.
-5. Open **Actions → Validate GLC Dataset** and select the run for your commit.
-   To start a run manually, use **Run workflow** and select the intended branch.
-6. Wait for it to finish. Open the run summary and download the
-   **validation-report** artifact, then unzip it.
-
-If Actions is unavailable or the organization blocks a required action, ask the
-repository maintainer to inspect its policy. A permissions error is not an error
-in your light measurements. If there is no validation artifact, inspect the failed
-job's logs rather than assuming a report exists.
-
-You do not need to install Python or Docker for this GitHub route.
-
-## Read the report, correct errors, and repeat
-
-Start with `validation.log`. Use `validation.json` for the structured result.
-`validated-files-manifest.json` identifies the checked file contents; it is not
-the primary explanation of errors.
-
-| Symptom | What to check first |
-| --- | --- |
-| Referenced file missing | Declared path, capitalization, upload, and nested package folders |
-| Required field missing | The named field in the named metadata resource; do not invent a value |
-| Unknown participant or device reference | IDs and links across resources |
-| Header or column mismatch | The actual CSV header and exact variable names in metadata |
-| Numeric/type error | Decimal convention, stray text, and the chosen variable type |
-| Timestamp error | Date order, timestamp source/format, timezone, and exported values |
-| Missing unit | The documented measurement quantity and schema-supported unit |
-| Workflow fails before validation | Actions/job logs, permissions, or service failure |
-
-An **error** prevents a pass. A **warning** allows a pass but still deserves
-review. A real missing measurement may produce a warning; changing it to zero
-just to silence a warning would misrepresent the data.
-
-Correct the source of the problem. If metadata are wrong, edit them in your
-saved builder project and re-export carefully. If measurements are wrong, repeat
-the documented cleanup from the originals rather than making an unexplained edit.
-Keep the final metadata and files together.
-
-Commit the corrected package and inspect the new validation run. A passing report
-for yesterday's commit does not validate today's changed files. A passing result
-checks supported structural and consistency rules; it does not establish that
-calibration, scientific interpretation, privacy review, or the research itself
-are correct.
-
-**Checkpoint:** the current `main` commit has a passing trusted validation, and
-you have reviewed its warnings and retained your preparation records.
-
-## Request a registry listing
-
-Validation and registry admission are separate steps. A successful run does not
-automatically add your repository to the registry. A maintainer reviews each request.
-
-Only request a listing for a genuine package intended for the registry. Do not
-submit this fictional practice exercise.
-
-1. Check your dataset repository's current `main` commit has a passing run.
+1. Confirm that the latest version on `main` passed the supplied GLC workflow
+   from Step 9. Copy the repository address from your browser. Then open the
+   passing run in **Actions** and copy that page's address too.
 2. Open [registry/datasets.yml](https://github.com/GlobalLightCommons/glc-framework/blob/main/registry/datasets.yml).
-3. Add an entry below the existing `datasets:` list, keeping the indentation:
+   This list uses **YAML**, a text format that uses indentation to organize
+   entries. Keep the spaces at the start of each line in the example below.
+3. Select the pencil/edit control. If you lack write access, GitHub may offer to
+   **fork** the repository. A fork is your own GitHub copy where you can propose
+   changes. It does not change the original.
+4. Under the existing `datasets:` list, add the following entry, keeping its
+   indentation and all existing entries. Replace the example values:
 
 ```yaml
-  - id: your-study-dataset
-    repo: your-github-owner/your-package-repository
+  - name: Your study title
+    repo: your-github-owner/your-study-glc
     branch: main
 ```
 
-4. Replace both placeholders with the actual unique entry ID and repository.
-   Leave existing entries in place. Do not type in a pass status or validation date.
-5. Propose the change on a **new branch**, then open a **pull request** against
-   `GlobalLightCommons/glc-framework:main`. A pull request asks maintainers to
-   review a proposed change; it does not publish it immediately.
-6. If you cannot edit directly, **fork** `GlobalLightCommons/glc-framework`
-   (create your own GitHub copy), edit `registry/datasets.yml` in that fork,
-   and open the pull request back to the original repository's `main` branch.
-7. Include a link to the dataset repository and current passing workflow run,
-   the schema version, a brief description, and notes on any warnings.
-8. Read the automated checks and maintainer comments. Resolve requested changes.
-   Keep validation current if you change the dataset while the request is reviewed.
+For a repository at `https://github.com/your-team/your-study-glc`, enter
+`your-team/your-study-glc` as `repo`. Use your package's branch name for
+`branch`. The registry retrieves its validation status and schema version
+from the workflow report.
 
-After a maintainer merges the registry change and publication finishes, open
-[the registry](https://globallightcommons.github.io/glc-framework/registry/)
-and inspect your entry's commit, schema version, and status.
+5. Select **Commit changes**. If you can edit the original repository directly,
+   choose **Create a new branch for this commit and start a pull request**.
+   If working in your fork, commit there and use **Contribute → Open pull request**.
+6. Check the destination is **GlobalLightCommons/glc-framework**, branch **main**,
+   and the proposed difference is your intended change to `registry/datasets.yml`.
+7. Give the **pull request** a title such as `Add Your Study to the registry`.
+   In the description box, paste the package URL and passing run URL you copied
+   in step 1. Add a short study description, schema version `4.0.0`, and an
+   explanation of any validation warnings.
+8. Submit the pull request. Read the automated checks and maintainer comments.
+   If reviewers request package changes, follow the correction steps in Step 9
+   and add the new passing run link in a comment on the pull request.
+
+If GitHub does not offer editing from the file page, use **Fork** on
+[the framework repository](https://github.com/GlobalLightCommons/glc-framework)
+first, then open `registry/datasets.yml` in your fork and follow the steps above.
+GitHub's [Hello World guide](https://docs.github.com/en/get-started/using-github/hello-world)
+provides an optional extra introduction to branches and pull requests.
+
+### For metadata-only requests, explain the restriction
+
+Copy the [metadata-only inclusion template](https://github.com/GlobalLightCommons/glc-framework/blob/main/.github/PULL_REQUEST_TEMPLATE/metadata-only-inclusion.md)
+into the pull request description box before submission. Replace the
+`owner/repository` heading with your repository name and write the reason
+recordings cannot be shared beneath it. Describe the ethical, consent-related,
+or legal restriction that applies to your study.
+Keep confidential participant information out of the explanation. Automated
+checks require a completed explanation. A maintainer evaluates its substance.
+Packages supplying recordings do not require this additional justification.
+
+### Confirm publication after review
+
+After a maintainer approves and merges the change and site publication finishes,
+open the [registry](https://registry.globallightcommons.org/) and find your study title. Open its
+repository link to check that it leads to your package. Check that the displayed
+schema is `4.0.0`, the validation result is a pass, and the scope correctly
+shows whether recordings are included.
 
 **Current** refers to the configured branch's current commit. **Latest pass**
-may refer to an older passing snapshot. **Unverified** means the required evidence
-could not be verified; it does not itself mean the package failed validation.
-Ask maintainers to investigate an unexpected verification state rather than
-manually changing the displayed status.
+may point to an older passing snapshot. **Unverified** means the required evidence
+could not be verified. It does not by itself prove the data failed validation.
+If the entry is unexpectedly unverified, add a comment to your registry pull
+request with the entry link and the latest passing run link for maintainers
+to investigate.
+The metadata-only badge signals that recordings are not provided or checked.
 
-**Checkpoint:** the entry is visible after review and deployment, and its result
-corresponds to the intended commit and schema version.
+::: {.callout-tip}
+### Checkpoint 10 {.unlisted}
+Your package has been reviewed and its entry is visible after publication.
+You can distinguish the package repository, a passing run, the registry PR, and
+the published listing.
+:::
 
-## Maintain the package after listing
+## Update a published package {#maintenance}
 
-When you change files or metadata, commit them and review the new validation.
-Preserve the originals and transformation record, and explain important changes
-to users in your README. Review schema-version upgrades deliberately rather than
-assuming that an earlier pass demonstrates conformance to a newer schema.
+When you change the package, follow [Correct a problem and rerun](#correct-a-problem-and-rerun)
+to reopen your draft, update the files, and upload the revised package. Check
+the new result in **Actions**, because the previous passing report applies
+to the earlier files.
 
-The registry's durable evidence archive preserves signed reports and supporting
-evidence. It is separate from hosting or backing up your measurement data.
+Explain significant corrections in the README so researchers can see what changed.
+If your registry request is still being reviewed, wait for the updated package to
+pass validation, then add a comment to that pull request with the new run's link
+and a short explanation of the change. Reviewers can then assess the version you
+intend to publish.
 
-## Final review checklist
+### Upgrade to a newer schema {#upgrade-to-a-newer-schema}
 
-- Original files and a separate backup are preserved.
-- Every cleanup decision is recorded and can be explained.
-- Participant, study, and device IDs match across resources.
-- Column names, units, time basis, gaps, and transformations are documented.
-- All declared files are present at the exact relative paths.
-- The shared copy has been reviewed for its intended access arrangement.
-- The package README explains how to interpret and reuse it.
-- The current commit has a passing validation and reviewed warnings.
-- A registry request has been reviewed and merged before claiming a listing.
+Follow [Update an older package](#update-an-older-package) to import your
+existing metadata, complete the new fields, and validate the updated package.
+Updating the validation workflow alone leaves your package's declared schema
+version unchanged.
 
-## Questions to settle before publishing this tutorial
+Your GitHub repository stores the package you uploaded and its history of
+committed changes. Keep your original exports and saved builder drafts as well,
+since these working files may contain information you did not upload.
 
-1. Do the proposed starting assumptions match the intended users, particularly
-   basic file handling and study/device knowledge?
-2. Should one specific spreadsheet application be illustrated, or should the
-   main route remain tool-neutral with optional R/Python examples?
-3. Should an instructor provide an entirely fictional, complete study/device
-   scenario for the packaging exercise, in addition to this cleanup exercise
-   and the existing populated package example?
-4. Do the learning objectives and checkpoints give readers enough evidence that
-   they are ready for each next step, especially publishing changes to GitHub?
+### Get help or report a problem
+
+For a problem with the builder, validator, or registry, open the framework's
+**Issues** page and select **New issue**. Give it a short title, then describe
+what you were trying to do, the steps you took, what happened, and what you
+expected. Include the schema version, exact error text, and a link to the
+validation run when relevant. Use a small example or screenshot that contains
+no private participant information. [Report a GLC issue](https://github.com/GlobalLightCommons/glc-framework/issues/new/choose).
+
+For questions you prefer to send privately, use the
+[GLC contact page](https://globallightcommons.org/contact/).
+The [validation guide](https://docs.globallightcommons.org/validate/),
+[dataset organization guide](https://docs.globallightcommons.org/organizing-datasets/), and
+[schema reference](https://docs.globallightcommons.org/schemas/) provide further technical detail.
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('#TOC > ul > li').forEach((item, index) => {
+    const children = item.querySelector(':scope > ul');
+    const link = item.querySelector(':scope > a');
+    if (!children || !link) return;
+    children.id = `tutorial-toc-section-${index}`;
+    item.classList.add('tutorial-toc-group');
+    item.dataset.expanded = 'false';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'tutorial-toc-toggle';
+    toggle.setAttribute('aria-controls', children.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', `Show subsections: ${link.textContent}`);
+    toggle.textContent = '▸';
+    toggle.addEventListener('click', () => {
+      const expanded = item.dataset.expanded !== 'true';
+      item.dataset.expanded = String(expanded);
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.setAttribute('aria-label', `${expanded ? 'Hide' : 'Show'} subsections: ${link.textContent}`);
+      toggle.textContent = expanded ? '▾' : '▸';
+    });
+    item.insertBefore(toggle, link);
+  });
+});
+</script>
