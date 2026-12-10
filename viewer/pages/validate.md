@@ -21,7 +21,7 @@ description: Run trusted GLC validation and request inclusion in the GLC Registr
 ## Before you begin
 
 For the complete workflow, including file preparation and builder instructions,
-follow [Your first GLC data package]({{ '/docs/tutorial/' | relative_url }}).
+follow [Your first GLC data package](https://globallightcommons.github.io/glc-framework/docs/tutorial/).
 
 You need:
 

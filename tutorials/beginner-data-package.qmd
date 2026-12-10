@@ -309,10 +309,13 @@ correct the import settings before saving. If you deliberately change decimal
 commas to decimal points for export, apply that change only to measurement
 cells and compare the results with the original values.
 
-Leave missing measurements empty or retain their documented missing-value code.
-**Do not replace a missing measurement with `0`**, because zero is a measured
-value. If you change a missing-value code, describe both the original and new
-conventions in **Preprocessing description** in Step 5.
+For numeric measurement columns, leave missing measurements empty. If your
+source uses a code such as `NA` or `-999`, first confirm that it means a missing
+measurement, then replace that code with an empty cell in the prepared recording.
+Otherwise, `NA` fails numeric validation and `-999` may be read as a measurement.
+**Do not replace missing measurements with `0`**, because zero is a measured value.
+Record the original code and its replacement in **Preprocessing description**
+in Step 5.
 
 A repeated timestamp can represent a genuine observation. Remove a row only
 when your collection records establish that it is an accidental duplicate.
