@@ -20,7 +20,7 @@ support later discovery, import, and analysis in R.
     <span class="tool-card-icon tool-card-line-icon" aria-hidden="true"><img src="{{ '/assets/icons/tutorial.svg' | relative_url }}" alt=""></span>
     <h2>Your first GLC data package</h2>
     <p>A step-by-step tutorial for data owners, from preparing recordings and describing them in the builder to validation and a registry listing. No previous metadata or GitHub experience required.</p>
-    <a class="tool-card-link" href="https://globallightcommons.github.io/glc-framework/docs/tutorial/">Follow the tutorial <span aria-hidden="true">→</span></a>
+    <a class="tool-card-link" href="https://docs.globallightcommons.org/docs/tutorial/">Follow the tutorial <span aria-hidden="true">→</span></a>
   </article>
   <article class="tool-card">
     <span class="tool-card-icon tool-card-line-icon" aria-hidden="true"><img src="{{ '/assets/icons/builder.svg' | relative_url }}" alt=""></span>

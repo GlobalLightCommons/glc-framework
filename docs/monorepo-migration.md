@@ -7,7 +7,7 @@ Prepared on 22 October 2026 for `GlobalLightCommons/glc-framework`.
 ## Registry feed cutover (2026-11-26)
 
 The public documentation registry now loads the monorepo Pages feed at
-`https://globallightcommons.github.io/glc-framework/registry/registry.json`.
+`https://docs.globallightcommons.org/registry/registry.json`.
 The combined framework build rewrites that address to its own registry route,
 including its configured base path. Registry results are collected, archived,
 and published by the monorepo workflows; the legacy `glc-registry` publisher is

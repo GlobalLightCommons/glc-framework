@@ -2,15 +2,15 @@
 
 Tools for creating, validating, exploring, and discovering standardized light-exposure data packages. This repository brings together the GLC metadata builder, validator, dataset viewer, documentation, and registry.
 
-**[Open the framework website](https://globallightcommons.github.io/glc-framework/)**
+**[Open the framework website](https://docs.globallightcommons.org/)**
 
 | Use | Link |
 | --- | --- |
-| Learn the standard and package structure | [Documentation](https://globallightcommons.github.io/glc-framework/docs/) |
-| Create metadata for your data | [Metadata builder](https://globallightcommons.github.io/glc-framework/builder/) |
-| Explore a populated example package | [Dataset viewer](https://globallightcommons.github.io/glc-framework/viewer/) |
-| Find datasets and their validation results | [Dataset registry](https://globallightcommons.github.io/glc-framework/registry/) |
-| Validate your own package | [Validation guide](https://globallightcommons.github.io/glc-framework/docs/validate/) |
+| Learn the standard and package structure | [Documentation](https://docs.globallightcommons.org/docs/) |
+| Create metadata for your data | [Metadata builder](https://docs.globallightcommons.org/builder/) |
+| Explore a populated example package | [Dataset viewer](https://docs.globallightcommons.org/viewer/) |
+| Find datasets and their validation results | [Dataset registry](https://docs.globallightcommons.org/registry/) |
+| Validate your own package | [Validation guide](https://docs.globallightcommons.org/docs/validate/) |
 
 The website is published directly from this repository. The planned address is `framework.globallightcommons.org`; the links above use the working GitHub Pages address until DNS is connected.
 

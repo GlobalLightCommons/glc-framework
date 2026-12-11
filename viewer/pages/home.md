@@ -35,7 +35,7 @@ introduces metadata and GitHub as you need them.
    [dataset registry]({{ '/registry/' | relative_url }}). Listing requires a
    separate request and maintainer review.
 
-<p><a class="glc-action-link" href="https://globallightcommons.github.io/glc-framework/docs/tutorial/">Start the tutorial</a>
+<p><a class="glc-action-link" href="https://docs.globallightcommons.org/docs/tutorial/">Start the tutorial</a>
 <a class="glc-action-link" href="https://builder.globallightcommons.org/">Create metadata</a>
 <a class="glc-action-link" href="{{ '/validate/' | relative_url }}">Validate your data package</a></p>
 
