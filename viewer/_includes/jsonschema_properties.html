@@ -1,4 +1,3 @@
-{% assign prefix = include.prefix | default: include.schema_id %}
 
 {% comment %}
   Root call (top-level): render a real table (3 columns).
@@ -11,7 +10,7 @@
     {% for kv in include.properties %}
       {% assign name = kv[0] %}
       {% assign field = kv[1] %}
-      {% assign field_anchor = prefix | append: "." | append: name %}
+      {% assign field_anchor = include.prefix | default: include.schema_id | append: "." | append: name %}
 
       {% assign is_required = false %}
       {% if include.required %}
@@ -83,9 +82,7 @@
                  prefix=field_anchor
                  render_mode="nested" %}
             </details>
-          {% endif %}
-
-          {% if field.type contains "array" and field.items and field.items.type contains "object" and field.items.properties %}
+          {% elsif field.type contains "array" and field.items and field.items.type contains "object" and field.items.properties %}
             {% assign item_prefix = field_anchor | append: "[]" %}
             <details class="schema-details">
               <summary class="small text-muted">
@@ -102,6 +99,7 @@
 
         </div>
 
+        {% assign field = kv[1] %}
         <div class="schema-nested-type">
           <span class="badge bg-secondary">
             {% if field.type.first %}{{ field.type | join: " or " }}{% else %}{{ field.type | default: "object" }}{% endif %}
@@ -131,7 +129,7 @@
       {% for kv in include.properties %}
         {% assign name = kv[0] %}
         {% assign field = kv[1] %}
-        {% assign field_anchor = prefix | append: "." | append: name %}
+        {% assign field_anchor = include.prefix | default: include.schema_id | append: "." | append: name %}
 
         {% assign is_required = false %}
         {% if include.required %}
@@ -203,9 +201,7 @@
                    prefix=field_anchor
                    render_mode="nested" %}
               </details>
-            {% endif %}
-
-            {% if field.type contains "array" and field.items and field.items.type contains "object" and field.items.properties %}
+            {% elsif field.type contains "array" and field.items and field.items.type contains "object" and field.items.properties %}
               {% assign item_prefix = field_anchor | append: "[]" %}
               <details class="schema-details">
                 <summary class="small text-muted">
@@ -221,6 +217,7 @@
             {% endif %}
 
           </td>
+          {% assign field = kv[1] %}
           <td>
             <span class="badge bg-secondary">
               {% if field.type.first %}{{ field.type | join: " or " }}{% else %}{{ field.type | default: "object" }}{% endif %}

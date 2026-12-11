@@ -12,8 +12,14 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
+        self.ids = set()
 
     def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if values.get("id"):
+            self.ids.add(values["id"])
+        if tag == "a" and values.get("name"):
+            self.ids.add(values["name"])
         attribute = {"a": "href", "link": "href", "img": "src", "script": "src"}.get(tag)
         if attribute:
             value = dict(attrs).get(attribute)
@@ -24,6 +30,7 @@ class Links(HTMLParser):
 def check_site(output, base_url):
     origin, base_path = site_address(base_url)
     errors = []
+    fragment_targets = {}
     for route in ("", "docs", "viewer", "builder", "registry", "docs/profile", "docs/schemas", "docs/validate", "docs/example-package", "docs/organizing-datasets", "docs/tutorial"):
         if not (output / route / "index.html").is_file():
             errors.append(f"Missing route: /{route}")
@@ -36,8 +43,6 @@ def check_site(output, base_url):
         parser.feed(text)
         page_url = origin + base_path + "/" + path.relative_to(output).as_posix()
         for link in parser.links:
-            if link.startswith("#"):
-                continue
             address = urlsplit(urljoin(page_url, link))
             if address.scheme not in ("http", "https") or address.netloc != urlsplit(origin).netloc:
                 continue
@@ -49,6 +54,19 @@ def check_site(output, base_url):
             destination = output / relative
             if not destination.is_file() and not (destination / "index.html").is_file():
                 errors.append(f"Broken local link in {path.relative_to(output)}: {link}")
+            elif address.fragment:
+                page = destination if destination.is_file() else destination / "index.html"
+                if page.suffix == ".html":
+                    if page not in fragment_targets:
+                        target_html = page.read_text()
+                        target_parser = Links()
+                        target_parser.feed(target_html)
+                        fragment_targets[page] = (target_parser.ids, 'http-equiv="refresh"' in target_html)
+                    ids, redirects = fragment_targets[page]
+                    fragment = unquote(address.fragment)
+                    # Compatibility pages forward fragments to their destination.
+                    if not redirects and fragment not in ids and not fragment.startswith(":~:"):
+                        errors.append(f"Broken section link in {path.relative_to(output)}: {link}")
     registry = json.loads((output / "registry/registry.json").read_text())
     if registry["dataset_count"] != len(registry["datasets"]):
         errors.append("Registry dataset count is inconsistent")
