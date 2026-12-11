@@ -101,7 +101,13 @@ def list_runs_for_sha(repo, sha):
 
 def list_artifacts_for_run(repo, run_id):
     url = f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/artifacts?per_page=100"
-    return github_get_json(url).get("artifacts", [])
+    # Reruns can retain several artifacts with the same name. GitHub's API
+    # order (and even artifact IDs) need not follow attempt creation order.
+    return sorted(
+        github_get_json(url).get("artifacts", []),
+        key=lambda artifact: (artifact.get("created_at") or "", artifact.get("id") or 0),
+        reverse=True,
+    )
 
 
 def find_validation_artifact(repo, sha, require_success=False):
