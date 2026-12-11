@@ -1,0 +1,2777 @@
+{
+  "status": "pass",
+  "repo": "altugdidikoglu/UK_Wearable_Light_Dataset",
+  "commit_sha": "dd472616fb3472d0ed617fc6986798b0a376d398",
+  "validator_version": "0.8.0",
+  "validator_image": "ghcr.io/globallightcommons/glc-validator@sha256:849ef3b0c805daa54d4ac87e81906bbb4198d81d021f38387bf732fd94fec74e",
+  "timestamp_utc": "2026-12-11T11:55:02.433994+00:00",
+  "datapackage": "datapackage.json",
+  "core_schema_source": "container",
+  "profile_source": "container",
+  "warnings": [
+    {
+      "message": "[dataset UK_SW_10002 file 1] File 'data/recordings/10002/sleep.csv' column 'workday_yesterday' contains 5/7 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        2
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset UK_SW_10002 file 1] File 'data/recordings/10002/sleep.csv' column 'outdoors_yesterday' contains 5/7 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        3
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset UK_SW_10002 file 1] File 'data/recordings/10002/sleep.csv' column 'nap_yesterday' contains 5/7 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        4
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset UK_SW_10002 file 1] File 'data/recordings/10002/sleep.csv' column 'sleep_quality' contains 5/7 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        5
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset UK_SW_10002 file 1] File 'data/recordings/10002/sleep.csv' column 'sleep_onset_latency' contains 5/7 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        7
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset UK_SW_20039 file 1] File 'data/recordings/20039/sleep.csv' Column 'wake_datetime' contains 5/8 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        8
+      ],
+      "type": "empty_values"
+    }
+  ],
+  "errors": [],
+  "schema_version": "4.0.0",
+  "error_count": 0,
+  "warning_count": 6,
+  "warning_groups": [
+    {
+      "type": "empty_values",
+      "label": "Empty values",
+      "count": 6
+    }
+  ],
+  "validation_scope": "metadata_and_data",
+  "coverage": {
+    "metadata": "pass",
+    "recordings": "pass",
+    "declared_file_count": 382,
+    "present_file_count": 382,
+    "dataset_count": 119,
+    "datasets_with_files": 119,
+    "datasets_without_files": 0,
+    "files": [
+      {
+        "dataset_id": "UK_SW_10001",
+        "file_group": 1,
+        "path": "data/recordings/10001/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10001",
+        "file_group": 2,
+        "path": "data/recordings/10001/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10001",
+        "file_group": 3,
+        "path": "data/recordings/10001/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10002",
+        "file_group": 1,
+        "path": "data/recordings/10002/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10002",
+        "file_group": 2,
+        "path": "data/recordings/10002/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10002",
+        "file_group": 3,
+        "path": "data/recordings/10002/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10003",
+        "file_group": 1,
+        "path": "data/recordings/10003/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10003",
+        "file_group": 2,
+        "path": "data/recordings/10003/light_sw8.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10003",
+        "file_group": 3,
+        "path": "data/recordings/10003/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10005",
+        "file_group": 1,
+        "path": "data/recordings/10005/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10005",
+        "file_group": 2,
+        "path": "data/recordings/10005/light_sw4.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10005",
+        "file_group": 3,
+        "path": "data/recordings/10005/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10007",
+        "file_group": 1,
+        "path": "data/recordings/10007/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10007",
+        "file_group": 2,
+        "path": "data/recordings/10007/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10007",
+        "file_group": 3,
+        "path": "data/recordings/10007/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10008",
+        "file_group": 1,
+        "path": "data/recordings/10008/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10008",
+        "file_group": 2,
+        "path": "data/recordings/10008/light_sw2.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10008",
+        "file_group": 3,
+        "path": "data/recordings/10008/light_sw5.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10008",
+        "file_group": 4,
+        "path": "data/recordings/10008/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10009",
+        "file_group": 1,
+        "path": "data/recordings/10009/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10009",
+        "file_group": 2,
+        "path": "data/recordings/10009/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10009",
+        "file_group": 3,
+        "path": "data/recordings/10009/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10010",
+        "file_group": 1,
+        "path": "data/recordings/10010/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10010",
+        "file_group": 2,
+        "path": "data/recordings/10010/light_sw3.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10010",
+        "file_group": 3,
+        "path": "data/recordings/10010/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10011",
+        "file_group": 1,
+        "path": "data/recordings/10011/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10011",
+        "file_group": 2,
+        "path": "data/recordings/10011/light_sw4.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10011",
+        "file_group": 3,
+        "path": "data/recordings/10011/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10012",
+        "file_group": 1,
+        "path": "data/recordings/10012/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10012",
+        "file_group": 2,
+        "path": "data/recordings/10012/light_sw2.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10012",
+        "file_group": 3,
+        "path": "data/recordings/10012/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10013",
+        "file_group": 1,
+        "path": "data/recordings/10013/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10013",
+        "file_group": 2,
+        "path": "data/recordings/10013/light_sw8.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10013",
+        "file_group": 3,
+        "path": "data/recordings/10013/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10014",
+        "file_group": 1,
+        "path": "data/recordings/10014/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10014",
+        "file_group": 2,
+        "path": "data/recordings/10014/light_sw7.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10014",
+        "file_group": 3,
+        "path": "data/recordings/10014/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10015",
+        "file_group": 1,
+        "path": "data/recordings/10015/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10015",
+        "file_group": 2,
+        "path": "data/recordings/10015/light_sw10.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10015",
+        "file_group": 3,
+        "path": "data/recordings/10015/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10016",
+        "file_group": 1,
+        "path": "data/recordings/10016/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10016",
+        "file_group": 2,
+        "path": "data/recordings/10016/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10016",
+        "file_group": 3,
+        "path": "data/recordings/10016/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10017",
+        "file_group": 1,
+        "path": "data/recordings/10017/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10017",
+        "file_group": 2,
+        "path": "data/recordings/10017/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10017",
+        "file_group": 3,
+        "path": "data/recordings/10017/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10018",
+        "file_group": 1,
+        "path": "data/recordings/10018/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10018",
+        "file_group": 2,
+        "path": "data/recordings/10018/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10018",
+        "file_group": 3,
+        "path": "data/recordings/10018/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10019",
+        "file_group": 1,
+        "path": "data/recordings/10019/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10019",
+        "file_group": 2,
+        "path": "data/recordings/10019/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10019",
+        "file_group": 3,
+        "path": "data/recordings/10019/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10020",
+        "file_group": 1,
+        "path": "data/recordings/10020/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10020",
+        "file_group": 2,
+        "path": "data/recordings/10020/light_sw12.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10020",
+        "file_group": 3,
+        "path": "data/recordings/10020/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10021",
+        "file_group": 1,
+        "path": "data/recordings/10021/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10021",
+        "file_group": 2,
+        "path": "data/recordings/10021/light_sw5.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10021",
+        "file_group": 3,
+        "path": "data/recordings/10021/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10022",
+        "file_group": 1,
+        "path": "data/recordings/10022/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10022",
+        "file_group": 2,
+        "path": "data/recordings/10022/light_sw3.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10022",
+        "file_group": 3,
+        "path": "data/recordings/10022/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10023",
+        "file_group": 1,
+        "path": "data/recordings/10023/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10023",
+        "file_group": 2,
+        "path": "data/recordings/10023/light_sw8.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10023",
+        "file_group": 3,
+        "path": "data/recordings/10023/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10024",
+        "file_group": 1,
+        "path": "data/recordings/10024/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10024",
+        "file_group": 2,
+        "path": "data/recordings/10024/light_sw7.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10024",
+        "file_group": 3,
+        "path": "data/recordings/10024/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10025",
+        "file_group": 1,
+        "path": "data/recordings/10025/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10025",
+        "file_group": 2,
+        "path": "data/recordings/10025/light_sw2.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10025",
+        "file_group": 3,
+        "path": "data/recordings/10025/light_sw4.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10025",
+        "file_group": 4,
+        "path": "data/recordings/10025/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10026",
+        "file_group": 1,
+        "path": "data/recordings/10026/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10026",
+        "file_group": 2,
+        "path": "data/recordings/10026/light_sw10.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10026",
+        "file_group": 3,
+        "path": "data/recordings/10026/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10027",
+        "file_group": 1,
+        "path": "data/recordings/10027/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10027",
+        "file_group": 2,
+        "path": "data/recordings/10027/light_sw13.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10027",
+        "file_group": 3,
+        "path": "data/recordings/10027/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10028",
+        "file_group": 1,
+        "path": "data/recordings/10028/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10028",
+        "file_group": 2,
+        "path": "data/recordings/10028/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10028",
+        "file_group": 3,
+        "path": "data/recordings/10028/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10029",
+        "file_group": 1,
+        "path": "data/recordings/10029/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10029",
+        "file_group": 2,
+        "path": "data/recordings/10029/light_sw2.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10029",
+        "file_group": 3,
+        "path": "data/recordings/10029/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10030",
+        "file_group": 1,
+        "path": "data/recordings/10030/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10030",
+        "file_group": 2,
+        "path": "data/recordings/10030/light_sw4.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10030",
+        "file_group": 3,
+        "path": "data/recordings/10030/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10031",
+        "file_group": 1,
+        "path": "data/recordings/10031/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10031",
+        "file_group": 2,
+        "path": "data/recordings/10031/light_sw5.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10031",
+        "file_group": 3,
+        "path": "data/recordings/10031/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10032",
+        "file_group": 1,
+        "path": "data/recordings/10032/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10032",
+        "file_group": 2,
+        "path": "data/recordings/10032/light_sw7.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10032",
+        "file_group": 3,
+        "path": "data/recordings/10032/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10033",
+        "file_group": 1,
+        "path": "data/recordings/10033/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10033",
+        "file_group": 2,
+        "path": "data/recordings/10033/light_sw2.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10033",
+        "file_group": 3,
+        "path": "data/recordings/10033/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10034",
+        "file_group": 1,
+        "path": "data/recordings/10034/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10034",
+        "file_group": 2,
+        "path": "data/recordings/10034/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10034",
+        "file_group": 3,
+        "path": "data/recordings/10034/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10035",
+        "file_group": 1,
+        "path": "data/recordings/10035/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10035",
+        "file_group": 2,
+        "path": "data/recordings/10035/light_sw10.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10035",
+        "file_group": 3,
+        "path": "data/recordings/10035/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10036",
+        "file_group": 1,
+        "path": "data/recordings/10036/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10036",
+        "file_group": 2,
+        "path": "data/recordings/10036/light_sw12.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10036",
+        "file_group": 3,
+        "path": "data/recordings/10036/light_sw7.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10036",
+        "file_group": 4,
+        "path": "data/recordings/10036/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10037",
+        "file_group": 1,
+        "path": "data/recordings/10037/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10037",
+        "file_group": 2,
+        "path": "data/recordings/10037/light_sw12.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10037",
+        "file_group": 3,
+        "path": "data/recordings/10037/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10038",
+        "file_group": 1,
+        "path": "data/recordings/10038/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10038",
+        "file_group": 2,
+        "path": "data/recordings/10038/light_sw10.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10038",
+        "file_group": 3,
+        "path": "data/recordings/10038/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10039",
+        "file_group": 1,
+        "path": "data/recordings/10039/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10039",
+        "file_group": 2,
+        "path": "data/recordings/10039/light_sw2.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10039",
+        "file_group": 3,
+        "path": "data/recordings/10039/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10039",
+        "file_group": 4,
+        "path": "data/recordings/10039/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10040",
+        "file_group": 1,
+        "path": "data/recordings/10040/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10040",
+        "file_group": 2,
+        "path": "data/recordings/10040/light_sw4.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10040",
+        "file_group": 3,
+        "path": "data/recordings/10040/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10041",
+        "file_group": 1,
+        "path": "data/recordings/10041/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10041",
+        "file_group": 2,
+        "path": "data/recordings/10041/light_sw8.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10041",
+        "file_group": 3,
+        "path": "data/recordings/10041/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10042",
+        "file_group": 1,
+        "path": "data/recordings/10042/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10042",
+        "file_group": 2,
+        "path": "data/recordings/10042/light_sw5.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10042",
+        "file_group": 3,
+        "path": "data/recordings/10042/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10043",
+        "file_group": 1,
+        "path": "data/recordings/10043/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10043",
+        "file_group": 2,
+        "path": "data/recordings/10043/light_sw12.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10043",
+        "file_group": 3,
+        "path": "data/recordings/10043/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10044",
+        "file_group": 1,
+        "path": "data/recordings/10044/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10044",
+        "file_group": 2,
+        "path": "data/recordings/10044/light_sw2.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10044",
+        "file_group": 3,
+        "path": "data/recordings/10044/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10045",
+        "file_group": 1,
+        "path": "data/recordings/10045/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10045",
+        "file_group": 2,
+        "path": "data/recordings/10045/light_sw10.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10045",
+        "file_group": 3,
+        "path": "data/recordings/10045/light_sw3.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10045",
+        "file_group": 4,
+        "path": "data/recordings/10045/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10046",
+        "file_group": 1,
+        "path": "data/recordings/10046/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10046",
+        "file_group": 2,
+        "path": "data/recordings/10046/light_sw9.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10046",
+        "file_group": 3,
+        "path": "data/recordings/10046/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10047",
+        "file_group": 1,
+        "path": "data/recordings/10047/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10047",
+        "file_group": 2,
+        "path": "data/recordings/10047/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10047",
+        "file_group": 3,
+        "path": "data/recordings/10047/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10048",
+        "file_group": 1,
+        "path": "data/recordings/10048/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10048",
+        "file_group": 2,
+        "path": "data/recordings/10048/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10048",
+        "file_group": 3,
+        "path": "data/recordings/10048/light_sw9.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10048",
+        "file_group": 4,
+        "path": "data/recordings/10048/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10049",
+        "file_group": 1,
+        "path": "data/recordings/10049/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10049",
+        "file_group": 2,
+        "path": "data/recordings/10049/light_sw7.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10049",
+        "file_group": 3,
+        "path": "data/recordings/10049/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10050",
+        "file_group": 1,
+        "path": "data/recordings/10050/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10050",
+        "file_group": 2,
+        "path": "data/recordings/10050/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10050",
+        "file_group": 3,
+        "path": "data/recordings/10050/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10051",
+        "file_group": 1,
+        "path": "data/recordings/10051/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10051",
+        "file_group": 2,
+        "path": "data/recordings/10051/light_sw8.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10051",
+        "file_group": 3,
+        "path": "data/recordings/10051/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10052",
+        "file_group": 1,
+        "path": "data/recordings/10052/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10052",
+        "file_group": 2,
+        "path": "data/recordings/10052/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10052",
+        "file_group": 3,
+        "path": "data/recordings/10052/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10053",
+        "file_group": 1,
+        "path": "data/recordings/10053/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10053",
+        "file_group": 2,
+        "path": "data/recordings/10053/light_sw13.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10053",
+        "file_group": 3,
+        "path": "data/recordings/10053/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10054",
+        "file_group": 1,
+        "path": "data/recordings/10054/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10054",
+        "file_group": 2,
+        "path": "data/recordings/10054/light_sw7.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10054",
+        "file_group": 3,
+        "path": "data/recordings/10054/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10055",
+        "file_group": 1,
+        "path": "data/recordings/10055/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10055",
+        "file_group": 2,
+        "path": "data/recordings/10055/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10055",
+        "file_group": 3,
+        "path": "data/recordings/10055/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10056",
+        "file_group": 1,
+        "path": "data/recordings/10056/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10056",
+        "file_group": 2,
+        "path": "data/recordings/10056/light_sw7.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10056",
+        "file_group": 3,
+        "path": "data/recordings/10056/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10057",
+        "file_group": 1,
+        "path": "data/recordings/10057/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10057",
+        "file_group": 2,
+        "path": "data/recordings/10057/light_sw8.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10057",
+        "file_group": 3,
+        "path": "data/recordings/10057/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10058",
+        "file_group": 1,
+        "path": "data/recordings/10058/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10058",
+        "file_group": 2,
+        "path": "data/recordings/10058/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10058",
+        "file_group": 3,
+        "path": "data/recordings/10058/light_sw10.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10058",
+        "file_group": 4,
+        "path": "data/recordings/10058/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10059",
+        "file_group": 1,
+        "path": "data/recordings/10059/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10059",
+        "file_group": 2,
+        "path": "data/recordings/10059/light_sw4.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10059",
+        "file_group": 3,
+        "path": "data/recordings/10059/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10060",
+        "file_group": 1,
+        "path": "data/recordings/10060/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10060",
+        "file_group": 2,
+        "path": "data/recordings/10060/light_sw3.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10060",
+        "file_group": 3,
+        "path": "data/recordings/10060/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10061",
+        "file_group": 1,
+        "path": "data/recordings/10061/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10061",
+        "file_group": 2,
+        "path": "data/recordings/10061/light_sw9.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_10061",
+        "file_group": 3,
+        "path": "data/recordings/10061/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20001",
+        "file_group": 1,
+        "path": "data/recordings/20001/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20001",
+        "file_group": 2,
+        "path": "data/recordings/20001/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20001",
+        "file_group": 3,
+        "path": "data/recordings/20001/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20002",
+        "file_group": 1,
+        "path": "data/recordings/20002/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20002",
+        "file_group": 2,
+        "path": "data/recordings/20002/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20002",
+        "file_group": 3,
+        "path": "data/recordings/20002/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20003",
+        "file_group": 1,
+        "path": "data/recordings/20003/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20003",
+        "file_group": 2,
+        "path": "data/recordings/20003/light_sw9.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20003",
+        "file_group": 3,
+        "path": "data/recordings/20003/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20004",
+        "file_group": 1,
+        "path": "data/recordings/20004/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20004",
+        "file_group": 2,
+        "path": "data/recordings/20004/light_sw7.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20004",
+        "file_group": 3,
+        "path": "data/recordings/20004/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20005",
+        "file_group": 1,
+        "path": "data/recordings/20005/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20005",
+        "file_group": 2,
+        "path": "data/recordings/20005/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20005",
+        "file_group": 3,
+        "path": "data/recordings/20005/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20006",
+        "file_group": 1,
+        "path": "data/recordings/20006/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20006",
+        "file_group": 2,
+        "path": "data/recordings/20006/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20006",
+        "file_group": 3,
+        "path": "data/recordings/20006/light_sw9.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20006",
+        "file_group": 4,
+        "path": "data/recordings/20006/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20007",
+        "file_group": 1,
+        "path": "data/recordings/20007/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20007",
+        "file_group": 2,
+        "path": "data/recordings/20007/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20007",
+        "file_group": 3,
+        "path": "data/recordings/20007/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20007",
+        "file_group": 4,
+        "path": "data/recordings/20007/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20008",
+        "file_group": 1,
+        "path": "data/recordings/20008/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20008",
+        "file_group": 2,
+        "path": "data/recordings/20008/light_sw7.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20008",
+        "file_group": 3,
+        "path": "data/recordings/20008/light_sw8.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20008",
+        "file_group": 4,
+        "path": "data/recordings/20008/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20009",
+        "file_group": 1,
+        "path": "data/recordings/20009/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20009",
+        "file_group": 2,
+        "path": "data/recordings/20009/light_sw9.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20009",
+        "file_group": 3,
+        "path": "data/recordings/20009/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20010",
+        "file_group": 1,
+        "path": "data/recordings/20010/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20010",
+        "file_group": 2,
+        "path": "data/recordings/20010/light_sw8.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20010",
+        "file_group": 3,
+        "path": "data/recordings/20010/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20011",
+        "file_group": 1,
+        "path": "data/recordings/20011/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20011",
+        "file_group": 2,
+        "path": "data/recordings/20011/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20011",
+        "file_group": 3,
+        "path": "data/recordings/20011/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20012",
+        "file_group": 1,
+        "path": "data/recordings/20012/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20012",
+        "file_group": 2,
+        "path": "data/recordings/20012/light_sw8.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20012",
+        "file_group": 3,
+        "path": "data/recordings/20012/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20013",
+        "file_group": 1,
+        "path": "data/recordings/20013/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20013",
+        "file_group": 2,
+        "path": "data/recordings/20013/light_sw13.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20013",
+        "file_group": 3,
+        "path": "data/recordings/20013/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20014",
+        "file_group": 1,
+        "path": "data/recordings/20014/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20014",
+        "file_group": 2,
+        "path": "data/recordings/20014/light_sw5.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20014",
+        "file_group": 3,
+        "path": "data/recordings/20014/light_sw7.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20014",
+        "file_group": 4,
+        "path": "data/recordings/20014/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20015",
+        "file_group": 1,
+        "path": "data/recordings/20015/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20015",
+        "file_group": 2,
+        "path": "data/recordings/20015/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20015",
+        "file_group": 3,
+        "path": "data/recordings/20015/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20016",
+        "file_group": 1,
+        "path": "data/recordings/20016/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20016",
+        "file_group": 2,
+        "path": "data/recordings/20016/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20016",
+        "file_group": 3,
+        "path": "data/recordings/20016/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20017",
+        "file_group": 1,
+        "path": "data/recordings/20017/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20017",
+        "file_group": 2,
+        "path": "data/recordings/20017/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20017",
+        "file_group": 3,
+        "path": "data/recordings/20017/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20018",
+        "file_group": 1,
+        "path": "data/recordings/20018/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20018",
+        "file_group": 2,
+        "path": "data/recordings/20018/light_sw7.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20018",
+        "file_group": 3,
+        "path": "data/recordings/20018/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20019",
+        "file_group": 1,
+        "path": "data/recordings/20019/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20019",
+        "file_group": 2,
+        "path": "data/recordings/20019/light_sw9.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20019",
+        "file_group": 3,
+        "path": "data/recordings/20019/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20020",
+        "file_group": 1,
+        "path": "data/recordings/20020/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20020",
+        "file_group": 2,
+        "path": "data/recordings/20020/light_sw10.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20020",
+        "file_group": 3,
+        "path": "data/recordings/20020/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20020",
+        "file_group": 4,
+        "path": "data/recordings/20020/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20021",
+        "file_group": 1,
+        "path": "data/recordings/20021/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20021",
+        "file_group": 2,
+        "path": "data/recordings/20021/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20021",
+        "file_group": 3,
+        "path": "data/recordings/20021/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20021",
+        "file_group": 4,
+        "path": "data/recordings/20021/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20022",
+        "file_group": 1,
+        "path": "data/recordings/20022/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20022",
+        "file_group": 2,
+        "path": "data/recordings/20022/light_sw10.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20022",
+        "file_group": 3,
+        "path": "data/recordings/20022/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20023",
+        "file_group": 1,
+        "path": "data/recordings/20023/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20023",
+        "file_group": 2,
+        "path": "data/recordings/20023/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20023",
+        "file_group": 3,
+        "path": "data/recordings/20023/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20024",
+        "file_group": 1,
+        "path": "data/recordings/20024/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20024",
+        "file_group": 2,
+        "path": "data/recordings/20024/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20024",
+        "file_group": 3,
+        "path": "data/recordings/20024/light_sw7.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20024",
+        "file_group": 4,
+        "path": "data/recordings/20024/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20025",
+        "file_group": 1,
+        "path": "data/recordings/20025/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20025",
+        "file_group": 2,
+        "path": "data/recordings/20025/light_sw9.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20025",
+        "file_group": 3,
+        "path": "data/recordings/20025/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20026",
+        "file_group": 1,
+        "path": "data/recordings/20026/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20026",
+        "file_group": 2,
+        "path": "data/recordings/20026/light_sw10.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20026",
+        "file_group": 3,
+        "path": "data/recordings/20026/light_sw5.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20026",
+        "file_group": 4,
+        "path": "data/recordings/20026/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20027",
+        "file_group": 1,
+        "path": "data/recordings/20027/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20027",
+        "file_group": 2,
+        "path": "data/recordings/20027/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20027",
+        "file_group": 3,
+        "path": "data/recordings/20027/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20028",
+        "file_group": 1,
+        "path": "data/recordings/20028/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20028",
+        "file_group": 2,
+        "path": "data/recordings/20028/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20028",
+        "file_group": 3,
+        "path": "data/recordings/20028/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20029",
+        "file_group": 1,
+        "path": "data/recordings/20029/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20029",
+        "file_group": 2,
+        "path": "data/recordings/20029/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20029",
+        "file_group": 3,
+        "path": "data/recordings/20029/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20030",
+        "file_group": 1,
+        "path": "data/recordings/20030/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20030",
+        "file_group": 2,
+        "path": "data/recordings/20030/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20030",
+        "file_group": 3,
+        "path": "data/recordings/20030/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20030",
+        "file_group": 4,
+        "path": "data/recordings/20030/light_sw9.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20030",
+        "file_group": 5,
+        "path": "data/recordings/20030/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20031",
+        "file_group": 1,
+        "path": "data/recordings/20031/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20031",
+        "file_group": 2,
+        "path": "data/recordings/20031/light_sw10.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20031",
+        "file_group": 3,
+        "path": "data/recordings/20031/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20032",
+        "file_group": 1,
+        "path": "data/recordings/20032/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20032",
+        "file_group": 2,
+        "path": "data/recordings/20032/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20032",
+        "file_group": 3,
+        "path": "data/recordings/20032/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20033",
+        "file_group": 1,
+        "path": "data/recordings/20033/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20033",
+        "file_group": 2,
+        "path": "data/recordings/20033/light_sw8.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20033",
+        "file_group": 3,
+        "path": "data/recordings/20033/light_sw9.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20033",
+        "file_group": 4,
+        "path": "data/recordings/20033/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20034",
+        "file_group": 1,
+        "path": "data/recordings/20034/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20034",
+        "file_group": 2,
+        "path": "data/recordings/20034/light_sw10.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20034",
+        "file_group": 3,
+        "path": "data/recordings/20034/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20035",
+        "file_group": 1,
+        "path": "data/recordings/20035/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20035",
+        "file_group": 2,
+        "path": "data/recordings/20035/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20035",
+        "file_group": 3,
+        "path": "data/recordings/20035/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20036",
+        "file_group": 1,
+        "path": "data/recordings/20036/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20036",
+        "file_group": 2,
+        "path": "data/recordings/20036/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20036",
+        "file_group": 3,
+        "path": "data/recordings/20036/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20037",
+        "file_group": 1,
+        "path": "data/recordings/20037/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20037",
+        "file_group": 2,
+        "path": "data/recordings/20037/light_sw10.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20037",
+        "file_group": 3,
+        "path": "data/recordings/20037/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20037",
+        "file_group": 4,
+        "path": "data/recordings/20037/light_sw5.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20037",
+        "file_group": 5,
+        "path": "data/recordings/20037/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20038",
+        "file_group": 1,
+        "path": "data/recordings/20038/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20038",
+        "file_group": 2,
+        "path": "data/recordings/20038/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20038",
+        "file_group": 3,
+        "path": "data/recordings/20038/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20039",
+        "file_group": 1,
+        "path": "data/recordings/20039/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20039",
+        "file_group": 2,
+        "path": "data/recordings/20039/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20039",
+        "file_group": 3,
+        "path": "data/recordings/20039/light_sw9.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20039",
+        "file_group": 4,
+        "path": "data/recordings/20039/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20040",
+        "file_group": 1,
+        "path": "data/recordings/20040/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20040",
+        "file_group": 2,
+        "path": "data/recordings/20040/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20040",
+        "file_group": 3,
+        "path": "data/recordings/20040/light_sw10.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20040",
+        "file_group": 4,
+        "path": "data/recordings/20040/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20041",
+        "file_group": 1,
+        "path": "data/recordings/20041/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20041",
+        "file_group": 2,
+        "path": "data/recordings/20041/light_sw10.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20041",
+        "file_group": 3,
+        "path": "data/recordings/20041/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20042",
+        "file_group": 1,
+        "path": "data/recordings/20042/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20042",
+        "file_group": 2,
+        "path": "data/recordings/20042/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20042",
+        "file_group": 3,
+        "path": "data/recordings/20042/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20042",
+        "file_group": 4,
+        "path": "data/recordings/20042/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20043",
+        "file_group": 1,
+        "path": "data/recordings/20043/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20043",
+        "file_group": 2,
+        "path": "data/recordings/20043/light_sw5.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20043",
+        "file_group": 3,
+        "path": "data/recordings/20043/light_sw9.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20043",
+        "file_group": 4,
+        "path": "data/recordings/20043/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20044",
+        "file_group": 1,
+        "path": "data/recordings/20044/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20044",
+        "file_group": 2,
+        "path": "data/recordings/20044/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20044",
+        "file_group": 3,
+        "path": "data/recordings/20044/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20045",
+        "file_group": 1,
+        "path": "data/recordings/20045/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20045",
+        "file_group": 2,
+        "path": "data/recordings/20045/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20045",
+        "file_group": 3,
+        "path": "data/recordings/20045/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20046",
+        "file_group": 1,
+        "path": "data/recordings/20046/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20046",
+        "file_group": 2,
+        "path": "data/recordings/20046/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20046",
+        "file_group": 3,
+        "path": "data/recordings/20046/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20047",
+        "file_group": 1,
+        "path": "data/recordings/20047/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20047",
+        "file_group": 2,
+        "path": "data/recordings/20047/light_sw10.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20047",
+        "file_group": 3,
+        "path": "data/recordings/20047/light_sw9.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20047",
+        "file_group": 4,
+        "path": "data/recordings/20047/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20048",
+        "file_group": 1,
+        "path": "data/recordings/20048/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20048",
+        "file_group": 2,
+        "path": "data/recordings/20048/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20048",
+        "file_group": 3,
+        "path": "data/recordings/20048/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20049",
+        "file_group": 1,
+        "path": "data/recordings/20049/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20049",
+        "file_group": 2,
+        "path": "data/recordings/20049/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20049",
+        "file_group": 3,
+        "path": "data/recordings/20049/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20050",
+        "file_group": 1,
+        "path": "data/recordings/20050/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20050",
+        "file_group": 2,
+        "path": "data/recordings/20050/light_sw9.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20050",
+        "file_group": 3,
+        "path": "data/recordings/20050/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20051",
+        "file_group": 1,
+        "path": "data/recordings/20051/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20051",
+        "file_group": 2,
+        "path": "data/recordings/20051/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20051",
+        "file_group": 3,
+        "path": "data/recordings/20051/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20052",
+        "file_group": 1,
+        "path": "data/recordings/20052/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20052",
+        "file_group": 2,
+        "path": "data/recordings/20052/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20052",
+        "file_group": 3,
+        "path": "data/recordings/20052/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20053",
+        "file_group": 1,
+        "path": "data/recordings/20053/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20053",
+        "file_group": 2,
+        "path": "data/recordings/20053/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20053",
+        "file_group": 3,
+        "path": "data/recordings/20053/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20054",
+        "file_group": 1,
+        "path": "data/recordings/20054/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20054",
+        "file_group": 2,
+        "path": "data/recordings/20054/light_sw5.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20054",
+        "file_group": 3,
+        "path": "data/recordings/20054/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20055",
+        "file_group": 1,
+        "path": "data/recordings/20055/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20055",
+        "file_group": 2,
+        "path": "data/recordings/20055/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20055",
+        "file_group": 3,
+        "path": "data/recordings/20055/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20056",
+        "file_group": 1,
+        "path": "data/recordings/20056/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20056",
+        "file_group": 2,
+        "path": "data/recordings/20056/light_sw9.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20056",
+        "file_group": 3,
+        "path": "data/recordings/20056/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20057",
+        "file_group": 1,
+        "path": "data/recordings/20057/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20057",
+        "file_group": 2,
+        "path": "data/recordings/20057/light_sw11.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20057",
+        "file_group": 3,
+        "path": "data/recordings/20057/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20058",
+        "file_group": 1,
+        "path": "data/recordings/20058/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20058",
+        "file_group": 2,
+        "path": "data/recordings/20058/light_sw5.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20058",
+        "file_group": 3,
+        "path": "data/recordings/20058/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20059",
+        "file_group": 1,
+        "path": "data/recordings/20059/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20059",
+        "file_group": 2,
+        "path": "data/recordings/20059/light_sw1.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20059",
+        "file_group": 3,
+        "path": "data/recordings/20059/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20060",
+        "file_group": 1,
+        "path": "data/recordings/20060/sleep.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20060",
+        "file_group": 2,
+        "path": "data/recordings/20060/light_sw6.csv",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "UK_SW_20060",
+        "file_group": 3,
+        "path": "data/recordings/20060/kss.csv",
+        "present": true,
+        "outcome": "pass"
+      }
+    ]
+  },
+  "validation_limits": "Validation checks GLC metadata requirements and, where assessed, recording structure and declared value formats. It does not independently verify scientific accuracy, recalculate summary statistics, confirm preprocessing or calibration, verify usable recording duration or contiguity, or compare declared sampling intervals with observed timestamps.",
+  "file_manifest": {
+    "path": "/data/validation_out/validated-files-manifest.json",
+    "file_count": 398,
+    "missing_count": 0,
+    "hashed_count": 398
+  }
+}

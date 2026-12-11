@@ -1,0 +1,3591 @@
+{
+  "schema_version": "1.0",
+  "repo": "altugdidikoglu/UK_Wearable_Light_Dataset",
+  "commit_sha": "dd472616fb3472d0ed617fc6986798b0a376d398",
+  "generated_at_utc": "2026-12-11T11:55:32.782765+00:00",
+  "datapackage": "datapackage.json",
+  "files": [
+    {
+      "path": "data/MCTQ.csv",
+      "source": "datapackage.resources.mctq_source.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6722fdcbaf6ed4397516c840ed375119d809518f594b8f06b13d2d3e31376448",
+      "size_bytes": 8417
+    },
+    {
+      "path": "data/PSQI.csv",
+      "source": "datapackage.resources.psqi_source.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "13f68fb4bcd04f7e91af24d84a85ec03672643c0c7eeb02b6933548aae9bee2b",
+      "size_bytes": 2813
+    },
+    {
+      "path": "data/datasets.json",
+      "source": "datapackage.resources.datasets.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5965f65f8941ac55971b6ebbd19ecc60d2539875e1a6b7e74f9335c6ea1064a0",
+      "size_bytes": 2944837
+    },
+    {
+      "path": "data/device_datasheets.json",
+      "source": "datapackage.resources.device_datasheets.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d07fdc09ffe387b3ba9728e46f070b300c8ec2cc4ef75e6430e5db74bb519083",
+      "size_bytes": 2307
+    },
+    {
+      "path": "data/devices.json",
+      "source": "datapackage.resources.devices.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6ef8bc08cd396e2856cde4668f3071c05b240d63ea83676801257d96bfeff9e1",
+      "size_bytes": 3833
+    },
+    {
+      "path": "data/participant_characteristics.csv",
+      "source": "datapackage.resources.participant_characteristics.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "42a484a67d886d88859f793f9d69a174f7b2d80ba4cac2e2d70c86c75b58ce59",
+      "size_bytes": 184188
+    },
+    {
+      "path": "data/participants.csv",
+      "source": "datapackage.resources.participants.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bfabce558b2c11decffec07e1a5f1b160cf016278268fbc3fb192ce31af2356a",
+      "size_bytes": 2478
+    },
+    {
+      "path": "data/recordings/10001/kss.csv",
+      "source": "datasets.UK_SW_10001.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "336a401b5531bc69b110e4a98944173c096821e7d09f88875133a874e648cea6",
+      "size_bytes": 1196
+    },
+    {
+      "path": "data/recordings/10001/light_sw1.csv",
+      "source": "datasets.UK_SW_10001.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ecc42149718b686f35c2cfbcd2fce89ea7ce22e1698670e6e15feb49c9d73f04",
+      "size_bytes": 2789939
+    },
+    {
+      "path": "data/recordings/10001/sleep.csv",
+      "source": "datasets.UK_SW_10001.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5368a26c74235e79565400da4a40b390b319439a236c8e8a968d527b8ac1fe50",
+      "size_bytes": 871
+    },
+    {
+      "path": "data/recordings/10002/kss.csv",
+      "source": "datasets.UK_SW_10002.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "207df01a37d8ae62b36288b4efccc427783847dd0776e3abc26969dcbee1f666",
+      "size_bytes": 1200
+    },
+    {
+      "path": "data/recordings/10002/light_sw6.csv",
+      "source": "datasets.UK_SW_10002.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e27ecb07d99d1fac8867a96765bab44591bd0c406638543ff313c0f1f8286b48",
+      "size_bytes": 2836927
+    },
+    {
+      "path": "data/recordings/10002/sleep.csv",
+      "source": "datasets.UK_SW_10002.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1d6e49005429b39a99b7971a9df8ff9e952679c794a39a07882614eeb07b7ac0",
+      "size_bytes": 702
+    },
+    {
+      "path": "data/recordings/10003/kss.csv",
+      "source": "datasets.UK_SW_10003.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "440edd3d5c1954889c45418fcac8d0f0cda38e56e09b8b1b8ad07ab8611f0274",
+      "size_bytes": 1210
+    },
+    {
+      "path": "data/recordings/10003/light_sw8.csv",
+      "source": "datasets.UK_SW_10003.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d7714b9c6c2f4aec1d9c606720ea3cec67d201b31592b77b066c38259455e5ac",
+      "size_bytes": 3151056
+    },
+    {
+      "path": "data/recordings/10003/sleep.csv",
+      "source": "datasets.UK_SW_10003.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b560ee61f8598b81e17581e9e7da025d5fd81e4a0767eec33f7aed68f83b9b06",
+      "size_bytes": 1004
+    },
+    {
+      "path": "data/recordings/10005/kss.csv",
+      "source": "datasets.UK_SW_10005.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c6716d979a813cfbaf0b31bfb74889799ffdae8c55c1843eece20b780a717dae",
+      "size_bytes": 873
+    },
+    {
+      "path": "data/recordings/10005/light_sw4.csv",
+      "source": "datasets.UK_SW_10005.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "93c2061f5787faa6a1c027de848a4d301af148880641d449f4d4dedf6ab261e4",
+      "size_bytes": 2742839
+    },
+    {
+      "path": "data/recordings/10005/sleep.csv",
+      "source": "datasets.UK_SW_10005.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "97bf1ddc914214cfd6f828cf5e61af9b2e228d09cc9748a4631f9f0f2e7b59bc",
+      "size_bytes": 897
+    },
+    {
+      "path": "data/recordings/10007/kss.csv",
+      "source": "datasets.UK_SW_10007.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ff4c9c98c667d5f787a71f52f84523ac42fc31b0c604d41c05f16c6f238a798d",
+      "size_bytes": 873
+    },
+    {
+      "path": "data/recordings/10007/light_sw6.csv",
+      "source": "datasets.UK_SW_10007.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0bd91009ad007325b3fd9771579e6f5234fbb8328b09e0e6f9ca75a21d3a2a0f",
+      "size_bytes": 2656547
+    },
+    {
+      "path": "data/recordings/10007/sleep.csv",
+      "source": "datasets.UK_SW_10007.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "caece4770712301fa0d60c5cf5bedef12b64f6de2d72099be2d61af2c19e897a",
+      "size_bytes": 797
+    },
+    {
+      "path": "data/recordings/10008/kss.csv",
+      "source": "datasets.UK_SW_10008.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4c13e471e5101c1944afbd4efa28145ee07357e90372ff01467e3933b9f1e66a",
+      "size_bytes": 1005
+    },
+    {
+      "path": "data/recordings/10008/light_sw2.csv",
+      "source": "datasets.UK_SW_10008.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c4ae3393d7fb3fbba62d72ffa10fbeef79dd05f77b8f36f267b59524ec75b3ff",
+      "size_bytes": 192555
+    },
+    {
+      "path": "data/recordings/10008/light_sw5.csv",
+      "source": "datasets.UK_SW_10008.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "42311744115e7f345760136454984d83babdd6b659169b7b2de209f9b7fdefdb",
+      "size_bytes": 2319032
+    },
+    {
+      "path": "data/recordings/10008/sleep.csv",
+      "source": "datasets.UK_SW_10008.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "999d9921500a5d8b930e62f0189001986eda88ed2651d794aa88882625595fb0",
+      "size_bytes": 933
+    },
+    {
+      "path": "data/recordings/10009/kss.csv",
+      "source": "datasets.UK_SW_10009.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3c93995c98de36def25f923f75b79ef6a24b2674e44e80cbdf70d6c5bd9e1953",
+      "size_bytes": 1005
+    },
+    {
+      "path": "data/recordings/10009/light_sw1.csv",
+      "source": "datasets.UK_SW_10009.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d287c628364981696f8f6415c6d60ccb7bbbcd9916a148e21c5739f50035ecc8",
+      "size_bytes": 1349632
+    },
+    {
+      "path": "data/recordings/10009/sleep.csv",
+      "source": "datasets.UK_SW_10009.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0ad54c82062e3c76de1cad4114ed20d96756ce9973cc2888c844973f8a93b0ef",
+      "size_bytes": 933
+    },
+    {
+      "path": "data/recordings/10010/kss.csv",
+      "source": "datasets.UK_SW_10010.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "242f81d0cfffc4db0d1d4dc45ce7f48fa455e5a353a664ac9a301ca33b9a5775",
+      "size_bytes": 1269
+    },
+    {
+      "path": "data/recordings/10010/light_sw3.csv",
+      "source": "datasets.UK_SW_10010.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2f89632d0e76368c810606d101344f66341661d243083ed3f93297cf11e1a543",
+      "size_bytes": 3117680
+    },
+    {
+      "path": "data/recordings/10010/sleep.csv",
+      "source": "datasets.UK_SW_10010.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "70da3f9b5ebbebd2e136af04f891dc7f83cf9e423692a1ac07f946e63de3196c",
+      "size_bytes": 871
+    },
+    {
+      "path": "data/recordings/10011/kss.csv",
+      "source": "datasets.UK_SW_10011.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "08d553051d296a6d30bd285cbed57b9faa456a5e9abd8b04849117a26a3021e7",
+      "size_bytes": 1005
+    },
+    {
+      "path": "data/recordings/10011/light_sw4.csv",
+      "source": "datasets.UK_SW_10011.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a995f64b55432f18ae9d04983a5aa101924c4c5b7c7cdf59f8a291fe5c19997c",
+      "size_bytes": 2366838
+    },
+    {
+      "path": "data/recordings/10011/sleep.csv",
+      "source": "datasets.UK_SW_10011.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "96769cd86270e5503e3817ac063fc46d4c070b382eee6661c800f36a6863bf5b",
+      "size_bytes": 840
+    },
+    {
+      "path": "data/recordings/10012/kss.csv",
+      "source": "datasets.UK_SW_10012.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "edb9ca9b93be0d1829903d395d42b43c4864b92a51474b0cdc6fdfd9eb21e87b",
+      "size_bytes": 972
+    },
+    {
+      "path": "data/recordings/10012/light_sw2.csv",
+      "source": "datasets.UK_SW_10012.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6eb40db34ea7c19fb4f88e2544425eeb88780ac536426c653a8d2e4409c9164b",
+      "size_bytes": 2932359
+    },
+    {
+      "path": "data/recordings/10012/sleep.csv",
+      "source": "datasets.UK_SW_10012.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6bd7ef0a0d66a2738dfe66b3b0e50bb8e4e8593c3917931009a44b763ad028a7",
+      "size_bytes": 884
+    },
+    {
+      "path": "data/recordings/10013/kss.csv",
+      "source": "datasets.UK_SW_10013.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "aee2e55be3cac8cbf61f6bb6bf304126c99540dd87b22ee6b3d41783345b1267",
+      "size_bytes": 1435
+    },
+    {
+      "path": "data/recordings/10013/light_sw8.csv",
+      "source": "datasets.UK_SW_10013.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3cd879f4380201bba096938c998936c937da3880463292de4915ea6396e4a672",
+      "size_bytes": 2917689
+    },
+    {
+      "path": "data/recordings/10013/sleep.csv",
+      "source": "datasets.UK_SW_10013.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "705a183b6b8c77baee6b3a96f175ab75c0330b77b326e5c23b0832c0dc91e65d",
+      "size_bytes": 870
+    },
+    {
+      "path": "data/recordings/10014/kss.csv",
+      "source": "datasets.UK_SW_10014.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6241d5197b9f08f5ae6218d628815f7846a1f394df12711cc3948f87f0dcf616",
+      "size_bytes": 1137
+    },
+    {
+      "path": "data/recordings/10014/light_sw7.csv",
+      "source": "datasets.UK_SW_10014.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3d803285ba07b4d497e40d6cd35573cf69779c6e09da30625888b850d01fefbe",
+      "size_bytes": 2732462
+    },
+    {
+      "path": "data/recordings/10014/sleep.csv",
+      "source": "datasets.UK_SW_10014.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4774a0e813491e00eb373a98cbd6a7fb7738ca50dce725e1d003ff0d61692a8f",
+      "size_bytes": 894
+    },
+    {
+      "path": "data/recordings/10015/kss.csv",
+      "source": "datasets.UK_SW_10015.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "38060e4dcd0ff20980a59c28672fa6ce9461e3af6a69c149dfe3ba47fee0ef54",
+      "size_bytes": 972
+    },
+    {
+      "path": "data/recordings/10015/light_sw10.csv",
+      "source": "datasets.UK_SW_10015.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a29e2cd29380998c466dd8cbd55681bc12c03eec6811e5a2ebfb4986bf6c4ab9",
+      "size_bytes": 2602140
+    },
+    {
+      "path": "data/recordings/10015/sleep.csv",
+      "source": "datasets.UK_SW_10015.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "873cb7d3412846daa9db7603d1c27321a7c2f524074e8b384ed261c8280a140e",
+      "size_bytes": 889
+    },
+    {
+      "path": "data/recordings/10016/kss.csv",
+      "source": "datasets.UK_SW_10016.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c0416f44b2af9d3a35ad8e76bc5d28512a21068f95e3f017869b13240d8141b2",
+      "size_bytes": 1203
+    },
+    {
+      "path": "data/recordings/10016/light_sw6.csv",
+      "source": "datasets.UK_SW_10016.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "07bf6e6af14ca3eca1ff7449e1c81dbdedd65c815d2e72edd7fb0c51f943d1ba",
+      "size_bytes": 2822393
+    },
+    {
+      "path": "data/recordings/10016/sleep.csv",
+      "source": "datasets.UK_SW_10016.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3ad6bc5561a27b3bb7647b784f88db00e2bf752a48c9434ffcf520ca59ea2a00",
+      "size_bytes": 909
+    },
+    {
+      "path": "data/recordings/10017/kss.csv",
+      "source": "datasets.UK_SW_10017.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "01a5ff91295332dd500a50f66b356b7611e929e0446f9b0251f040a315dfd97b",
+      "size_bytes": 1137
+    },
+    {
+      "path": "data/recordings/10017/light_sw6.csv",
+      "source": "datasets.UK_SW_10017.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7598507a168817db2aaa2317561d015864142c2e9e08dd646b7520acc7efb580",
+      "size_bytes": 2784337
+    },
+    {
+      "path": "data/recordings/10017/sleep.csv",
+      "source": "datasets.UK_SW_10017.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a84b67f08a46952204dd0eeec8e6dfb03e466256633d65ff157b01b3346285dd",
+      "size_bytes": 915
+    },
+    {
+      "path": "data/recordings/10018/kss.csv",
+      "source": "datasets.UK_SW_10018.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "89d281802077220dd49f25081c8dbb8b0a26021eee4f528613331a7edd65fbdf",
+      "size_bytes": 1731
+    },
+    {
+      "path": "data/recordings/10018/light_sw1.csv",
+      "source": "datasets.UK_SW_10018.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "134f9760fd478b1b785b0790bab3932024b2e8478fa8bdfe56a2be3edbb3a13b",
+      "size_bytes": 3608140
+    },
+    {
+      "path": "data/recordings/10018/sleep.csv",
+      "source": "datasets.UK_SW_10018.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d9aa30506a44e251a55347398bd32a719387e3f88b47e9589f75eea0a8f0c3f2",
+      "size_bytes": 1114
+    },
+    {
+      "path": "data/recordings/10019/kss.csv",
+      "source": "datasets.UK_SW_10019.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "64d695ec165664ae26383687322d8a4be2754f137afa37e9d99b366f8cd9179c",
+      "size_bytes": 1368
+    },
+    {
+      "path": "data/recordings/10019/light_sw11.csv",
+      "source": "datasets.UK_SW_10019.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b8112c253f57f9c9a4f1c982b3b1df28307495fa1c2447b3b58912be96543cdb",
+      "size_bytes": 3239374
+    },
+    {
+      "path": "data/recordings/10019/sleep.csv",
+      "source": "datasets.UK_SW_10019.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d3d36d225fc75e30f86dd6c50d86ec929e4e76813e00d3c09802e1d8a229b38f",
+      "size_bytes": 992
+    },
+    {
+      "path": "data/recordings/10020/kss.csv",
+      "source": "datasets.UK_SW_10020.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7ae75ec84e7673fc5e62e728fbf0d9bed2b83566697e0f6981665b56ecdcac6f",
+      "size_bytes": 741
+    },
+    {
+      "path": "data/recordings/10020/light_sw12.csv",
+      "source": "datasets.UK_SW_10020.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5b0edc7b8152be0648f4b4978066f20722d6a0687784d726187ccba72ba8551d",
+      "size_bytes": 3992692
+    },
+    {
+      "path": "data/recordings/10020/sleep.csv",
+      "source": "datasets.UK_SW_10020.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "034def837cc4bafe74ff338ef95f0e840517a860ada2532f52efcb64aa715ff4",
+      "size_bytes": 1024
+    },
+    {
+      "path": "data/recordings/10021/kss.csv",
+      "source": "datasets.UK_SW_10021.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8d6388f07db5546f1023b0804f13338b754fc9963e96428307c3ceae66cde8dd",
+      "size_bytes": 840
+    },
+    {
+      "path": "data/recordings/10021/light_sw5.csv",
+      "source": "datasets.UK_SW_10021.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8123d8069c8fb79eab1b9abb9827963cf8735efc025318ca7e732c830e22da79",
+      "size_bytes": 2695389
+    },
+    {
+      "path": "data/recordings/10021/sleep.csv",
+      "source": "datasets.UK_SW_10021.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6344d3e08eb0169f7cb6944012cfdc99c9316802e995d47baba2a2f9152b9e57",
+      "size_bytes": 898
+    },
+    {
+      "path": "data/recordings/10022/kss.csv",
+      "source": "datasets.UK_SW_10022.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e5f6dec2c71a9a14a9581ab0aca050e4932411dcd29a35cfb8a7aa52ff1151ef",
+      "size_bytes": 1038
+    },
+    {
+      "path": "data/recordings/10022/light_sw3.csv",
+      "source": "datasets.UK_SW_10022.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c5a0a52db0290cd841e2f8c1483f18f5e162e2915b8e184f11f0deb02f68b8cc",
+      "size_bytes": 2263702
+    },
+    {
+      "path": "data/recordings/10022/sleep.csv",
+      "source": "datasets.UK_SW_10022.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "537b1c5cc6cacb8d8f7ccef3ad6a056362e939122b8a935eeaf67b41586845f4",
+      "size_bytes": 895
+    },
+    {
+      "path": "data/recordings/10023/kss.csv",
+      "source": "datasets.UK_SW_10023.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5a19960a85c7ba618bc3e4d1dd2198dfc749385a83339629305c52dd9dfbd9b5",
+      "size_bytes": 873
+    },
+    {
+      "path": "data/recordings/10023/light_sw8.csv",
+      "source": "datasets.UK_SW_10023.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3ec4735ba89c0a570779e21850e70e37377ca8b61481861d22cbde10d4721c5b",
+      "size_bytes": 2835279
+    },
+    {
+      "path": "data/recordings/10023/sleep.csv",
+      "source": "datasets.UK_SW_10023.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ccb1cbfec2bb927fbc47c0439603950ba699bf93530b2e68445856d13ddf9d2f",
+      "size_bytes": 808
+    },
+    {
+      "path": "data/recordings/10024/kss.csv",
+      "source": "datasets.UK_SW_10024.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b798467d58b81283b26e500bd6e2a0c2ac880cdf38f3ee158c7c98c09cba709e",
+      "size_bytes": 1005
+    },
+    {
+      "path": "data/recordings/10024/light_sw7.csv",
+      "source": "datasets.UK_SW_10024.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d9d2c115a567d6dc09336ef1abbb350ab5d93528481ce6562c0cd0eede6f2bc0",
+      "size_bytes": 2677701
+    },
+    {
+      "path": "data/recordings/10024/sleep.csv",
+      "source": "datasets.UK_SW_10024.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c285f394997ee3a1c7b9216e5fe130a6da282a327a65f09eb67a53dd0f79c161",
+      "size_bytes": 821
+    },
+    {
+      "path": "data/recordings/10025/kss.csv",
+      "source": "datasets.UK_SW_10025.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "378428ebb23990bbf12a5b054a368d6fd508167c6b61735dddf00953be7545e9",
+      "size_bytes": 1203
+    },
+    {
+      "path": "data/recordings/10025/light_sw2.csv",
+      "source": "datasets.UK_SW_10025.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "018b16c15ee9d083677ac06285c873263b5c4649097a7e0f2975641c15235359",
+      "size_bytes": 253167
+    },
+    {
+      "path": "data/recordings/10025/light_sw4.csv",
+      "source": "datasets.UK_SW_10025.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7406eb12c7d3e88263d85f6bbb4bba0551c0022dfe83e039271239eaba391ae2",
+      "size_bytes": 2662113
+    },
+    {
+      "path": "data/recordings/10025/sleep.csv",
+      "source": "datasets.UK_SW_10025.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "752afa575bad7614a4def74741d32340fb555fea447a92b8655e985dde436c8f",
+      "size_bytes": 1037
+    },
+    {
+      "path": "data/recordings/10026/kss.csv",
+      "source": "datasets.UK_SW_10026.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ac4dc25b54b6d511dc89d0e475c59f8a0238c3d69fa561ec678f9b7583bad914",
+      "size_bytes": 1071
+    },
+    {
+      "path": "data/recordings/10026/light_sw10.csv",
+      "source": "datasets.UK_SW_10026.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8053b53a74f58712c0dc47a4ca9be87a3738319286c815e9c5d0b2cc05beba86",
+      "size_bytes": 2845042
+    },
+    {
+      "path": "data/recordings/10026/sleep.csv",
+      "source": "datasets.UK_SW_10026.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "16c589286ccd7a879da85f34d2b563f06c72250d9d9267ab08d863a3644dc301",
+      "size_bytes": 907
+    },
+    {
+      "path": "data/recordings/10027/kss.csv",
+      "source": "datasets.UK_SW_10027.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cd78679f8c05a904cac929334985598f4818d19aaa5bbe3f4e77c43b8f969f2c",
+      "size_bytes": 444
+    },
+    {
+      "path": "data/recordings/10027/light_sw13.csv",
+      "source": "datasets.UK_SW_10027.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3aad4f082647c5d95ccc2a2de07decdf983cf8598cdf7e0d1c167de8fa33306a",
+      "size_bytes": 1481788
+    },
+    {
+      "path": "data/recordings/10027/sleep.csv",
+      "source": "datasets.UK_SW_10027.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ca743cd5a9b636c5324daa8f51d2c45ee3d7a7b1eec3c27e7c44fd632883f807",
+      "size_bytes": 527
+    },
+    {
+      "path": "data/recordings/10028/kss.csv",
+      "source": "datasets.UK_SW_10028.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e64716c67f13cdbd2215ad2a40f0fb43df1d89548fac55ffcfa9f674eb5fb60d",
+      "size_bytes": 1040
+    },
+    {
+      "path": "data/recordings/10028/light_sw11.csv",
+      "source": "datasets.UK_SW_10028.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "32e8804f04d447a74a387233316ca32ff97cd3d890c737cf2376ef237a36c1ab",
+      "size_bytes": 2710851
+    },
+    {
+      "path": "data/recordings/10028/sleep.csv",
+      "source": "datasets.UK_SW_10028.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "864819bca8c41962cb501419f51e5f415a692400c04613f7de513ed9b977582b",
+      "size_bytes": 899
+    },
+    {
+      "path": "data/recordings/10029/kss.csv",
+      "source": "datasets.UK_SW_10029.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e53c3781808550a91db5835d47f17af48722dc90e3cab93ff55282a71c9a8d00",
+      "size_bytes": 1500
+    },
+    {
+      "path": "data/recordings/10029/light_sw2.csv",
+      "source": "datasets.UK_SW_10029.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ab3ff9e4b1eafe9bcde80202848d13363f4d8115fdd4a7775c328afa1389aef7",
+      "size_bytes": 2764354
+    },
+    {
+      "path": "data/recordings/10029/sleep.csv",
+      "source": "datasets.UK_SW_10029.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4dd65eb22e45efd1c5b35cbe762d74d4d36cffd5993f3f04d04f6721eb77089e",
+      "size_bytes": 923
+    },
+    {
+      "path": "data/recordings/10030/kss.csv",
+      "source": "datasets.UK_SW_10030.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a3d12ef0cc5960a84f380535d09395af01a72ed7e802f5ba07a29243e17f7843",
+      "size_bytes": 807
+    },
+    {
+      "path": "data/recordings/10030/light_sw4.csv",
+      "source": "datasets.UK_SW_10030.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ba3bf6ec2356891011af90f1887f88bbbd09e4ad162e41406e09576fc6d97647",
+      "size_bytes": 4593707
+    },
+    {
+      "path": "data/recordings/10030/sleep.csv",
+      "source": "datasets.UK_SW_10030.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "443e5e4b6d0abe171af7b0d56dfa94bf372261c20470b77363e24343ea2884b9",
+      "size_bytes": 1081
+    },
+    {
+      "path": "data/recordings/10031/kss.csv",
+      "source": "datasets.UK_SW_10031.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "377284f164cf63b7db1a3c4468783347940d90a6a2efc49ed853aa61f497da1d",
+      "size_bytes": 1632
+    },
+    {
+      "path": "data/recordings/10031/light_sw5.csv",
+      "source": "datasets.UK_SW_10031.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e57370518f69ec0056a41f4821b314a036a0189a6e2024a01bcca15807af5471",
+      "size_bytes": 3959238
+    },
+    {
+      "path": "data/recordings/10031/sleep.csv",
+      "source": "datasets.UK_SW_10031.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5b3f62a4c5084ab0d7571845c88a7266a2111ee28232ef0c4946d827a4db99c7",
+      "size_bytes": 1178
+    },
+    {
+      "path": "data/recordings/10032/kss.csv",
+      "source": "datasets.UK_SW_10032.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3c8e92fed1b3f5e60e774c56e2283384c91410bdc6a3ffce1d3004f070e65777",
+      "size_bytes": 1236
+    },
+    {
+      "path": "data/recordings/10032/light_sw7.csv",
+      "source": "datasets.UK_SW_10032.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1eb850a84e4fed9a59f08e200b573df8c5bf63c3cb70aa2516522a655fe9e3a4",
+      "size_bytes": 2600492
+    },
+    {
+      "path": "data/recordings/10032/sleep.csv",
+      "source": "datasets.UK_SW_10032.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "066d5ebe29e49ee1fa211daf363a6e0501511ef9b909a6bf51392bdce38e61eb",
+      "size_bytes": 912
+    },
+    {
+      "path": "data/recordings/10033/kss.csv",
+      "source": "datasets.UK_SW_10033.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "05aaf6061cb00e7c8fa50d2a15dc0ca8797edb735b25dcec9b06a1c7f943ccc5",
+      "size_bytes": 1236
+    },
+    {
+      "path": "data/recordings/10033/light_sw2.csv",
+      "source": "datasets.UK_SW_10033.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3ef21b7f3574d35ae98c21d4355037618d9bd4d42aa79b0d6cca1ff35784c168",
+      "size_bytes": 2766288
+    },
+    {
+      "path": "data/recordings/10033/sleep.csv",
+      "source": "datasets.UK_SW_10033.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fcc9672b304bf60e6cf0de426ede90e983b90c4a9552d937c7cca568bb4daf2f",
+      "size_bytes": 947
+    },
+    {
+      "path": "data/recordings/10034/kss.csv",
+      "source": "datasets.UK_SW_10034.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0be1faa6298d3b17d79cce5bf36f6c09d8a30459beef6d01102db453251bbc46",
+      "size_bytes": 1103
+    },
+    {
+      "path": "data/recordings/10034/light_sw6.csv",
+      "source": "datasets.UK_SW_10034.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4dd8e4a397ba58970335465014bda95479ad7ec3c607c206d48cf8988b189073",
+      "size_bytes": 2688577
+    },
+    {
+      "path": "data/recordings/10034/sleep.csv",
+      "source": "datasets.UK_SW_10034.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "451073c4a218e09b21f28a9bf243c4ae8cad80c4e97abafc98a2c2024e9a80a1",
+      "size_bytes": 818
+    },
+    {
+      "path": "data/recordings/10035/kss.csv",
+      "source": "datasets.UK_SW_10035.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f6b5f5f766cc64949005fb09331f3e58edb2babef561cbfaf5719bc94f10e1a2",
+      "size_bytes": 1748
+    },
+    {
+      "path": "data/recordings/10035/light_sw10.csv",
+      "source": "datasets.UK_SW_10035.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d85aa78880727ad7b2797d73ccd24b5ba4bbd1ccdb4f78aee6aee63a5f1f07a1",
+      "size_bytes": 3280664
+    },
+    {
+      "path": "data/recordings/10035/sleep.csv",
+      "source": "datasets.UK_SW_10035.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0ca90dafc64fc195af2e1e5da528779c69082ffd118a6b4808ffe57d8ba16c1f",
+      "size_bytes": 1047
+    },
+    {
+      "path": "data/recordings/10036/kss.csv",
+      "source": "datasets.UK_SW_10036.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1fce15f226346d954b9e646e9b56a3c8fc0c55450777d45581902cdfc1ff2476",
+      "size_bytes": 932
+    },
+    {
+      "path": "data/recordings/10036/light_sw12.csv",
+      "source": "datasets.UK_SW_10036.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "24f5d174cacb370d2ae1ad99df3caf24ca8bf4601faa6a31388b45524c4beca8",
+      "size_bytes": 525609
+    },
+    {
+      "path": "data/recordings/10036/light_sw7.csv",
+      "source": "datasets.UK_SW_10036.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bc867bb961444faa225e8ba4f1feb6396ac42607d3d4f04434b03ae0e0c599b8",
+      "size_bytes": 2354248
+    },
+    {
+      "path": "data/recordings/10036/sleep.csv",
+      "source": "datasets.UK_SW_10036.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "de2de9084480a540e6e7383b86bd4e13bd4f387fae16de922823f9d0cedb0754",
+      "size_bytes": 1003
+    },
+    {
+      "path": "data/recordings/10037/kss.csv",
+      "source": "datasets.UK_SW_10037.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d9eada8c580e1f7bee364520070ff43837330ed0aa744e3aa7c7e03a5f0b30b7",
+      "size_bytes": 1306
+    },
+    {
+      "path": "data/recordings/10037/light_sw12.csv",
+      "source": "datasets.UK_SW_10037.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "aba738a17b74c679f6ceabd3ad0096a59b9429d798dd2452e0072c2bf5ca1f17",
+      "size_bytes": 3066256
+    },
+    {
+      "path": "data/recordings/10037/sleep.csv",
+      "source": "datasets.UK_SW_10037.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ee96cb1eb75ae623b5125afc4580c02ce640ae91dabb3c62ff30c8f3c0fb483f",
+      "size_bytes": 1063
+    },
+    {
+      "path": "data/recordings/10038/kss.csv",
+      "source": "datasets.UK_SW_10038.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8b937ee926a17bb374c2c2b3167ed3317a6e8ccc9846ea0dac77da27f99101a4",
+      "size_bytes": 796
+    },
+    {
+      "path": "data/recordings/10038/light_sw10.csv",
+      "source": "datasets.UK_SW_10038.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "52d1aa046d1761f886183279df5b48fcc3e5175b06fe1c3aae46547781da927e",
+      "size_bytes": 3020094
+    },
+    {
+      "path": "data/recordings/10038/sleep.csv",
+      "source": "datasets.UK_SW_10038.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "84dd752a8b63f3668b99008ed36af599666059e6d1a3db198265740d9016edf6",
+      "size_bytes": 988
+    },
+    {
+      "path": "data/recordings/10039/kss.csv",
+      "source": "datasets.UK_SW_10039.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9bac2cc09ec8412ede90eb44e31256853288f14a1d90107548b628f155452c44",
+      "size_bytes": 1034
+    },
+    {
+      "path": "data/recordings/10039/light_sw2.csv",
+      "source": "datasets.UK_SW_10039.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e024f206b681de7259e2dbe667bc4eaf4f3dd835624730c9acf7856585e87db4",
+      "size_bytes": 854508
+    },
+    {
+      "path": "data/recordings/10039/light_sw6.csv",
+      "source": "datasets.UK_SW_10039.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "73c14fc207c06f24b42cf860c4cec2eff28d62b1a8eaf86bbd04b53dba52d578",
+      "size_bytes": 1753397
+    },
+    {
+      "path": "data/recordings/10039/sleep.csv",
+      "source": "datasets.UK_SW_10039.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1cf7ef449a75c4c927f19e082185f390262a767dfd9480dd8ea5a3b3f2a57336",
+      "size_bytes": 913
+    },
+    {
+      "path": "data/recordings/10040/kss.csv",
+      "source": "datasets.UK_SW_10040.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5a946b91ecc7dbda8475edb1b6b4cd7e1172982de0b0906264f09cbe9e69d0a9",
+      "size_bytes": 1272
+    },
+    {
+      "path": "data/recordings/10040/light_sw4.csv",
+      "source": "datasets.UK_SW_10040.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2f4a9224dfe35169fd31314dd8c1b378cda3ab2978bf06867eb8a437dbc3a99a",
+      "size_bytes": 4418680
+    },
+    {
+      "path": "data/recordings/10040/sleep.csv",
+      "source": "datasets.UK_SW_10040.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5b046dd55fd6785d8ac1ac4547f50aecc8e66904d9d2a04821cd96882ddccfea",
+      "size_bytes": 1085
+    },
+    {
+      "path": "data/recordings/10041/kss.csv",
+      "source": "datasets.UK_SW_10041.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5303a7c9811874f9fa0b0614fecb1025b8ceddf6cfa36ecf870d973b868d6fe4",
+      "size_bytes": 1170
+    },
+    {
+      "path": "data/recordings/10041/light_sw8.csv",
+      "source": "datasets.UK_SW_10041.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "78a32629d0afb5f1821c41d879442d1b43ffcdc4f1960f692d8aac4052621fea",
+      "size_bytes": 3111838
+    },
+    {
+      "path": "data/recordings/10041/sleep.csv",
+      "source": "datasets.UK_SW_10041.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "469f293f61cf3341b77bc6025d2f3df3a9f14637cebb59db869e1c52890066f0",
+      "size_bytes": 970
+    },
+    {
+      "path": "data/recordings/10042/kss.csv",
+      "source": "datasets.UK_SW_10042.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "17680b7bf9f2293ff159a80a727c96a91f0fc85277043742756fd4df00c27a63",
+      "size_bytes": 1272
+    },
+    {
+      "path": "data/recordings/10042/light_sw5.csv",
+      "source": "datasets.UK_SW_10042.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7e4493384ee5b50f62b14b14c46501375119a37daed5998823db943712af2fff",
+      "size_bytes": 3525546
+    },
+    {
+      "path": "data/recordings/10042/sleep.csv",
+      "source": "datasets.UK_SW_10042.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c4442f16a58f4831c4cdcb8ddc9487af05e2dd176df318829b43e790291f4c8e",
+      "size_bytes": 1085
+    },
+    {
+      "path": "data/recordings/10043/kss.csv",
+      "source": "datasets.UK_SW_10043.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bb53f4b5f5d3969977c9446e62939f24a5ca82940c1679abdb639621aded93b4",
+      "size_bytes": 796
+    },
+    {
+      "path": "data/recordings/10043/light_sw12.csv",
+      "source": "datasets.UK_SW_10043.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3a279a2550edffd90b52502e147c57207f354776eb04118269151d31d2fc406e",
+      "size_bytes": 2774680
+    },
+    {
+      "path": "data/recordings/10043/sleep.csv",
+      "source": "datasets.UK_SW_10043.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f859cc30776df998f7c27d83213461c399db974c66981b04d80d53b38b66a29d",
+      "size_bytes": 892
+    },
+    {
+      "path": "data/recordings/10044/kss.csv",
+      "source": "datasets.UK_SW_10044.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "93807bc698157297d44eb030423ac7478415b0a9fa6020607cb2f0565bfd1a7b",
+      "size_bytes": 830
+    },
+    {
+      "path": "data/recordings/10044/light_sw2.csv",
+      "source": "datasets.UK_SW_10044.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "419b4d14c8eafc8c21f3152637eb5892f598e629aaee2bf68166ffab783950bf",
+      "size_bytes": 2497044
+    },
+    {
+      "path": "data/recordings/10044/sleep.csv",
+      "source": "datasets.UK_SW_10044.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "05ade2501b7347ff00f33f9fdb9635c050dfc513492111936d9bb1aa44b3f407",
+      "size_bytes": 842
+    },
+    {
+      "path": "data/recordings/10045/kss.csv",
+      "source": "datasets.UK_SW_10045.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3d4e4e8cb56223fea6e1cfcac9129e8635d1730b1572b5fac69ee75ffa05aab1",
+      "size_bytes": 1000
+    },
+    {
+      "path": "data/recordings/10045/light_sw10.csv",
+      "source": "datasets.UK_SW_10045.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2c371081a89e81c1a7271e8f38db3623e6a6a26f59f3291248182a612fb0f30a",
+      "size_bytes": 3046947
+    },
+    {
+      "path": "data/recordings/10045/light_sw3.csv",
+      "source": "datasets.UK_SW_10045.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c0db34d7ba802588272d20aacf6651ea52aff0c1e364fe2d6d84797a4e8ebfb5",
+      "size_bytes": 429936
+    },
+    {
+      "path": "data/recordings/10045/sleep.csv",
+      "source": "datasets.UK_SW_10045.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c8d12492aaefb9922e8aaea8b600474e9029e98695422adfcb06f5e692c30a0d",
+      "size_bytes": 1184
+    },
+    {
+      "path": "data/recordings/10046/kss.csv",
+      "source": "datasets.UK_SW_10046.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7d8582a1d59dd1d12525065d722b91e12d3181a943bf3e07f0c8fb27b885803b",
+      "size_bytes": 966
+    },
+    {
+      "path": "data/recordings/10046/light_sw9.csv",
+      "source": "datasets.UK_SW_10046.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8068f89ec84f008c22dc822d146c4e134cad72fd7376de435b6975bda2f3b30a",
+      "size_bytes": 2645193
+    },
+    {
+      "path": "data/recordings/10046/sleep.csv",
+      "source": "datasets.UK_SW_10046.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0292b8d18cf66574d2fab20c7302db2bc04b850f6e303ef5592340cf1f71fe5c",
+      "size_bytes": 891
+    },
+    {
+      "path": "data/recordings/10047/kss.csv",
+      "source": "datasets.UK_SW_10047.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "06aa65d89ec243950b3b6491628f1077f21145b3f5dc9727d8261e9e3248c02b",
+      "size_bytes": 1068
+    },
+    {
+      "path": "data/recordings/10047/light_sw6.csv",
+      "source": "datasets.UK_SW_10047.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f632ac439b94814c4f2972bd123a79afce88af954a526c026bbc3e8b3959d618",
+      "size_bytes": 2977778
+    },
+    {
+      "path": "data/recordings/10047/sleep.csv",
+      "source": "datasets.UK_SW_10047.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "911d26bda1dadeb8e7787b7467732f5ed2056a1a45b0956ce6ea028b07fdcbc1",
+      "size_bytes": 966
+    },
+    {
+      "path": "data/recordings/10048/kss.csv",
+      "source": "datasets.UK_SW_10048.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cda2895036f143f08fc976bdab25edbd205019dd4525bfb6aa3bc4cce4ff214a",
+      "size_bytes": 864
+    },
+    {
+      "path": "data/recordings/10048/light_sw11.csv",
+      "source": "datasets.UK_SW_10048.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "47671f7f0feb9f98e604261ab7397217a5dffcb1876da65e6ec4f63921b3622f",
+      "size_bytes": 3173377
+    },
+    {
+      "path": "data/recordings/10048/light_sw9.csv",
+      "source": "datasets.UK_SW_10048.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d268afdf797b9d6f42a815693de95376e842b3509107aa1e324a34f046f423bd",
+      "size_bytes": 301457
+    },
+    {
+      "path": "data/recordings/10048/sleep.csv",
+      "source": "datasets.UK_SW_10048.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3b4101f5f0487a038bded5f4e33b1e36f6c836f364be6dabb9d958ac916a3122",
+      "size_bytes": 1065
+    },
+    {
+      "path": "data/recordings/10049/kss.csv",
+      "source": "datasets.UK_SW_10049.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8d4341dd0dfb6a37ed08eb8efb272f17cc93d01d4ab31aa39b6869ddc02f72c9",
+      "size_bytes": 1340
+    },
+    {
+      "path": "data/recordings/10049/light_sw7.csv",
+      "source": "datasets.UK_SW_10049.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "88a8d8fed87f0e65c1d57bb20ff853a95f3937278f235914bf7b4134e3888316",
+      "size_bytes": 3007496
+    },
+    {
+      "path": "data/recordings/10049/sleep.csv",
+      "source": "datasets.UK_SW_10049.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c844924ceef4513c15db22094044255749d99348f801b30b44b12c451f020aee",
+      "size_bytes": 890
+    },
+    {
+      "path": "data/recordings/10050/kss.csv",
+      "source": "datasets.UK_SW_10050.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5aa45279eb7df7a0fb21f6d4ee9a6f15c7b8b964b8ba4a49a8d4ef880f689fa1",
+      "size_bytes": 728
+    },
+    {
+      "path": "data/recordings/10050/light_sw11.csv",
+      "source": "datasets.UK_SW_10050.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "21deb13d5bf296f902276a1c14a88f4dfe1a36e8506d01af9e1cf5987a140365",
+      "size_bytes": 3169333
+    },
+    {
+      "path": "data/recordings/10050/sleep.csv",
+      "source": "datasets.UK_SW_10050.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b5738691794bb639d07f8e7eabf91802be16a66a7e97bbe2b7d5b0ac2daf76a6",
+      "size_bytes": 909
+    },
+    {
+      "path": "data/recordings/10051/kss.csv",
+      "source": "datasets.UK_SW_10051.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "988ea744825bb57e3dcb7b6665dd3af82da259f0aeba3f40e65fd503144bf28c",
+      "size_bytes": 660
+    },
+    {
+      "path": "data/recordings/10051/light_sw8.csv",
+      "source": "datasets.UK_SW_10051.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "11001013b6c52440755809ebdd64b677579422a6bfc1e4e1a678efe4614a02f4",
+      "size_bytes": 3451760
+    },
+    {
+      "path": "data/recordings/10051/sleep.csv",
+      "source": "datasets.UK_SW_10051.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8ce76a268dbe4b65e10588fe5d3a2a171c1b7a423719e09c5b3cb0af0b669a70",
+      "size_bytes": 916
+    },
+    {
+      "path": "data/recordings/10052/kss.csv",
+      "source": "datasets.UK_SW_10052.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bcfcbdad25297c64412659abaad93c017d5ac93302c5f869145bd51796119483",
+      "size_bytes": 796
+    },
+    {
+      "path": "data/recordings/10052/light_sw6.csv",
+      "source": "datasets.UK_SW_10052.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "870505c03c5987630b3f33d7d2739ded9f8c733cafccd3f976c05542d15684bf",
+      "size_bytes": 2353713
+    },
+    {
+      "path": "data/recordings/10052/sleep.csv",
+      "source": "datasets.UK_SW_10052.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d5bfb236ee50fcad743adc2693bb78f8f2805f49e8d5f6075188756d62314687",
+      "size_bytes": 699
+    },
+    {
+      "path": "data/recordings/10053/kss.csv",
+      "source": "datasets.UK_SW_10053.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6cbb33b11a6acaebbb11e6f990f5df4bc6791a02691cb001877ea0986d03c194",
+      "size_bytes": 796
+    },
+    {
+      "path": "data/recordings/10053/light_sw13.csv",
+      "source": "datasets.UK_SW_10053.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6291bbad41e5a25cf4de406cf57564d067b1ad238ab6cbc6e9eed469cad6e165",
+      "size_bytes": 315450
+    },
+    {
+      "path": "data/recordings/10053/sleep.csv",
+      "source": "datasets.UK_SW_10053.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f627c6ba07e56b0198bf581a13d06bfa13334f4ab0d1d49ef84ce1be6a5f42f3",
+      "size_bytes": 877
+    },
+    {
+      "path": "data/recordings/10054/kss.csv",
+      "source": "datasets.UK_SW_10054.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "14340af0cb3f196e548426430054aeb5a4e7a7357b75d903095892751809949d",
+      "size_bytes": 1748
+    },
+    {
+      "path": "data/recordings/10054/light_sw7.csv",
+      "source": "datasets.UK_SW_10054.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e366590ac48173c40d2234044dd06b6dbea096e4eb45db07a9b54f857ce5fc41",
+      "size_bytes": 2976401
+    },
+    {
+      "path": "data/recordings/10054/sleep.csv",
+      "source": "datasets.UK_SW_10054.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6d3b96842b95c3734bc667aa2f2d40c04f641bd7495754124b6f88f7224771b9",
+      "size_bytes": 930
+    },
+    {
+      "path": "data/recordings/10055/kss.csv",
+      "source": "datasets.UK_SW_10055.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e91c67f850e38575787619a6061c4de47c59908d1b080e5ae1796de1a5c23ea1",
+      "size_bytes": 966
+    },
+    {
+      "path": "data/recordings/10055/light_sw1.csv",
+      "source": "datasets.UK_SW_10055.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e2b4db6057c7b350009fac0e3633afa2e2507520c66b01d8e3e28fc05a94a8cd",
+      "size_bytes": 3493316
+    },
+    {
+      "path": "data/recordings/10055/sleep.csv",
+      "source": "datasets.UK_SW_10055.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2ee771f16257dc12e134a75343a5646d7d73cfb9dc9fc4f249ce44a8eb88f630",
+      "size_bytes": 882
+    },
+    {
+      "path": "data/recordings/10056/kss.csv",
+      "source": "datasets.UK_SW_10056.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "46700e19d6d37d20359873fd78a749789b7c7433dc2f79027fcd69f15f602723",
+      "size_bytes": 1238
+    },
+    {
+      "path": "data/recordings/10056/light_sw7.csv",
+      "source": "datasets.UK_SW_10056.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0668dae279ebe2aabf28f4800f3884061b9c7022b39dcb8aababd1b8ff0d0dbf",
+      "size_bytes": 3422523
+    },
+    {
+      "path": "data/recordings/10056/sleep.csv",
+      "source": "datasets.UK_SW_10056.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "82f34d88f8fb5cdf35b834c152e0c8981fe724ff00eb1ece4c8876b0886b3f45",
+      "size_bytes": 972
+    },
+    {
+      "path": "data/recordings/10057/kss.csv",
+      "source": "datasets.UK_SW_10057.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c0f14ff27d789cdc8180b59f529dd7c48243ee379116b4ee7c8e67faf2cc60b3",
+      "size_bytes": 728
+    },
+    {
+      "path": "data/recordings/10057/light_sw8.csv",
+      "source": "datasets.UK_SW_10057.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "eadc9139feeef3796dbf4342498a0d3a90e384568cb35059258e5cd967b8e2a7",
+      "size_bytes": 1629473
+    },
+    {
+      "path": "data/recordings/10057/sleep.csv",
+      "source": "datasets.UK_SW_10057.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d935493333c16aaeee73a8bdfbc2b6fc7d1c04c520d0d079871ab4b5fe24cd14",
+      "size_bytes": 626
+    },
+    {
+      "path": "data/recordings/10058/kss.csv",
+      "source": "datasets.UK_SW_10058.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "179ae74a343debdb631676f690726ebe5bacb1445043f896b312f24f34e0c13e",
+      "size_bytes": 898
+    },
+    {
+      "path": "data/recordings/10058/light_sw1.csv",
+      "source": "datasets.UK_SW_10058.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "da7549d17613be5df0f57d1d5a8f466d7c2c22acdad7821a490875897bec8166",
+      "size_bytes": 760454
+    },
+    {
+      "path": "data/recordings/10058/light_sw10.csv",
+      "source": "datasets.UK_SW_10058.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "eba55c442366695efbb35461e46d5ac07447b1d81d4f23369e4a80b7d177d2e4",
+      "size_bytes": 1801088
+    },
+    {
+      "path": "data/recordings/10058/sleep.csv",
+      "source": "datasets.UK_SW_10058.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "826b84446502103b51489c933e979b8413c5988cf771b0b9b37589fb5dead7c8",
+      "size_bytes": 870
+    },
+    {
+      "path": "data/recordings/10059/kss.csv",
+      "source": "datasets.UK_SW_10059.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b02f4ffb80a56b985ddaf6b23c7cdbb2c7b33be6518e952a7431e545191b94b1",
+      "size_bytes": 558
+    },
+    {
+      "path": "data/recordings/10059/light_sw4.csv",
+      "source": "datasets.UK_SW_10059.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "634b2580a94c5d92d3e19ae3b581c507e5144a78bf7f504bd2db86e630b77a12",
+      "size_bytes": 1853033
+    },
+    {
+      "path": "data/recordings/10059/sleep.csv",
+      "source": "datasets.UK_SW_10059.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b4c4b421c013f89691ca59d63c0be93321774b5c867c4c244c0c479e07c92450",
+      "size_bytes": 616
+    },
+    {
+      "path": "data/recordings/10060/kss.csv",
+      "source": "datasets.UK_SW_10060.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "211da3b5f35ec2dd8e884deb6e00a78843c6740a3a854c683842c3a706b948bb",
+      "size_bytes": 1102
+    },
+    {
+      "path": "data/recordings/10060/light_sw3.csv",
+      "source": "datasets.UK_SW_10060.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1c36d034b6b49b4c2ec719e2c33f0500d4b2e77c8934be74f7b2d5479edee541",
+      "size_bytes": 2967074
+    },
+    {
+      "path": "data/recordings/10060/sleep.csv",
+      "source": "datasets.UK_SW_10060.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a0aa5910ea44f8042902c34159595cd50edcbc111fa0c576bfce2e32a1b322b2",
+      "size_bytes": 915
+    },
+    {
+      "path": "data/recordings/10061/kss.csv",
+      "source": "datasets.UK_SW_10061.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "35eeb3e4a598c465f9421ab698648cb4b3d0afc9e8e6c0f7848603be70f95d51",
+      "size_bytes": 933
+    },
+    {
+      "path": "data/recordings/10061/light_sw9.csv",
+      "source": "datasets.UK_SW_10061.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a3280ab571a31038f586fa342876d8d148758ed2e9e2db781fa56063181fa5c3",
+      "size_bytes": 2773619
+    },
+    {
+      "path": "data/recordings/10061/sleep.csv",
+      "source": "datasets.UK_SW_10061.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8cf713a6b64228a87c0b7ebb042b9fc80ba363988ce230c7adbea97ef27821db",
+      "size_bytes": 889
+    },
+    {
+      "path": "data/recordings/20001/kss.csv",
+      "source": "datasets.UK_SW_20001.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e00e2c36257cc91937227cdd3e4f9b486e5727889aa92faeaaa48efe342d4d26",
+      "size_bytes": 898
+    },
+    {
+      "path": "data/recordings/20001/light_sw6.csv",
+      "source": "datasets.UK_SW_20001.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9a17bdbe41f94050ab34ddf76f83478b6d4cf59f2be11dfaa09fc62d132c8140",
+      "size_bytes": 2939887
+    },
+    {
+      "path": "data/recordings/20001/sleep.csv",
+      "source": "datasets.UK_SW_20001.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e97d47fcc1a85f94307487efcece2a580e5630a87d5769710446311b411816e8",
+      "size_bytes": 882
+    },
+    {
+      "path": "data/recordings/20002/kss.csv",
+      "source": "datasets.UK_SW_20002.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c49c995806c7b9eaeae7416c32f3b6e43c3571d2357e8e16a0973d16eac90d9d",
+      "size_bytes": 1068
+    },
+    {
+      "path": "data/recordings/20002/light_sw6.csv",
+      "source": "datasets.UK_SW_20002.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "11b84c4b5dbafede66fe7f93572223d1c440ffafd1849cbc644b6b7b5a04bf57",
+      "size_bytes": 3422773
+    },
+    {
+      "path": "data/recordings/20002/sleep.csv",
+      "source": "datasets.UK_SW_20002.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c8ce6168cb98315bde765c889a97d57914b5973769cd462c69b3c56e763b90a0",
+      "size_bytes": 1018
+    },
+    {
+      "path": "data/recordings/20003/kss.csv",
+      "source": "datasets.UK_SW_20003.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d76d7d6249b3b0aa1390a735b65b7d15574c5d4ceba24cee51930a8206557277",
+      "size_bytes": 694
+    },
+    {
+      "path": "data/recordings/20003/light_sw9.csv",
+      "source": "datasets.UK_SW_20003.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "899fba4e6bea015cd3cc4d18961cc77ad4ce5fc581e2dba1a5e731b7bfe3ca22",
+      "size_bytes": 2836229
+    },
+    {
+      "path": "data/recordings/20003/sleep.csv",
+      "source": "datasets.UK_SW_20003.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c067f2ed5ec9c87375aa9b55df4bf7718e68e1e0c21ee8dc43622c2628d53e8e",
+      "size_bytes": 960
+    },
+    {
+      "path": "data/recordings/20004/kss.csv",
+      "source": "datasets.UK_SW_20004.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c080a4f8240ca1235c1aa45f36ca45a6b11b626edc9c29e38450940adc7eec56",
+      "size_bytes": 966
+    },
+    {
+      "path": "data/recordings/20004/light_sw7.csv",
+      "source": "datasets.UK_SW_20004.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "564a2ad9538f43d64fd3144e3d79036db7cff04ef49a5a7eb6237ab20c0dc1bf",
+      "size_bytes": 2653863
+    },
+    {
+      "path": "data/recordings/20004/sleep.csv",
+      "source": "datasets.UK_SW_20004.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "48b951450e72a17319189116df7e04fe6c83f9ca1348e7c52ddd36494214f4b3",
+      "size_bytes": 896
+    },
+    {
+      "path": "data/recordings/20005/kss.csv",
+      "source": "datasets.UK_SW_20005.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "85a1cfab577489853b7dbe3bd363d1080d316e63270d790b27246a4bcac4c030",
+      "size_bytes": 1068
+    },
+    {
+      "path": "data/recordings/20005/light_sw1.csv",
+      "source": "datasets.UK_SW_20005.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "77803204cb6a4feba9c50530d2b449d8fa0c55a51288fb58f93f3fadb0cdef4a",
+      "size_bytes": 3892081
+    },
+    {
+      "path": "data/recordings/20005/sleep.csv",
+      "source": "datasets.UK_SW_20005.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8a44cab950bcf1e6ae0a8d14239dcbffd130b13c357ad0f422e77176c268fc1b",
+      "size_bytes": 1012
+    },
+    {
+      "path": "data/recordings/20006/kss.csv",
+      "source": "datasets.UK_SW_20006.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0c3ed4654c2d2a6a7e56b032a4f7709991c0931c7bee826c240fba68bfa5cbcb",
+      "size_bytes": 1816
+    },
+    {
+      "path": "data/recordings/20006/light_sw6.csv",
+      "source": "datasets.UK_SW_20006.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c2d97e76fc2dd6fbf7b2ddc6add87a2bcb40f559980c0aace534ee6a11e3e0f1",
+      "size_bytes": 3503313
+    },
+    {
+      "path": "data/recordings/20006/light_sw9.csv",
+      "source": "datasets.UK_SW_20006.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4248f2e7f2102be657eadedb0a4261aacbfa84abe4473798a22d18007e5da391",
+      "size_bytes": 2547923
+    },
+    {
+      "path": "data/recordings/20006/sleep.csv",
+      "source": "datasets.UK_SW_20006.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7d49f415724d662f7026cd9ecacfae62413e81b6d22eab378a7f213ba3f1e77b",
+      "size_bytes": 1711
+    },
+    {
+      "path": "data/recordings/20007/kss.csv",
+      "source": "datasets.UK_SW_20007.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ad745d1be9d376e960e591bad3e70c7ec310ba6a0d94c9bb391f9fd826145ae1",
+      "size_bytes": 1034
+    },
+    {
+      "path": "data/recordings/20007/light_sw11.csv",
+      "source": "datasets.UK_SW_20007.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "75dc7082576b0c44ec161fcf724ee1fea33a02bbea9d0a51372327e5978cac69",
+      "size_bytes": 3672680
+    },
+    {
+      "path": "data/recordings/20007/light_sw6.csv",
+      "source": "datasets.UK_SW_20007.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "17e2b76102a6d52246545d2fb994086dff7490fc92bd8cfd3cbbf32b424d60ea",
+      "size_bytes": 132164
+    },
+    {
+      "path": "data/recordings/20007/sleep.csv",
+      "source": "datasets.UK_SW_20007.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "62b809a7dc6219a888fcd981500484a1b49cd95176c580b75d9fed6865840b53",
+      "size_bytes": 1226
+    },
+    {
+      "path": "data/recordings/20008/kss.csv",
+      "source": "datasets.UK_SW_20008.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "214198e573ed97a5898f978f6c78f522d8f3a3a1927073cf8daca2d54fb8acbb",
+      "size_bytes": 490
+    },
+    {
+      "path": "data/recordings/20008/light_sw7.csv",
+      "source": "datasets.UK_SW_20008.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9deb6109fac50aef0b477ed5bff607612b0aa387a49d9448c8a4aa6df64e0a10",
+      "size_bytes": 1062141
+    },
+    {
+      "path": "data/recordings/20008/light_sw8.csv",
+      "source": "datasets.UK_SW_20008.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "470a09d1995eed29c26c3b01032565860c3478205a1683075f3d5f6bb44103dc",
+      "size_bytes": 1527936
+    },
+    {
+      "path": "data/recordings/20008/sleep.csv",
+      "source": "datasets.UK_SW_20008.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "73d382a6a8ad9f1440cebb1003015b9390e1781e28079ec5e69d4ca65aec81f5",
+      "size_bytes": 805
+    },
+    {
+      "path": "data/recordings/20009/kss.csv",
+      "source": "datasets.UK_SW_20009.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8ed1327de04899686d81f7fe6de5ca31ba93eb9aa84d4334803a1016e6f3a53a",
+      "size_bytes": 1204
+    },
+    {
+      "path": "data/recordings/20009/light_sw9.csv",
+      "source": "datasets.UK_SW_20009.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ac842a44ebb6b7f0c9b6ae8cb4874ae09a4168623446aa9debfd207129fbc0ef",
+      "size_bytes": 3836472
+    },
+    {
+      "path": "data/recordings/20009/sleep.csv",
+      "source": "datasets.UK_SW_20009.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2b685d11e84f0664dcf43b7cae8ae06cb234a0b7b4fb12028c613b6e51fbdbc5",
+      "size_bytes": 1156
+    },
+    {
+      "path": "data/recordings/20010/kss.csv",
+      "source": "datasets.UK_SW_20010.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "09659d38c9ed4895f52ab180e41a8204ce72150f3b65079f35c6c487d3ae3436",
+      "size_bytes": 898
+    },
+    {
+      "path": "data/recordings/20010/light_sw8.csv",
+      "source": "datasets.UK_SW_20010.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a09e048492d6c8be3a8f894def4a9f8d5fd3cf7170cd34c223d243fb8a923b9c",
+      "size_bytes": 2720904
+    },
+    {
+      "path": "data/recordings/20010/sleep.csv",
+      "source": "datasets.UK_SW_20010.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "71e543b55dea4d88e969afd518c177e5ff56399fa0d3ea61356db5237560016f",
+      "size_bytes": 951
+    },
+    {
+      "path": "data/recordings/20011/kss.csv",
+      "source": "datasets.UK_SW_20011.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "071a8f4fdcb9a4499caaf8f7e65908a9d9dd5c98c6cfe5528d724b9d921a8ae5",
+      "size_bytes": 830
+    },
+    {
+      "path": "data/recordings/20011/light_sw11.csv",
+      "source": "datasets.UK_SW_20011.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fb9720aacb4a59d74d5f83de46210b1a66b8c346be65f7b91576a1ad97dac806",
+      "size_bytes": 2633594
+    },
+    {
+      "path": "data/recordings/20011/sleep.csv",
+      "source": "datasets.UK_SW_20011.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "52f3205162dc89bff6334f66ddc3b64e26d5f5115dd10d558ff63ed861e87a2e",
+      "size_bytes": 904
+    },
+    {
+      "path": "data/recordings/20012/kss.csv",
+      "source": "datasets.UK_SW_20012.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "430be687512343083d6297dede34fe933aefeb27d4022ef3bd9d77f119461fb3",
+      "size_bytes": 796
+    },
+    {
+      "path": "data/recordings/20012/light_sw8.csv",
+      "source": "datasets.UK_SW_20012.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b9359cf36a6e8c25cb3763d5bc2a5f99c46ef4504d9d8dd6f75b1fd13a308d93",
+      "size_bytes": 2680810
+    },
+    {
+      "path": "data/recordings/20012/sleep.csv",
+      "source": "datasets.UK_SW_20012.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "166056a3db5a3380e808fb71127294997eae33121c79b71e5f132d86d7bc39ec",
+      "size_bytes": 954
+    },
+    {
+      "path": "data/recordings/20013/kss.csv",
+      "source": "datasets.UK_SW_20013.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1d538b8a0aa5b605f07b921a0b64e840ece7923994281e7c74b041799c0a886d",
+      "size_bytes": 252
+    },
+    {
+      "path": "data/recordings/20013/light_sw13.csv",
+      "source": "datasets.UK_SW_20013.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "30f2be8c690aeffc463696c496be821c7bfa6d1b533fc5d88cef5754f16049b4",
+      "size_bytes": 661465
+    },
+    {
+      "path": "data/recordings/20013/sleep.csv",
+      "source": "datasets.UK_SW_20013.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "dde653307f44475d848bb11a9a4cd9774adf8e2e58e432066acb041a2caeb15f",
+      "size_bytes": 363
+    },
+    {
+      "path": "data/recordings/20014/kss.csv",
+      "source": "datasets.UK_SW_20014.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3847c05c30d92de29a793ec05d5c7798b6da46229bbed88cc88bf050100296a2",
+      "size_bytes": 932
+    },
+    {
+      "path": "data/recordings/20014/light_sw5.csv",
+      "source": "datasets.UK_SW_20014.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8c6e2e1c5a922b280a45bbea3abc1dc3135c534d3c72080702633a989397d938",
+      "size_bytes": 148102
+    },
+    {
+      "path": "data/recordings/20014/light_sw7.csv",
+      "source": "datasets.UK_SW_20014.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b9f81ae51f3f844d89f12a347c9b867c3bc4e1eed50f5dd0b1efcf479c7198b8",
+      "size_bytes": 2490035
+    },
+    {
+      "path": "data/recordings/20014/sleep.csv",
+      "source": "datasets.UK_SW_20014.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cdb1874dc69c6b390d481d02479d6924b1ed7ab37362dd40301e3265213c1780",
+      "size_bytes": 912
+    },
+    {
+      "path": "data/recordings/20015/kss.csv",
+      "source": "datasets.UK_SW_20015.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ec5a5efbeabcac40e1022da70f42046552f320f94999f7ee6e3a7e0debddfac1",
+      "size_bytes": 1272
+    },
+    {
+      "path": "data/recordings/20015/light_sw1.csv",
+      "source": "datasets.UK_SW_20015.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b9fb26a4f913c6001cfaddf549b7e3424384be2cd04a3f02983083f78aa0bb88",
+      "size_bytes": 3903518
+    },
+    {
+      "path": "data/recordings/20015/sleep.csv",
+      "source": "datasets.UK_SW_20015.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "134924d38182d8aa9b975a38294e8136bb58a196cf111c6861217c21d99a1851",
+      "size_bytes": 1272
+    },
+    {
+      "path": "data/recordings/20016/kss.csv",
+      "source": "datasets.UK_SW_20016.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "395cf55d657a0bb810049523dd8ab8028b0bd7e31c0fc6d352c3fa48ca18dad4",
+      "size_bytes": 932
+    },
+    {
+      "path": "data/recordings/20016/light_sw1.csv",
+      "source": "datasets.UK_SW_20016.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "64f46bca678191507f29b99165fdd6a192a39fad811c7d46c58aa470bbc14309",
+      "size_bytes": 3077994
+    },
+    {
+      "path": "data/recordings/20016/sleep.csv",
+      "source": "datasets.UK_SW_20016.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "377f75ac31628cc664253e9c70dd2c13367a316007446d4c35b76b4d08276798",
+      "size_bytes": 904
+    },
+    {
+      "path": "data/recordings/20017/kss.csv",
+      "source": "datasets.UK_SW_20017.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8d007bb24d3bb5afa8a64a4af0fdc33f0dc8efec304e5d4c6e29689000e560fe",
+      "size_bytes": 898
+    },
+    {
+      "path": "data/recordings/20017/light_sw6.csv",
+      "source": "datasets.UK_SW_20017.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a7f54c013bd2338b86eda8507e054d82e7c2b7a8798375141c8b9ffbab0e4e23",
+      "size_bytes": 2990159
+    },
+    {
+      "path": "data/recordings/20017/sleep.csv",
+      "source": "datasets.UK_SW_20017.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2bee267a9d2ec49e2f2d760799309131028217fb036aecb6dbeef12b3995a7a6",
+      "size_bytes": 893
+    },
+    {
+      "path": "data/recordings/20018/kss.csv",
+      "source": "datasets.UK_SW_20018.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "809454d3a7844bb5f078f55fccdf45399ae87ef495b3c0666e5964c6c77f5798",
+      "size_bytes": 694
+    },
+    {
+      "path": "data/recordings/20018/light_sw7.csv",
+      "source": "datasets.UK_SW_20018.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5c96987e5cbe6afc9fbf873dc13c5f5b1a39d5400efbb3f8697ae8143a0c8025",
+      "size_bytes": 3109941
+    },
+    {
+      "path": "data/recordings/20018/sleep.csv",
+      "source": "datasets.UK_SW_20018.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "59fa7e8d628206ac88774014f5c93d1ddfb63a553926c892a65ffe03f75d4da3",
+      "size_bytes": 921
+    },
+    {
+      "path": "data/recordings/20019/kss.csv",
+      "source": "datasets.UK_SW_20019.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "572be58700cae937c95fd01910ecb652e05eab7a85a18d08379aa0f5c01d94fc",
+      "size_bytes": 728
+    },
+    {
+      "path": "data/recordings/20019/light_sw9.csv",
+      "source": "datasets.UK_SW_20019.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1cecc5544da11b75c230642de8556fe5904b25cd3bf07b9dc14e7ab9fe49540f",
+      "size_bytes": 2997882
+    },
+    {
+      "path": "data/recordings/20019/sleep.csv",
+      "source": "datasets.UK_SW_20019.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8f712cb139bacb69556ae0fbf57492c5a4d9f768437f96fc679e65c2b0e84cf0",
+      "size_bytes": 909
+    },
+    {
+      "path": "data/recordings/20020/kss.csv",
+      "source": "datasets.UK_SW_20020.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2f38af3500adeec13ffbd365bcdf9897b49e323d74790e7a588f7b312911221a",
+      "size_bytes": 660
+    },
+    {
+      "path": "data/recordings/20020/light_sw10.csv",
+      "source": "datasets.UK_SW_20020.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ab8b5b66486fd1c2dcc30ac3ec012ca6a9665343218b722ad6a298fdaa4f6047",
+      "size_bytes": 1353579
+    },
+    {
+      "path": "data/recordings/20020/light_sw11.csv",
+      "source": "datasets.UK_SW_20020.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "46fd535fdb3cb6acf24b912dc7084767038fb3057c29b97618fbf169c6fcd84f",
+      "size_bytes": 2475772
+    },
+    {
+      "path": "data/recordings/20020/sleep.csv",
+      "source": "datasets.UK_SW_20020.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9905e449de7a24bf13b322fb7842c55b0c46e665466e3ccc4f394df2daf79710",
+      "size_bytes": 984
+    },
+    {
+      "path": "data/recordings/20021/kss.csv",
+      "source": "datasets.UK_SW_20021.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2fff4205e0e5a6a47f2ee4577cdfb010cb1cff2d7df6aeb844d221cdc662a1fb",
+      "size_bytes": 1068
+    },
+    {
+      "path": "data/recordings/20021/light_sw1.csv",
+      "source": "datasets.UK_SW_20021.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e3580f298baabf3e3671506f491e43b35f69b2feae681f721f0ff8c603eb5824",
+      "size_bytes": 2027890
+    },
+    {
+      "path": "data/recordings/20021/light_sw11.csv",
+      "source": "datasets.UK_SW_20021.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a1611169101dc9586f90deff276a3ddf197a6ab8cd62900498a067946f4c8b90",
+      "size_bytes": 14865
+    },
+    {
+      "path": "data/recordings/20021/sleep.csv",
+      "source": "datasets.UK_SW_20021.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fef3d284256816419cee4871fa0bd78bef5fa6825a602a396a0cf46d1b477e84",
+      "size_bytes": 1155
+    },
+    {
+      "path": "data/recordings/20022/kss.csv",
+      "source": "datasets.UK_SW_20022.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cbfef39f5d10f52a19f79f570f03c478f7c2c697ca1be72f6737931610ad7cdd",
+      "size_bytes": 898
+    },
+    {
+      "path": "data/recordings/20022/light_sw10.csv",
+      "source": "datasets.UK_SW_20022.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b744bebb5ad283547dcea9ad792b168883e3dc96a1eb19799875d4e48371adb3",
+      "size_bytes": 3164158
+    },
+    {
+      "path": "data/recordings/20022/sleep.csv",
+      "source": "datasets.UK_SW_20022.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "51ea956ca739bb09e83e5cc0a300b4d340a3db5f6831757153712edecda7fabc",
+      "size_bytes": 898
+    },
+    {
+      "path": "data/recordings/20023/kss.csv",
+      "source": "datasets.UK_SW_20023.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cc458ea9c76b4614d84b80b262c2696abdcbf0207f01019ce526a3941f6919be",
+      "size_bytes": 796
+    },
+    {
+      "path": "data/recordings/20023/light_sw6.csv",
+      "source": "datasets.UK_SW_20023.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fedf80c30f839e58d7bc18eeeecbecf31a30377b5e50c401188f83de5e5d66d3",
+      "size_bytes": 2845057
+    },
+    {
+      "path": "data/recordings/20023/sleep.csv",
+      "source": "datasets.UK_SW_20023.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "dcec223384e729a742e0b533184300204f521ad4423aba5fd25c16b11d04206c",
+      "size_bytes": 875
+    },
+    {
+      "path": "data/recordings/20024/kss.csv",
+      "source": "datasets.UK_SW_20024.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "38ebf29d482d5611ee3372740b6820ca63004d468dbdfe8b745cba8cfefea47a",
+      "size_bytes": 1306
+    },
+    {
+      "path": "data/recordings/20024/light_sw11.csv",
+      "source": "datasets.UK_SW_20024.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "445d148062afbfcfac45014254186d3df412d2bf825c1646229f01535b6389f8",
+      "size_bytes": 1556797
+    },
+    {
+      "path": "data/recordings/20024/light_sw7.csv",
+      "source": "datasets.UK_SW_20024.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c142d0ab3c2783424ed0b9af19753fc46a7dd594f975d86239291a7723893169",
+      "size_bytes": 1015206
+    },
+    {
+      "path": "data/recordings/20024/sleep.csv",
+      "source": "datasets.UK_SW_20024.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7d35dd57979d213b921ed430d84db4c7970d988539443f28d8b70dea348822ab",
+      "size_bytes": 935
+    },
+    {
+      "path": "data/recordings/20025/kss.csv",
+      "source": "datasets.UK_SW_20025.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "89c0c5ebde858f7bdc1d6d8ec2684f76ce9b158be4ff0dadf83a610aa1469f6e",
+      "size_bytes": 831
+    },
+    {
+      "path": "data/recordings/20025/light_sw9.csv",
+      "source": "datasets.UK_SW_20025.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "75510a23ea77e77de322b7402103f0b7b5536629e5de903af41528b7e2225997",
+      "size_bytes": 3014484
+    },
+    {
+      "path": "data/recordings/20025/sleep.csv",
+      "source": "datasets.UK_SW_20025.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "72acaa9d04f35ac90e9bb9e6c7cff80caee35fa6b11ff577064c1a4ce5b0a32c",
+      "size_bytes": 929
+    },
+    {
+      "path": "data/recordings/20026/kss.csv",
+      "source": "datasets.UK_SW_20026.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "da807a609cb53400d6847d323415b01ed953073de34a64f8b9295b0a25cacd8e",
+      "size_bytes": 830
+    },
+    {
+      "path": "data/recordings/20026/light_sw10.csv",
+      "source": "datasets.UK_SW_20026.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b9b779eef8cde8edb371fa1bdc2dafa320fd23c515587b382ebbac2caa6186bf",
+      "size_bytes": 2680900
+    },
+    {
+      "path": "data/recordings/20026/light_sw5.csv",
+      "source": "datasets.UK_SW_20026.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5607a2b6dd858f0b8532807b6b673e2a620b32c3683dc555d2d6614930545690",
+      "size_bytes": 68283
+    },
+    {
+      "path": "data/recordings/20026/sleep.csv",
+      "source": "datasets.UK_SW_20026.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fa4bad43a4617e8ee412f7d8b30ec86c5f877810bc1fb5f06b7cdfead6e5ee10",
+      "size_bytes": 937
+    },
+    {
+      "path": "data/recordings/20027/kss.csv",
+      "source": "datasets.UK_SW_20027.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "082f2a61134e93fc8cd27cb1f3903cd79299de754888a7213799e87ef0995040",
+      "size_bytes": 966
+    },
+    {
+      "path": "data/recordings/20027/light_sw6.csv",
+      "source": "datasets.UK_SW_20027.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6c4c32805786e2c734e43ed0098f2b9a7ccfca661372d50899c7febe46391de5",
+      "size_bytes": 3395033
+    },
+    {
+      "path": "data/recordings/20027/sleep.csv",
+      "source": "datasets.UK_SW_20027.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f2627f472194396e99bbc9750e7dd50c73f4fd05197ddc98e7b8ea7d790aa156",
+      "size_bytes": 1032
+    },
+    {
+      "path": "data/recordings/20028/kss.csv",
+      "source": "datasets.UK_SW_20028.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2ba79bd0315c4089dbb139d0cdac70849dc31e5ce3c36b1391db5780fa3b076b",
+      "size_bytes": 864
+    },
+    {
+      "path": "data/recordings/20028/light_sw11.csv",
+      "source": "datasets.UK_SW_20028.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "944128eca3f50b0b4abf55919aa0ed8ec555734777abb8a0f6c446e4f0a5ab1c",
+      "size_bytes": 2733245
+    },
+    {
+      "path": "data/recordings/20028/sleep.csv",
+      "source": "datasets.UK_SW_20028.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7601606b1eaf495c3598988e9596ac3e0ae3e11c87b0e1b8a85e6dde3d820e36",
+      "size_bytes": 939
+    },
+    {
+      "path": "data/recordings/20029/kss.csv",
+      "source": "datasets.UK_SW_20029.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e12b3680174413297e9384848082a3b6222e6746d6c49fa6d7b0a0b9507a730c",
+      "size_bytes": 864
+    },
+    {
+      "path": "data/recordings/20029/light_sw1.csv",
+      "source": "datasets.UK_SW_20029.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "343070c9f4773be54f0f5367813a2e89974fccf16d00ff325a99ef30c6b62785",
+      "size_bytes": 2938691
+    },
+    {
+      "path": "data/recordings/20029/sleep.csv",
+      "source": "datasets.UK_SW_20029.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "192c1f5378a6f315f5629bcaa116968cbc45bbd8b3359cc122d5d3c06c74192a",
+      "size_bytes": 929
+    },
+    {
+      "path": "data/recordings/20030/kss.csv",
+      "source": "datasets.UK_SW_20030.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "68fbf4995568e1f5c93d722b4bfb0c914461ffa50e3a58ca8365976e03651508",
+      "size_bytes": 932
+    },
+    {
+      "path": "data/recordings/20030/light_sw1.csv",
+      "source": "datasets.UK_SW_20030.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2df28e4cd20d9bd5a23970ee7632743d814a41bca66a06d5627a686f60834fa5",
+      "size_bytes": 455149
+    },
+    {
+      "path": "data/recordings/20030/light_sw11.csv",
+      "source": "datasets.UK_SW_20030.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "21d9fd27c187bbc5094c2069f28b275bdb2727835e70384fba1c7111f64cc562",
+      "size_bytes": 960497
+    },
+    {
+      "path": "data/recordings/20030/light_sw9.csv",
+      "source": "datasets.UK_SW_20030.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0a89bfb875b99329ab3031c021b28c80d376d6484bb02bfccc65707a4fce9f9b",
+      "size_bytes": 1241790
+    },
+    {
+      "path": "data/recordings/20030/sleep.csv",
+      "source": "datasets.UK_SW_20030.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c301457b52fe79f60399db3af9982f29ea20a52819a45d17f23f50fb096c8bdb",
+      "size_bytes": 1029
+    },
+    {
+      "path": "data/recordings/20031/kss.csv",
+      "source": "datasets.UK_SW_20031.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7a814a554293aff93c578f9825b2f29d76ba121bc4086af10de713a0639fb1c6",
+      "size_bytes": 898
+    },
+    {
+      "path": "data/recordings/20031/light_sw10.csv",
+      "source": "datasets.UK_SW_20031.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a6bf69baa1275c13cb3cb14f2a8899ac07b10afbbb1c89e24a962eebfdbae93b",
+      "size_bytes": 3149848
+    },
+    {
+      "path": "data/recordings/20031/sleep.csv",
+      "source": "datasets.UK_SW_20031.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "40b51df4e9482ab2a7772422a66f7b187501437bbb2c18c0a4078fcbf7f2da36",
+      "size_bytes": 898
+    },
+    {
+      "path": "data/recordings/20032/kss.csv",
+      "source": "datasets.UK_SW_20032.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3b696098048b8bd51b0d583f0e0b46da7c9a4ba9ab78f56abd5e653094764db6",
+      "size_bytes": 830
+    },
+    {
+      "path": "data/recordings/20032/light_sw6.csv",
+      "source": "datasets.UK_SW_20032.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "afe40dea927702110a1c23087824648cb7d8cf7bbe3a5f0f32f3e45b3ca4d2c8",
+      "size_bytes": 2744813
+    },
+    {
+      "path": "data/recordings/20032/sleep.csv",
+      "source": "datasets.UK_SW_20032.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5afe7a39ff21853e8d6b122218fced6710c3990d24530341623a0f29814858dc",
+      "size_bytes": 905
+    },
+    {
+      "path": "data/recordings/20033/kss.csv",
+      "source": "datasets.UK_SW_20033.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "01efd878c85f102daebe8fe4c132ee16b0b899e1177061cc22fc4c7de2e34dba",
+      "size_bytes": 830
+    },
+    {
+      "path": "data/recordings/20033/light_sw8.csv",
+      "source": "datasets.UK_SW_20033.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bea1107cc620216e1b167c43ea6f98cc57ecee78a4444f734aeacfe31a8072e7",
+      "size_bytes": 354447
+    },
+    {
+      "path": "data/recordings/20033/light_sw9.csv",
+      "source": "datasets.UK_SW_20033.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b2d843ba4c582877f82c3520771f9e112ecc1438f74498df6c1b0b1e3d2568e0",
+      "size_bytes": 2385035
+    },
+    {
+      "path": "data/recordings/20033/sleep.csv",
+      "source": "datasets.UK_SW_20033.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ce5367f5eb3a48212d784359db4b7a2fb528ea1d39c9caf3c00527f4d4552902",
+      "size_bytes": 904
+    },
+    {
+      "path": "data/recordings/20034/kss.csv",
+      "source": "datasets.UK_SW_20034.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6155842b4f935b8092dba9d839e9eb0035080828aaaa3975feef2fc19b25ea22",
+      "size_bytes": 796
+    },
+    {
+      "path": "data/recordings/20034/light_sw10.csv",
+      "source": "datasets.UK_SW_20034.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c37b33afe8448a347ef5d51c7baeda726aaafc45c65ffb1210e9b030901e891b",
+      "size_bytes": 2991079
+    },
+    {
+      "path": "data/recordings/20034/sleep.csv",
+      "source": "datasets.UK_SW_20034.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fad081731f272494f2b36de4424f3266864af6d9529c6c45c0125344e65e81a9",
+      "size_bytes": 917
+    },
+    {
+      "path": "data/recordings/20035/kss.csv",
+      "source": "datasets.UK_SW_20035.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a274fc2bcd984e365743ead55b1bd3dd2fadf7f8826ee3600e2b948660ac28b9",
+      "size_bytes": 762
+    },
+    {
+      "path": "data/recordings/20035/light_sw1.csv",
+      "source": "datasets.UK_SW_20035.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e5cdae66307b19721702760f6bf5dab6da9eed7fa89724bc7e59b8cac6ac4e26",
+      "size_bytes": 2714940
+    },
+    {
+      "path": "data/recordings/20035/sleep.csv",
+      "source": "datasets.UK_SW_20035.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7027c24c51963366beb37688664f38f8e6230538b51423b153fe21b0490285af",
+      "size_bytes": 926
+    },
+    {
+      "path": "data/recordings/20036/kss.csv",
+      "source": "datasets.UK_SW_20036.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "de4343640849d30cb56caa9dbac23fb22ea20589a0e2acd2c350c69fdda7dc99",
+      "size_bytes": 184
+    },
+    {
+      "path": "data/recordings/20036/light_sw11.csv",
+      "source": "datasets.UK_SW_20036.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "53a496e0b84504758a7deef0b941f86901d963702bad872c27e243f8ed10095d",
+      "size_bytes": 251383
+    },
+    {
+      "path": "data/recordings/20036/sleep.csv",
+      "source": "datasets.UK_SW_20036.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5eecda287eb69d9fce32a507d5c5ad275a6e0c0293a610c884f7a51bd231203c",
+      "size_bytes": 345
+    },
+    {
+      "path": "data/recordings/20037/kss.csv",
+      "source": "datasets.UK_SW_20037.dataset_file[5].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f7e8e5a6b846833c2f723486b36a5911a4855ad2cdf78a468c31f7b07d45d3ea",
+      "size_bytes": 1102
+    },
+    {
+      "path": "data/recordings/20037/light_sw10.csv",
+      "source": "datasets.UK_SW_20037.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8336863a9d0ccf3cfeea9495b8923bad2822ebc92fd791e226fbff1230b780b2",
+      "size_bytes": 2142221
+    },
+    {
+      "path": "data/recordings/20037/light_sw11.csv",
+      "source": "datasets.UK_SW_20037.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c9935d9f8c5af265a010fad0d37652c0ba6867c567bb383115001b9fb088b2df",
+      "size_bytes": 358427
+    },
+    {
+      "path": "data/recordings/20037/light_sw5.csv",
+      "source": "datasets.UK_SW_20037.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "849f2d7283428c9d5c7c55e2224bc809b62fb1432c7270ef83a57b78724f46b6",
+      "size_bytes": 1235580
+    },
+    {
+      "path": "data/recordings/20037/sleep.csv",
+      "source": "datasets.UK_SW_20037.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0def1bc65f8a7a0a4b4edb1108a7069aea348d6a256a830038665558b860ca5f",
+      "size_bytes": 1545
+    },
+    {
+      "path": "data/recordings/20038/kss.csv",
+      "source": "datasets.UK_SW_20038.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "74bf3205def8fca270c7a6156a10d3aefa88729ec2b5890e4ae04246ade5adab",
+      "size_bytes": 762
+    },
+    {
+      "path": "data/recordings/20038/light_sw6.csv",
+      "source": "datasets.UK_SW_20038.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "22b9986e412527839d99ea145bd0c9fa02c6d7f541bde049720687b55bf5ec2f",
+      "size_bytes": 2904297
+    },
+    {
+      "path": "data/recordings/20038/sleep.csv",
+      "source": "datasets.UK_SW_20038.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "baa3be1085ed1b7dada3ddca82d3f54fb75f3453adae56c91bd763c90cdfcf5d",
+      "size_bytes": 882
+    },
+    {
+      "path": "data/recordings/20039/kss.csv",
+      "source": "datasets.UK_SW_20039.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1c290dfa6ea3e3e0df3026b5b59cab7c582fe6647c1359649aa320f609cc7a9d",
+      "size_bytes": 932
+    },
+    {
+      "path": "data/recordings/20039/light_sw11.csv",
+      "source": "datasets.UK_SW_20039.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8dd7ae76488ff4853da10f229784c6c5752f2b487c6071e7e46c1d8101dc9d36",
+      "size_bytes": 434440
+    },
+    {
+      "path": "data/recordings/20039/light_sw9.csv",
+      "source": "datasets.UK_SW_20039.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2b58237b27a72ba48ce4f281370bc9e671479a240cbca13f334291cb0b7ca4d6",
+      "size_bytes": 2491987
+    },
+    {
+      "path": "data/recordings/20039/sleep.csv",
+      "source": "datasets.UK_SW_20039.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0e62924060fbc186fab40ef91158b95fa6b82eb83cd81a896b062b14646179e0",
+      "size_bytes": 862
+    },
+    {
+      "path": "data/recordings/20040/kss.csv",
+      "source": "datasets.UK_SW_20040.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "69be2c96e5dc237dafd91128e1ed59fa161d21f5f40421158d9d31cfbec5a1a0",
+      "size_bytes": 796
+    },
+    {
+      "path": "data/recordings/20040/light_sw1.csv",
+      "source": "datasets.UK_SW_20040.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "07b505ac0173cad434a6738adb9d422fd83c94431bf225ff2a47b5569e50e840",
+      "size_bytes": 1304514
+    },
+    {
+      "path": "data/recordings/20040/light_sw10.csv",
+      "source": "datasets.UK_SW_20040.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "167a9348f967cbc7ee6ebff0f1cdba117695a3d8b70db5fbb577593036556b08",
+      "size_bytes": 1003980
+    },
+    {
+      "path": "data/recordings/20040/sleep.csv",
+      "source": "datasets.UK_SW_20040.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5075a66deb97f4ab66fbaa98b85ed2e2b713d5702a4e535255c404bb03b21a46",
+      "size_bytes": 917
+    },
+    {
+      "path": "data/recordings/20041/kss.csv",
+      "source": "datasets.UK_SW_20041.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ad43a087851c9426f5248a810aaf046380bb6ee60a599fe224a8e1c86cbe9f8c",
+      "size_bytes": 932
+    },
+    {
+      "path": "data/recordings/20041/light_sw10.csv",
+      "source": "datasets.UK_SW_20041.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f1530a34000022c680d5ace396405aeafd6e9edcc02b87ded5186eb2c9b53437",
+      "size_bytes": 1370414
+    },
+    {
+      "path": "data/recordings/20041/sleep.csv",
+      "source": "datasets.UK_SW_20041.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4fed7811ac1a299572c2e0bb32e26ab486fb6260336ae3cc57214029afa8ca46",
+      "size_bytes": 1136
+    },
+    {
+      "path": "data/recordings/20042/kss.csv",
+      "source": "datasets.UK_SW_20042.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8415c09e62f6215c7dbb7f29fc1bb9bf261453779c01c8ae82d205e3ddde7447",
+      "size_bytes": 932
+    },
+    {
+      "path": "data/recordings/20042/light_sw11.csv",
+      "source": "datasets.UK_SW_20042.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "59412525c1eaa6d5b222986e5e2aead410378f72208c52d34312b08426732cd5",
+      "size_bytes": 337953
+    },
+    {
+      "path": "data/recordings/20042/light_sw6.csv",
+      "source": "datasets.UK_SW_20042.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8015d3676dcc4db7311c4e2b26c978c8e45ee5ce160eb19bce70db419cfb78bd",
+      "size_bytes": 4639128
+    },
+    {
+      "path": "data/recordings/20042/sleep.csv",
+      "source": "datasets.UK_SW_20042.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "db58a3656b590ed2fbb6143e152cba7fc251267b6b43696b9f81276d2d076b84",
+      "size_bytes": 1083
+    },
+    {
+      "path": "data/recordings/20043/kss.csv",
+      "source": "datasets.UK_SW_20043.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4c87b8068b0617aa31e5d3011bf8a405460f0e8778fae968ee670ed9e8124d4f",
+      "size_bytes": 1000
+    },
+    {
+      "path": "data/recordings/20043/light_sw5.csv",
+      "source": "datasets.UK_SW_20043.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ad816e6f74ae06581b42a3ef2d5ce7464d226924fa785a6b4f93924e129102f3",
+      "size_bytes": 1633363
+    },
+    {
+      "path": "data/recordings/20043/light_sw9.csv",
+      "source": "datasets.UK_SW_20043.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "401e6b188e5b172174f806067c1c0e314264e0b16c0bb8b6bec20bb1255dcfed",
+      "size_bytes": 1342280
+    },
+    {
+      "path": "data/recordings/20043/sleep.csv",
+      "source": "datasets.UK_SW_20043.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ddf4df4b73eb945b6db05b1b30f2bf1b49960b036d66df8242c0dd48cdb02638",
+      "size_bytes": 1081
+    },
+    {
+      "path": "data/recordings/20044/kss.csv",
+      "source": "datasets.UK_SW_20044.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ac833c604cb543d39a0aa7d43c99d1112a2213dc49d87e8d618bfcc666dd3f32",
+      "size_bytes": 490
+    },
+    {
+      "path": "data/recordings/20044/light_sw11.csv",
+      "source": "datasets.UK_SW_20044.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9bc1f558f806967bcd26c24c7a1a7d9094f25e0bd0daa8b8ac061683f2caac6c",
+      "size_bytes": 2729192
+    },
+    {
+      "path": "data/recordings/20044/sleep.csv",
+      "source": "datasets.UK_SW_20044.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8697bdc021093cfddec595e32ab69ce1ccf83e10da9c0f70eb9d4a719d68a180",
+      "size_bytes": 716
+    },
+    {
+      "path": "data/recordings/20045/kss.csv",
+      "source": "datasets.UK_SW_20045.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bc3d53091bc5b25c423b92a367574bade6f8a6f5e8f80696c855c402d2a35921",
+      "size_bytes": 830
+    },
+    {
+      "path": "data/recordings/20045/light_sw1.csv",
+      "source": "datasets.UK_SW_20045.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bc5234d119b08c55679751d105f4a6abd03a67f8e3ef86a17a1fc3130c38889e",
+      "size_bytes": 3016291
+    },
+    {
+      "path": "data/recordings/20045/sleep.csv",
+      "source": "datasets.UK_SW_20045.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "798ed10bd4d7d5d44e42b8196de76f3d5e219bb915a9aeb91af31a148955785c",
+      "size_bytes": 897
+    },
+    {
+      "path": "data/recordings/20046/kss.csv",
+      "source": "datasets.UK_SW_20046.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "91eab458d55ba20debb2085ad957ba6433961b93d10501131c9999139a70b4bd",
+      "size_bytes": 830
+    },
+    {
+      "path": "data/recordings/20046/light_sw6.csv",
+      "source": "datasets.UK_SW_20046.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "270dbe8824dd0aaddd2f5709a95ead27ee9d8b10d469f3ca6147e554c1484af3",
+      "size_bytes": 2644963
+    },
+    {
+      "path": "data/recordings/20046/sleep.csv",
+      "source": "datasets.UK_SW_20046.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c60814c0e832cb99a433e5d200b2c9c4ab34363de3ed050c7901dd9ec8d5cfd8",
+      "size_bytes": 910
+    },
+    {
+      "path": "data/recordings/20047/kss.csv",
+      "source": "datasets.UK_SW_20047.dataset_file[4].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "53c9d5fd8cab642d6522714e556dd4e9577ace0f176a07f1e57028f6a38e2ba6",
+      "size_bytes": 898
+    },
+    {
+      "path": "data/recordings/20047/light_sw10.csv",
+      "source": "datasets.UK_SW_20047.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3710f17999119d550135e2a156d7ceead2e465da82c3fd1a88d314d8278e1c19",
+      "size_bytes": 213676
+    },
+    {
+      "path": "data/recordings/20047/light_sw9.csv",
+      "source": "datasets.UK_SW_20047.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "062cafef0eaf076e4868933c7194cc17158177c65a443452a43dbc300a480df8",
+      "size_bytes": 2476756
+    },
+    {
+      "path": "data/recordings/20047/sleep.csv",
+      "source": "datasets.UK_SW_20047.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "84c29670e9b0cac0b94bcb32c86bc576854c012c9062b63fb836f0b4d23e13e5",
+      "size_bytes": 983
+    },
+    {
+      "path": "data/recordings/20048/kss.csv",
+      "source": "datasets.UK_SW_20048.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a1235638ec959ce1dc69e3e3a2eb16e6d54874bc901d1378f15a759ab1636e1a",
+      "size_bytes": 728
+    },
+    {
+      "path": "data/recordings/20048/light_sw11.csv",
+      "source": "datasets.UK_SW_20048.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c91581b5e07eeefd6c04ae3c61ba7b2562570d5bbe15662089d81f4e41996e25",
+      "size_bytes": 2683143
+    },
+    {
+      "path": "data/recordings/20048/sleep.csv",
+      "source": "datasets.UK_SW_20048.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "13c274702e2fe6c5b3fb9c22a766d560db2673449b9a15a644e5913871fd1b4b",
+      "size_bytes": 897
+    },
+    {
+      "path": "data/recordings/20049/kss.csv",
+      "source": "datasets.UK_SW_20049.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bec31152b0a3fe06959f87398c49f8339da42328924cde9b5e3d324a6a4ebdb9",
+      "size_bytes": 695
+    },
+    {
+      "path": "data/recordings/20049/light_sw1.csv",
+      "source": "datasets.UK_SW_20049.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "13a523acacf6ff80df767ff1cdce6d084310ad479dd921397d6c9b3299c9c6ab",
+      "size_bytes": 2914873
+    },
+    {
+      "path": "data/recordings/20049/sleep.csv",
+      "source": "datasets.UK_SW_20049.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d306b92abc72324a538b3f8f36ad6ca6c0fd0fda9273ff6598886d8bd43f16a9",
+      "size_bytes": 919
+    },
+    {
+      "path": "data/recordings/20050/kss.csv",
+      "source": "datasets.UK_SW_20050.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "34a6654cd7ca6b68c7777d5ac8b1b0041b3161777f8c1145b3e28e20c4230aa0",
+      "size_bytes": 660
+    },
+    {
+      "path": "data/recordings/20050/light_sw9.csv",
+      "source": "datasets.UK_SW_20050.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "64b57b4ca9804862d7219ad5cc9a3b89ed19828f6eaaa4fb78acfc309d6401cc",
+      "size_bytes": 2789300
+    },
+    {
+      "path": "data/recordings/20050/sleep.csv",
+      "source": "datasets.UK_SW_20050.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d6296cd63b0c17e24fb37f86a2594b4c428b21c6a5f7faecbe1dfcd4e6232fd7",
+      "size_bytes": 827
+    },
+    {
+      "path": "data/recordings/20051/kss.csv",
+      "source": "datasets.UK_SW_20051.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f8953e7949fd95ed3b4683fabbf6763ca1e703df1d74e7a443257d49c0505ff0",
+      "size_bytes": 932
+    },
+    {
+      "path": "data/recordings/20051/light_sw6.csv",
+      "source": "datasets.UK_SW_20051.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5cf5a48e5c9fac046068e1a26f8c75cbc6dda6acc2f1b5b59e490b363043c34d",
+      "size_bytes": 2871640
+    },
+    {
+      "path": "data/recordings/20051/sleep.csv",
+      "source": "datasets.UK_SW_20051.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2014166213a658e3d70bb4d2ef8d0ca0faf7d2d8ea33c1d61000dae7e016f8ba",
+      "size_bytes": 885
+    },
+    {
+      "path": "data/recordings/20052/kss.csv",
+      "source": "datasets.UK_SW_20052.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4a122abd42eb99c167cbce7ff086defb8d2f19891a31fa94bc2b0daf13be8140",
+      "size_bytes": 830
+    },
+    {
+      "path": "data/recordings/20052/light_sw11.csv",
+      "source": "datasets.UK_SW_20052.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "eac3d8805171c51290afe97066d8cf509db2a2e98b8e0cd7bd3bbf121fb386dc",
+      "size_bytes": 2615770
+    },
+    {
+      "path": "data/recordings/20052/sleep.csv",
+      "source": "datasets.UK_SW_20052.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "02986c36de87cc93356bc9b11dd5701fd5393e9232240bf4b193d9aa85341acd",
+      "size_bytes": 908
+    },
+    {
+      "path": "data/recordings/20053/kss.csv",
+      "source": "datasets.UK_SW_20053.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "aebc1ef70384e46fe92bf5ab3d0b0b3573ae22cf5169a176567c4c99bc53a1ef",
+      "size_bytes": 830
+    },
+    {
+      "path": "data/recordings/20053/light_sw1.csv",
+      "source": "datasets.UK_SW_20053.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ea8e30bd989894bc90781852b7640807e329f83ab5aa867b3cfe366f047b0b7c",
+      "size_bytes": 3166518
+    },
+    {
+      "path": "data/recordings/20053/sleep.csv",
+      "source": "datasets.UK_SW_20053.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ffb36b45cb9a505943daf4b8f994ac7aa018df385d681446e394f30d44afeb6b",
+      "size_bytes": 989
+    },
+    {
+      "path": "data/recordings/20054/kss.csv",
+      "source": "datasets.UK_SW_20054.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5b125d34d0fb0f96fe3159b1eab6ad033171af583eafa5316187db7317fcec1c",
+      "size_bytes": 830
+    },
+    {
+      "path": "data/recordings/20054/light_sw5.csv",
+      "source": "datasets.UK_SW_20054.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9a7998521f9730d4a4a4ee88c3982a028ecb4871c797e32d7b9c5497ea056bc4",
+      "size_bytes": 3130866
+    },
+    {
+      "path": "data/recordings/20054/sleep.csv",
+      "source": "datasets.UK_SW_20054.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a06977277cca95018bf358b97b35e112840fb673bdfb294d50a2587fe3a45604",
+      "size_bytes": 629
+    },
+    {
+      "path": "data/recordings/20055/kss.csv",
+      "source": "datasets.UK_SW_20055.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "449226d47a90fd2f98288aef2b61ba98f4ae203102fdf6c3283b2ee75afbca1d",
+      "size_bytes": 830
+    },
+    {
+      "path": "data/recordings/20055/light_sw6.csv",
+      "source": "datasets.UK_SW_20055.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4d3e909463245432a270932159e1844f5112c467476aff3ed5955b66b7b450d5",
+      "size_bytes": 2793191
+    },
+    {
+      "path": "data/recordings/20055/sleep.csv",
+      "source": "datasets.UK_SW_20055.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "53188489fc34e4c3df3895cfecc7f97649c51befa25d74d60d5304eb1de06643",
+      "size_bytes": 923
+    },
+    {
+      "path": "data/recordings/20056/kss.csv",
+      "source": "datasets.UK_SW_20056.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9462c8e20754b28d0cdf310c0b3249cf4eb8e502e9934a82d1b9436ca4e35485",
+      "size_bytes": 830
+    },
+    {
+      "path": "data/recordings/20056/light_sw9.csv",
+      "source": "datasets.UK_SW_20056.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a1629731728ea9baebb0e3caf4cafff3867d2c489b4e87c8edbd1c04531f9bfa",
+      "size_bytes": 2509917
+    },
+    {
+      "path": "data/recordings/20056/sleep.csv",
+      "source": "datasets.UK_SW_20056.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "840fdec9778cc61a09ae746e8e56ab832b2a19d4c7f7046ed8e9e488049f5b2c",
+      "size_bytes": 936
+    },
+    {
+      "path": "data/recordings/20057/kss.csv",
+      "source": "datasets.UK_SW_20057.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bf5992d19d3e24a839d8d41ce23445f49d7b55fa6a6b3c29799e0c83aa69ddcb",
+      "size_bytes": 762
+    },
+    {
+      "path": "data/recordings/20057/light_sw11.csv",
+      "source": "datasets.UK_SW_20057.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d06cbb56068328c6c7418c0bd26becfe5e23bba3c2d06051e6c1b75212aeb873",
+      "size_bytes": 2734707
+    },
+    {
+      "path": "data/recordings/20057/sleep.csv",
+      "source": "datasets.UK_SW_20057.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d4be3fb7a43425e0f2395335249f2a0052a0d39452ede9735eeb3baf7e7d6631",
+      "size_bytes": 901
+    },
+    {
+      "path": "data/recordings/20058/kss.csv",
+      "source": "datasets.UK_SW_20058.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4ea2cd67e5fbad1edc1cb7e5ff5bb5abad92a5ce1e3c9dfb6f2e1023ebf03529",
+      "size_bytes": 830
+    },
+    {
+      "path": "data/recordings/20058/light_sw5.csv",
+      "source": "datasets.UK_SW_20058.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c357d3b567256d345ec527c6aca5af72bcbf6409576f21136104ab2bb851efcc",
+      "size_bytes": 2882872
+    },
+    {
+      "path": "data/recordings/20058/sleep.csv",
+      "source": "datasets.UK_SW_20058.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "97b031d4c5fe0bf86b0237479dd65557895aff3685c0a81183b7e290b07ad5f7",
+      "size_bytes": 919
+    },
+    {
+      "path": "data/recordings/20059/kss.csv",
+      "source": "datasets.UK_SW_20059.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7cff513b23fba3cc070232c9b0073acf116680148046ed3269eaa64cbc002a21",
+      "size_bytes": 762
+    },
+    {
+      "path": "data/recordings/20059/light_sw1.csv",
+      "source": "datasets.UK_SW_20059.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4d91f995d6490458713b1d03241a11f5d6ffe9735231c0aec8fd3179f33f8e4f",
+      "size_bytes": 2770282
+    },
+    {
+      "path": "data/recordings/20059/sleep.csv",
+      "source": "datasets.UK_SW_20059.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2fa1e24d8e3a1b616ddb4c06f3da8ec53fa0fc3cbe4e97d93962e2f53736a4a0",
+      "size_bytes": 891
+    },
+    {
+      "path": "data/recordings/20060/kss.csv",
+      "source": "datasets.UK_SW_20060.dataset_file[3].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ab246f2b1cba5978c51d4904ee26ed7f81db214382def3b24b887331f7806981",
+      "size_bytes": 966
+    },
+    {
+      "path": "data/recordings/20060/light_sw6.csv",
+      "source": "datasets.UK_SW_20060.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "30c1722de886463e44364306ab806e9eae6276ff1f87baa2b46624bba65c13b3",
+      "size_bytes": 3403738
+    },
+    {
+      "path": "data/recordings/20060/sleep.csv",
+      "source": "datasets.UK_SW_20060.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1c2391a80f29c46dcb58e578cef77e0ced8909140cdc0881fa03bce32117a8e5",
+      "size_bytes": 1017
+    },
+    {
+      "path": "data/screening.csv",
+      "source": "datapackage.resources.screening_source.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a779f1738ab954cc6841eea8f1c868c5a9a55b95af7db9c1a352b3f00e9cf8e6",
+      "size_bytes": 2308
+    },
+    {
+      "path": "data/study.json",
+      "source": "datapackage.resources.study.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "703f9168643fd5bbda75936a4e4c7e31ea247d63fc8e598f3cedddd826c6294e",
+      "size_bytes": 6013
+    },
+    {
+      "path": "datapackage.json",
+      "source": "datapackage",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "01cd131d6386a6467b42f9f39bb0bfedab70d344733efe0934644eff1b0c39ad",
+      "size_bytes": 8976
+    },
+    {
+      "path": "schemas/4.0.0/dataset.schema.json",
+      "source": "datapackage.resources.datasets.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "036aa9e1410af9f3fbdfff4e6563b7fa22a9d3fa0b6608856c2caf4c0fe62143",
+      "size_bytes": 55965
+    },
+    {
+      "path": "schemas/4.0.0/device.schema.json",
+      "source": "datapackage.resources.devices.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4176f45cedc0c43574c5a25e2709209b9f546d41bf182a9f5660c3f3fadd9e7c",
+      "size_bytes": 4411
+    },
+    {
+      "path": "schemas/4.0.0/device_datasheet.schema.json",
+      "source": "datapackage.resources.device_datasheets.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c764b2c2e1f088eff8c3875e44c5178b470dd6c44fa69c3a059e62899647e952",
+      "size_bytes": 13178
+    },
+    {
+      "path": "schemas/4.0.0/participant_characteristics.schema.json",
+      "source": "datapackage.resources.participant_characteristics.schema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8cb62a1adf50b538035b17e33c251a96f97a986f78327f2b5b536285b4740fb4",
+      "size_bytes": 1469
+    },
+    {
+      "path": "schemas/4.0.0/participants.schema.json",
+      "source": "datapackage.resources.participants.schema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "da98e8d3e490f37caa17e78856762364bba8a70de587acd72859659be6afb5ad",
+      "size_bytes": 1613
+    },
+    {
+      "path": "schemas/4.0.0/study.schema.json",
+      "source": "datapackage.resources.study.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "21145ad373479cb94098eeb31e39a66387bb0309d20f5f46a96c2d8449165ee2",
+      "size_bytes": 9818
+    }
+  ]
+}
