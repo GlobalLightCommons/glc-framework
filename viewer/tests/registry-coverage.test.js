@@ -39,3 +39,10 @@ const grouped = render('warningDetails', {warning_count: 3, warnings: [
 assert(grouped.includes('Empty values: 2 instances'));
 assert(grouped.includes('Columns not described in metadata: 1 instance'));
 console.log('Registry scope, warnings, historical evidence and escaping checks passed.');
+
+['pill', 'repositoryUnavailable'].forEach(name => vm.runInContext(declaration(name), context));
+assert(render('pill', 'unverified').includes('Validation result could not be verified'));
+assert.equal(render('repositoryUnavailable', {repository_status: 'unavailable'}), true);
+for (const repository_status of [undefined, 'active', 'renamed']) {
+  assert.equal(render('repositoryUnavailable', {repository_status, fetch_errors: [{error: 'HTTP 404: Not Found /attestations/sha256:example'}]}), false);
+}
