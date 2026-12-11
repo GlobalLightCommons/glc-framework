@@ -106,7 +106,7 @@ assert(
   "Imported work must be upgraded into the 4.0.0 builder workflow.",
 );
 assert(
-  html.includes('href="https://docs.globallightcommons.org/validate/"'),
+  html.includes('href="https://docs.globallightcommons.org/docs/validate/"'),
   "The builder navigation must link to the published dataset validation guide.",
 );
 

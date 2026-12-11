@@ -1,13 +1,12 @@
 [
   {
-    "schema_version": "3.0.2",
+    "schema_version": "4.0.0",
     "dataset_internal_id": "MELIDOS_IZTECH_S004",
     "dataset_participant_associated": true,
     "dataset_crossref": {
       "dataset_crossref_study_id": "MELIDOS_IZTECH_2025",
       "dataset_crossref_participant_id": "IZTECH_S004"
     },
-    "dataset_timezone": "Europe/Istanbul",
     "dataset_location": [
       38.32,
       26.63
@@ -278,7 +277,6 @@
         "dataset_file_encoding": [
           "UTF-8"
         ],
-        "dataset_file_timezone": "Europe/Istanbul",
         "dataset_file_role": "primary",
         "dataset_file_data_state": "processed",
         "dataset_file_header_row": 1,
@@ -559,7 +557,9 @@
         "dataset_file_datetime": {
           "dataset_file_datetime_source": "collection",
           "dataset_file_datetime_date": "2025-01-27 12:06:29",
-          "dataset_file_datetime_dateformat": "YYYY-MM-DD HH:mm:ss"
+          "dataset_file_datetime_dateformat": "YYYY-MM-DD HH:mm:ss",
+          "dataset_file_datetime_type": "datetime",
+          "dataset_file_datetime_timezone": "Europe/Istanbul"
         },
         "dataset_file_crossref_device_id": "IZTECH_AL04",
         "dataset_file_device_location": "eye level",
@@ -581,7 +581,6 @@
         "dataset_file_encoding": [
           "UTF-8"
         ],
-        "dataset_file_timezone": "Europe/Istanbul",
         "dataset_file_role": "primary",
         "dataset_file_data_state": "processed",
         "dataset_file_header_row": 1,
@@ -604,10 +603,12 @@
           {
             "dataset_file_variables_name": "Datetime",
             "dataset_file_variables_labels": "Date and time",
-            "dataset_file_variables_type": "string",
+            "dataset_file_variables_type": "datetime",
             "dataset_file_variables_term": {
               "variable_term": "datetime"
-            }
+            },
+            "dataset_file_variables_format": "YYYY-MM-DD HH:mm:ss",
+            "dataset_file_variables_timezone": "Europe/Istanbul"
           },
           {
             "dataset_file_variables_name": "is_past",
@@ -841,8 +842,7 @@
         },
         "dataset_file_datetime": {
           "dataset_file_datetime_source": "column",
-          "dataset_file_datetime_date": "Datetime",
-          "dataset_file_datetime_dateformat": "YYYY-MM-DD HH:mm:ss"
+          "dataset_file_datetime_date": "Datetime"
         },
         "dataset_file_crossref_device_id": "IZTECH_AL03",
         "dataset_file_device_location": "eye level",
@@ -863,7 +863,6 @@
         "dataset_file_encoding": [
           "UTF-8"
         ],
-        "dataset_file_timezone": "Europe/Istanbul",
         "dataset_file_role": "primary",
         "dataset_file_data_state": "processed",
         "dataset_file_header_row": 1,
@@ -886,10 +885,12 @@
           {
             "dataset_file_variables_name": "Datetime",
             "dataset_file_variables_labels": "Date and time",
-            "dataset_file_variables_type": "string",
+            "dataset_file_variables_type": "datetime",
             "dataset_file_variables_term": {
               "variable_term": "datetime"
-            }
+            },
+            "dataset_file_variables_format": "YYYY-MM-DD HH:mm:ss",
+            "dataset_file_variables_timezone": "Europe/Istanbul"
           },
           {
             "dataset_file_variables_name": "is_past",
@@ -1123,8 +1124,7 @@
         },
         "dataset_file_datetime": {
           "dataset_file_datetime_source": "column",
-          "dataset_file_datetime_date": "Datetime",
-          "dataset_file_datetime_dateformat": "YYYY-MM-DD HH:mm:ss"
+          "dataset_file_datetime_date": "Datetime"
         },
         "dataset_file_crossref_device_id": "IZTECH_AL04",
         "dataset_file_device_location": "eye level",
@@ -1148,7 +1148,6 @@
         "dataset_file_encoding": [
           "UTF-8"
         ],
-        "dataset_file_timezone": "Europe/Istanbul",
         "dataset_file_role": "primary",
         "dataset_file_data_state": "processed",
         "dataset_file_header_row": 1,
@@ -1162,10 +1161,12 @@
           {
             "dataset_file_variables_name": "Datetime",
             "dataset_file_variables_labels": "Date and time",
-            "dataset_file_variables_type": "string",
+            "dataset_file_variables_type": "datetime",
             "dataset_file_variables_term": {
               "variable_term": "datetime"
-            }
+            },
+            "dataset_file_variables_format": "YYYY-MM-DD HH:mm:ss",
+            "dataset_file_variables_timezone": "Europe/Istanbul"
           },
           {
             "dataset_file_variables_name": "TEMPERATURE",
@@ -1291,8 +1292,7 @@
         ],
         "dataset_file_datetime": {
           "dataset_file_datetime_source": "column",
-          "dataset_file_datetime_date": "Datetime",
-          "dataset_file_datetime_dateformat": "YYYY-MM-DD HH:mm:ss"
+          "dataset_file_datetime_date": "Datetime"
         },
         "dataset_file_crossref_device_id": "IZTECH_AL03",
         "dataset_file_device_location": "eye level",

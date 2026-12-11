@@ -132,7 +132,7 @@ establish that the device was never calibrated. Invented or impossible dates,
 
 ## Dataset model
 
-User-facing guidance is available in [Organizing datasets and file groups](https://docs.globallightcommons.org/docs/organizing-datasets/).
+User-facing guidance is available in [Step 5 of the beginner tutorial](https://docs.globallightcommons.org/docs/tutorial/#decide-what-belongs-together).
 
 For participant-associated data, the builder normally treats one dataset record as the collection of file groups associated with one participant in the relevant study period.
 

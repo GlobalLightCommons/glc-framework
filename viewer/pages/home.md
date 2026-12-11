@@ -27,7 +27,7 @@ introduces metadata and GitHub as you need them.
    [Metadata Builder](https://builder.globallightcommons.org/) to describe
    your study, participants, devices, and files, then export the package.
    Before adding dataset records, read
-   [Organizing datasets and file groups]({{ '/organizing-datasets/' | relative_url }}).
+   [Step 5 of the tutorial](https://docs.globallightcommons.org/docs/tutorial/#decide-what-belongs-together).
 3. **Validate your data package.** Follow the
    [validation guide]({{ '/validate/' | relative_url }}) to add your measurement
    files, run the checks, and correct errors.

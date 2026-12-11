@@ -8,8 +8,6 @@
     href: /profile/
   - text: Resource schemas
     href: /schemas/
-  - text: Organizing datasets and file groups
-    href: /organizing-datasets/
   - text: Example package
     href: /example-package/
 - text: Registry
@@ -19,8 +17,10 @@
   menu:
   - text: Tools overview
     href: /tools/
+  - text: Beginner tutorial
+    href: https://docs.globallightcommons.org/docs/tutorial/
   - text: Metadata builder
-    href: https://globallightcommons.github.io/glc-metadata-builder/
+    href: https://docs.globallightcommons.org/builder/
     new_window: true
   - text: Validate a dataset
     href: /validate/
