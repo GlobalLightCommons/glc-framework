@@ -14,7 +14,7 @@
   "device_schema.device_internal_id": [
     {
       "schema": "dataset_schema",
-      "field": "dataset_crossref.dataset_crossref_device_id"
+      "field": "dataset_file[].dataset_file_instrument.dataset_file_crossref_device_id"
     }
   ]
 }

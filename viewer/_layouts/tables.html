@@ -187,7 +187,7 @@ layout: default
 
   <p class="small">
     Source:
-    <a href="{{ site.github.repository_url }}/blob/main/_data/{{ table_schema_file }}.json">
+    <a href="{{ site.github.repository_url }}/blob/main/viewer/_data/{{ table_schema_file }}.json">
       <code>{{ table_schema_file }}.json</code>
     </a>
     {% assign schema_download_filename = table_schema['$id'] | split: '/' | last %}
@@ -312,7 +312,11 @@ Compute inbound references to this schema section (table_schema_id):
                   {% if fk.fields == field.name %}
                     <p class="small text-muted">
                       References:
-                      <a href="{{ site.baseurl }}/schemas/#{{ fk.reference.resource }}.{{ fk.reference.fields }}">
+                      {% assign reference_schema = fk.reference.resource %}
+                      {% if reference_schema == 'participants' %}
+                        {% assign reference_schema = 'participant_schema' %}
+                      {% endif %}
+                      <a href="{{ site.baseurl }}/schemas/#{{ reference_schema }}.{{ fk.reference.fields }}">
                         <code>{{ fk.reference.resource }}</code>.<code>{{ fk.reference.fields }}</code>
                       </a>
                     </p>

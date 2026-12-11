@@ -1,5 +1,7 @@
 /*-- scss:defaults --*/
 // Match viewer/assets/css/glc.css; shared CSS is included after Bootstrap.
+// Match the 16px Bootstrap baseline used by the shared site navigation.
+$font-size-root: 16px;
 $primary: #0891b2;
 $link-color: #0891b2;
 $link-hover-color: #f97316;
