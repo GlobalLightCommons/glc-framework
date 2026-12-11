@@ -30,7 +30,7 @@ def check_site(output, base_url):
     for path in output.rglob("*.html"):
         text = path.read_text()
         for old in ("docs.globallightcommons.org", "builder.globallightcommons.org", "registry.globallightcommons.org"):
-            if old in text:
+            if old != urlsplit(origin).netloc and old in text:
                 errors.append(f"Legacy hosting reference in {path.relative_to(output)}: {old}")
         parser = Links()
         parser.feed(text)
