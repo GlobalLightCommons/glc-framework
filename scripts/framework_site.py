@@ -1,4 +1,4 @@
-"""Assemble one Pages site without changing the legacy hosting builds."""
+"""Assemble the canonical GLC documentation and tools site."""
 import argparse
 import base64
 import html
@@ -26,8 +26,13 @@ def site_address(base_url):
 
 
 def local_links(text, base_path):
+    # Match complete origins once, so canonical /docs/ URLs are never rewritten
+    # twice (for example into /docs/docs/ after the custom-domain cutover).
     replacements = {
-        "https://globallightcommons.github.io/glc-framework/registry/": base_path + "/registry/",
+        "https://globallightcommons.github.io/glc-framework/": base_path + "/",
+        "https://docs.globallightcommons.org/docs/": base_path + "/docs/",
+        "https://docs.globallightcommons.org/builder/": base_path + "/builder/",
+        "https://docs.globallightcommons.org/viewer/": base_path + "/viewer/",
         "https://docs.globallightcommons.org/registry/": base_path + "/registry/",
         "https://docs.globallightcommons.org/assets/": base_path + "/assets/",
         "https://docs.globallightcommons.org/example/": base_path + "/example/",
@@ -36,9 +41,8 @@ def local_links(text, base_path):
         "https://globallightcommons.github.io/glc-metadata-builder/": base_path + "/builder/",
         "https://registry.globallightcommons.org/": base_path + "/registry/",
     }
-    for old, new in replacements.items():
-        text = text.replace(old, new)
-    return text
+    pattern = "|".join(re.escape(old) for old in replacements)
+    return re.sub(pattern, lambda match: replacements[match[0]], text)
 
 
 def documentation_links(text):
@@ -71,22 +75,10 @@ def prepare(source, staging, base_url):
     config = yaml.safe_load(config_path.read_text())
     config.update(url=origin, baseurl=base_path)
     config_path.write_text(yaml.safe_dump(config, sort_keys=False))
-    (staging / "pages/framework-home.html").write_text("""---
-layout: default
-title: GLC Framework
-permalink: /
-description: Tools and documentation for Global Light Commons data packages
----
-<p class="tools-intro">Create, explore, and discover standardized light-exposure data packages.</p>
-<p>New to GLC? <a href="{{ '/docs/tutorial/' | relative_url }}">Follow the beginner tutorial</a> to learn why metadata matter and prepare, describe, validate, and share your first package.</p>
-<p><a class="glc-action-link" href="{{ '/docs/validate/' | relative_url }}">Validate your data package</a></p>
-<div class="tools-grid">
-  <article class="tool-card"><h2>Documentation</h2><p>Understand the GLC standard, resource schemas, and validation workflow.</p><a class="tool-card-link" href="{{ '/docs/' | relative_url }}">Read the documentation →</a></article>
-  <article class="tool-card"><h2>Dataset viewer</h2><p>Explore a populated example package and its linked metadata and measurements.</p><a class="tool-card-link" href="{{ '/viewer/' | relative_url }}">Explore the example →</a></article>
-  <article class="tool-card"><h2>Metadata builder</h2><p>Create a GLC metadata package through an interactive form.</p><a class="tool-card-link" href="{{ '/builder/' | relative_url }}">Open the builder →</a></article>
-  <article class="tool-card"><h2>Dataset registry</h2><p>Find datasets and inspect their signed validation results.</p><a class="tool-card-link" href="{{ '/registry/' | relative_url }}">Browse the registry →</a></article>
-</div>
-""")
+    # Serve the overview at both addresses to preserve links to /docs/ and
+    # fragments on the historical documentation homepage.
+    (staging / "pages/framework-home.md").write_text(
+        home.read_text().replace("permalink: /docs/\n", "permalink: /\n", 1))
     (staging / "pages/framework-viewer.md").write_text("""---
 layout: default
 title: Dataset viewer
@@ -172,7 +164,8 @@ def assemble(builder, registry, output, base_url, quarto="quarto"):
     shutil.copyfile(registry, registry_destination)
     # Support old documentation paths and old-host redirects with preserved paths.
     aliases = {route + "/": "/docs/" + route + "/" for route in DOC_ROUTES}
-    aliases.update({"docs/registry/": "/registry/", "docs/viewer/": "/viewer/"})
+    aliases.update({"docs/registry/": "/registry/", "docs/viewer/": "/viewer/",
+                    "tutorial/": "/docs/tutorial/"})
     for old, new in aliases.items():
         path = output / old / "index.html"
         path.parent.mkdir(parents=True, exist_ok=True)

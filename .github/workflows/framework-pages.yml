@@ -70,6 +70,15 @@ jobs:
         run: |
           python scripts/framework_site.py assemble --base-url "$FRAMEWORK_BASE_URL" --registry .framework-registry/registry.json
           python scripts/check_framework_site.py framework_out --base-url "$FRAMEWORK_BASE_URL"
+      - name: Check canonical custom-domain layout
+        if: github.event_name == 'pull_request'
+        env:
+          JEKYLL_ENV: production
+        run: |
+          python scripts/framework_site.py prepare --staging .domain-source --base-url https://docs.globallightcommons.org
+          (cd viewer && bundle exec ruby -r ./_plugins/sass_number_equality -S jekyll build --source "$GITHUB_WORKSPACE/.domain-source" --destination "$GITHUB_WORKSPACE/domain_out")
+          python scripts/framework_site.py assemble --output domain_out --base-url https://docs.globallightcommons.org --registry .framework-registry/registry.json
+          python scripts/check_framework_site.py domain_out --base-url https://docs.globallightcommons.org
       - uses: actions/upload-pages-artifact@v3
         with:
           path: framework_out
