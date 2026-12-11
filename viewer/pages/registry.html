@@ -30,7 +30,7 @@ permalink: /registry/
   <ul>
     <li><strong>Pass:</strong> the verified report records a passing validation for the displayed commit and schema version. Warnings may still need review.</li>
     <li><strong>Fail:</strong> the verified report records validation errors that need correction.</li>
-    <li><strong>Unverified:</strong> the registry could not verify the required validation evidence. This is not a finding that the measurements or package failed validation.</li>
+    <li><strong>Validation result could not be verified:</strong> the registry could not verify the required validation evidence. This is not a finding that the measurements or package failed validation.</li>
     <li><strong>Unknown:</strong> no result is available for that row; for example, a latest passing report may not exist.</li>
     <li><strong>Repository unavailable:</strong> the registry could not access the repository.</li>
   </ul>
@@ -186,7 +186,8 @@ permalink: /registry/
       : s === "repository unavailable" ? "unavailable"
       : s === "unverified" ? "unverified"
       : "unknown";
-    return `<span class="pill ${cls}">${s}</span>`;
+    const label = s === "unverified" ? "Validation result could not be verified" : s;
+    return `<span class="pill ${cls}">${label}</span>`;
   }
 
   function escapeText(value) {
@@ -279,11 +280,9 @@ permalink: /registry/
     if (dataset.repository_status) {
       return dataset.repository_status === "unavailable";
     }
-    const errors = dataset.fetch_errors || [];
-    return errors.some(entry => {
-      const message = typeof entry === "string" ? entry : entry && entry.error;
-      return /(?:\b404\b|not found)/i.test(message || "");
-    });
+    // Artifact and attestation endpoints can return 404 for an accessible repository.
+    // Only the explicit repository lookup status establishes unavailability.
+    return false;
   }
 
   function validationNeedsRerun(dataset) {
