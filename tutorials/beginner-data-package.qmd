@@ -657,9 +657,6 @@ recordings remain separate files.
 | A sensor file contains light and activity columns | One group may have both sensor modalities |
 | A questionnaire accompanies a light recording | A separate questionnaire group in the same participant context |
 
-Further examples are available in the
-[dataset organization guide](https://docs.globallightcommons.org/organizing-datasets/).
-
 ### Create the first record
 
 1. Select **Datasets** in the navigation menu. In the first record, enter a
@@ -1404,8 +1401,7 @@ no private participant information. [Report a GLC issue](https://github.com/Glob
 
 For questions you prefer to send privately, use the
 [GLC contact page](https://globallightcommons.org/contact/).
-The [validation guide](https://docs.globallightcommons.org/validate/),
-[dataset organization guide](https://docs.globallightcommons.org/organizing-datasets/), and
+The [validation guide](https://docs.globallightcommons.org/docs/validate/) and
 [schema reference](https://docs.globallightcommons.org/schemas/) provide further technical detail.
 
 <script>

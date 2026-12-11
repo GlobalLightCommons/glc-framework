@@ -85,7 +85,7 @@ title: Dataset viewer
 permalink: /viewer/
 ---
 
-Explore the metadata and measurements in a compact, populated GLC 3.0.2 example
+Explore the metadata and measurements in a compact, populated GLC 4.0.0 example
 derived from MeLiDos IZTECH. Select a resource below to inspect its contents.
 
 See the [example package documentation]({{ '/docs/example-package/' | relative_url }})
