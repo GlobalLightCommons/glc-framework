@@ -1,0 +1,12 @@
+{
+  "version": "0.8.1",
+  "commit": "0a32895a7ea4f86d31baaa7825d4db61c1ec0e1a",
+  "image": "ghcr.io/globallightcommons/glc-validator@sha256:1a7ae624d198c3e61623c527169ad9b9982f01bf75cd2f3b19af7e409603f1b4",
+  "publication_run": "https://github.com/GlobalLightCommons/glc-framework/actions/runs/50166293230",
+  "verification_run": "https://github.com/GlobalLightCommons/glc-framework/actions/runs/50166910218",
+  "released_image_verification_run": "https://github.com/GlobalLightCommons/glc-framework/actions/runs/50166915829",
+  "verified_platforms": [
+    "linux/amd64",
+    "linux/arm64"
+  ]
+}

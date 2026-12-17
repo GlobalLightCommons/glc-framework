@@ -110,7 +110,7 @@ Registry automation should verify the attested `validation-report` artifact for 
 The workflow uses:
 
 ```text
-ghcr.io/globallightcommons/glc-validator:0.8.0
+ghcr.io/globallightcommons/glc-validator:0.8.1
 ```
 
 For local validation without GitHub Actions, run the same container from the repository that contains `datapackage.json`:
@@ -119,7 +119,7 @@ For local validation without GitHub Actions, run the same container from the rep
 docker run --rm \
   -v "$PWD":/data \
   -w /data \
-  ghcr.io/globallightcommons/glc-validator:0.8.0 \
+  ghcr.io/globallightcommons/glc-validator:0.8.1 \
   datapackage.json
 ```
 
@@ -210,9 +210,9 @@ only `coverage.recordings: pass` establishes successful recording checks.
 Declared sampling intervals, usable duration and summary statistics are not
 recalculated or compared with recording contents.
 
-Use `GlobalLightCommons/glc-framework/.github/workflows/validate.yml@validator-v0.8.0`
-for the reusable workflow with participant age-range support. The workflow pins
-the published validator 0.8.0 image by its immutable digest.
+Use `GlobalLightCommons/glc-framework/.github/workflows/validate.yml@validator-v0.8.1`
+for decimal-comma support in numeric recording values. The workflow pins
+the [verified validator 0.8.1 image](docs/validator-0.8.1-release.json) by digest.
 
 ## Configuration
 

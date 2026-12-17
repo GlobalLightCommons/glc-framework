@@ -1164,7 +1164,7 @@ of your package.
 
 ### Add the supplied workflow
 
-1. Open the [GLC workflow template](https://github.com/GlobalLightCommons/glc-framework/blob/validator-v0.8.0/validator/templates/github-actions/validate-glc-dataset.yml)
+1. Open the [GLC workflow template](https://github.com/GlobalLightCommons/glc-framework/blob/validator-v0.8.1/validator/templates/github-actions/validate-glc-dataset.yml)
    in another tab. Select **Copy raw file** above the code to copy the workflow
    text to your clipboard.
 2. Return to your package repository. Select **Add file → Create new file**.
