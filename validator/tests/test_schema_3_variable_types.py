@@ -124,6 +124,26 @@ class Schema3VariableTypeTests(unittest.TestCase):
         self.assertEqual(len(integer_errors), 1)
         self.assertEqual(len(boolean_errors), 1)
 
+    def test_decimal_commas_in_numeric_recordings(self):
+        values = ["24,49", "-0,25", "  +1,234  ", "2,5e-3", "24.49", "0"]
+        rows = [{"value": value} for value in values]
+        self.assertEqual(self.content_errors(rows, self.variable("numeric")), ([], []))
+        self.assertEqual([row["value"] for row in rows], values)
+
+    def test_rejects_malformed_and_nonfinite_decimals(self):
+        for value in ("1,2,3", "1.234,56", "1,234.56", "1,", ",", "1, 2", "1,2e999", "NaN", "inf"):
+            with self.subTest(value=value):
+                errors, _ = self.content_errors([{"value": value}], self.variable("numeric"))
+                self.assertEqual(len(errors), 1)
+                self.assertIn(value, errors[0]["message"])
+
+    def test_decimal_comma_handling_is_specific_to_numeric_values(self):
+        rows = [{"value": "1,0"}]
+        errors, _ = self.content_errors(rows, self.variable("integer"))
+        self.assertEqual(len(errors), 1)
+        factor = self.variable("factor", [{"value": "1,0", "label": "literal"}])
+        self.assertEqual(self.content_errors(rows, factor), ([], []))
+
     def test_warns_for_empty_values_without_type_error(self):
         errors, warnings = self.content_errors(
             [{"value": "1"}, {"value": ""}, {"value": "   "}], self.variable("numeric")

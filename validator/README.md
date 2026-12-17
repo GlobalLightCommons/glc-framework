@@ -142,6 +142,18 @@ For 3.1.0, 3.2.0 and 4.0.0, an explicitly declared additional tabular or JSON en
 must supply its applicable schema; omission is a metadata error. Unlisted
 repository files are not package resources and are not scanned for validation.
 
+## Decimal separators in recordings
+
+Recording columns declared as `numeric` accept decimal points and decimal
+commas, including scientific notation (e.g. `24.49`, `24,49`, or `2,5e-3`).
+The validator checks each cell without changing the recording. A single comma
+between digits is a decimal separator, so `1,234` means `1.234`. Omit thousands
+separators. Values such as `1,234.56` and `1.234,56` fail validation.
+
+In comma-delimited CSV files, quote values containing commas (e.g. `"24,49"`)
+to keep each value in one field. Semicolon- and tab-delimited files can use
+decimal commas directly.
+
 ## Participant ages (schema 3.2.0; validator 0.7.1)
 
 Validator 0.7.1 accepts `participant_age` in schema 3.2.0 as an integer age (`35`),
