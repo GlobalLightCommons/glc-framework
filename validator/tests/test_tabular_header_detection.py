@@ -46,6 +46,19 @@ class TabularHeaderDetectionTests(unittest.TestCase):
         self.assertEqual(headers, ["timestamp", "illuminance"])
         self.assertEqual(len(rows), 1)
 
+    def test_decimal_commas_do_not_override_the_header_delimiter(self):
+        for delimiter in (";", "\t", ","):
+            with self.subTest(delimiter=delimiter):
+                header = delimiter.join(["light", "temperature"])
+                row = '"1,25","24,49"' if delimiter == "," else delimiter.join(["1,25", "24,49"])
+                path = self.make_file(f"Device export\n{header}\n{row}\n{row}\n")
+                headers, rows, error = read_tabular_file(
+                    path, "txt", "utf-8", declared_headers=["light", "temperature"]
+                )
+                self.assertIsNone(error)
+                self.assertEqual(headers, ["light", "temperature"])
+                self.assertEqual(rows, [{"light": "1,25", "temperature": "24,49"}] * 2)
+
     def test_out_of_range_header_row_is_reported(self):
         path = self.make_file("timestamp,illuminance\n2026-07-16 08:00:00,10.5\n")
 

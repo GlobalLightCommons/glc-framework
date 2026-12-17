@@ -977,8 +977,24 @@ def detect_delimiter(header_line: str):
     return best if counts[best] > 0 else ","
 
 
-def detect_delimiter_from_lines(lines):
+def detect_delimiter_from_lines(lines, declared_headers=None):
     candidates = [",", ";", "\t", "|"]
+    # Decimal commas can outnumber field separators. Prefer a delimiter that
+    # recovers at least two declared column names on the same header row.
+    declared = set(declared_headers or [])
+    if len(declared) >= 2:
+        best_delimiter, best_matches = None, 1
+        for delimiter in candidates:
+            try:
+                for row in csv.reader(lines, delimiter=delimiter):
+                    matches = len(declared.intersection(cell.strip() for cell in row))
+                    if matches > best_matches:
+                        best_delimiter, best_matches = delimiter, matches
+            except csv.Error:
+                continue
+        if best_delimiter is not None:
+            return best_delimiter
+
     totals = {c: 0 for c in candidates}
     for line in lines:
         if not isinstance(line, str):
@@ -1083,7 +1099,7 @@ def read_tabular_file(
             elif isinstance(header_row_hint, int) and 1 <= header_row_hint <= len(raw_text_lines):
                 delim = detect_delimiter(raw_text_lines[header_row_hint - 1])
             else:
-                delim = detect_delimiter_from_lines(raw_text_lines[:60])
+                delim = detect_delimiter_from_lines(raw_text_lines[:60], declared_headers)
             raw_rows = list(csv.reader(raw_text_lines, delimiter=delim))
 
             if not raw_rows:
@@ -1432,6 +1448,11 @@ def value_matches_declared_type(value, variable_type, factor_values=None):
     if variable_type == "boolean":
         return text.lower() in {"true", "false", "0", "1"}
     if variable_type == "numeric":
+        # Normalize only a complete decimal-comma number in an already parsed cell.
+        if "," in text:
+            if not re.fullmatch(r"[+-]?\d+,\d+(?:[eE][+-]?\d+)?", text):
+                return False
+            text = text.replace(",", ".")
         try:
             return math.isfinite(float(text))
         except (TypeError, ValueError):
