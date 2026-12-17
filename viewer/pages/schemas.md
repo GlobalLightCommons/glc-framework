@@ -22,7 +22,7 @@ meaning age 65 or older). Finite ages/endpoints must be integers from 0 to 120,
 with the lower endpoint no greater than the upper endpoint. Use lowercase `inf`
 only as the upper endpoint. Preserve age bands without estimating midpoints.
 Use validator 0.8.0 or later for packages containing age ranges.
-[Get the 0.8.0 validation workflow]({{ '/validate/#workflow' | relative_url }}).
+[Get the 0.8.1 validation workflow]({{ '/validate/#workflow' | relative_url }}).
 
 <a class="glc-download-button" href="{{ '/assets/downloads/glc-schemas-4.0.0.zip' | relative_url }}" download>
   Download the GLC 4.0.0 schema bundle (.zip)
