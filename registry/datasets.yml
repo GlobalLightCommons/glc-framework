@@ -44,3 +44,8 @@ datasets:
     name: Spectrawear UoM - Manchester, UK
     repo: altugdidikoglu/UK_Wearable_Light_Dataset
     branch: glc-package
+-   id: ADOLESCENT_SLEEP_LIGHT_BRAZIL
+    name: Adolescent sleep and light exposure study, São Paulo, Brazil
+    repo: luisa-lopess/glc
+    branch: main
+    
