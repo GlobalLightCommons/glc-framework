@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "repo": "luisa-lopess/glc",
+  "commit_sha": "108aaed2a3902bc6f2addcb82a291d1e80796108",
+  "generated_at_utc": "2026-12-20T00:40:26.789367+00:00",
+  "datapackage": "datapackage.json",
+  "files": [
+    {
+      "path": "data/datasets.json",
+      "source": "datapackage.resources.datasets.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0af43a8509e9d3266cefa543437f38e03130c51841ec53778428adec436239d7",
+      "size_bytes": 71792
+    },
+    {
+      "path": "data/device_datasheet.json",
+      "source": "datapackage.resources.device_datasheets.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "593866c7cd5beeee7887272676c2a1f4e49dceba69a0bbce8eee5cd53f59503f",
+      "size_bytes": 10708
+    },
+    {
+      "path": "data/devices.json",
+      "source": "datapackage.resources.devices.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a9e845a4cd43fe88b93ff0b3923f5223bec8c21d906bca2767971a1cd935be55",
+      "size_bytes": 23599
+    },
+    {
+      "path": "data/participants.csv",
+      "source": "datapackage.resources.participants.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f009eaff83a3a689422e482103a24180d0186b18c6c4606fc4f8769ca37331fb",
+      "size_bytes": 1858
+    },
+    {
+      "path": "data/recordings/P001_DC1/P001_DC1_clean.txt",
+      "source": "datasets.P001_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "13736fc7c18b951900153ed53557a9184105b3f47b9b4ba07663020c5222fae6",
+      "size_bytes": 1251285
+    },
+    {
+      "path": "data/recordings/P001_DC1/P001_DC1_raw.txt",
+      "source": "datasets.P001_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "28a67a9a702fe5fb8cc171cc85b6ce3910229038a9b3cf35fd5b3ebcfb663af9",
+      "size_bytes": 1251285
+    },
+    {
+      "path": "data/recordings/P001_DC2/P001_DC2_clean.txt",
+      "source": "datasets.P001_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ada5fe5b248982c2ff971bfd34d022fe0bfdb60b48e170733a25065f52b16c61",
+      "size_bytes": 1683815
+    },
+    {
+      "path": "data/recordings/P001_DC2/P001_DC2_raw.txt",
+      "source": "datasets.P001_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7fc5f7d19645c3cc5e73a45b077daf1ca1355cd6ac8db18aac5adbd29f722b20",
+      "size_bytes": 1683815
+    },
+    {
+      "path": "data/recordings/P001_DC3/P001_DC3_clean.txt",
+      "source": "datasets.P001_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "517afe8f0d8fd88e67e0015f0b9eba4a3feca65537a816e7c78cca6ec25b8044",
+      "size_bytes": 1817085
+    },
+    {
+      "path": "data/recordings/P001_DC3/P001_DC3_raw.txt",
+      "source": "datasets.P001_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1a9a9eb901d8f89b68f5ec430bf7d85e72657e7a866538dd839baad485cbdc3c",
+      "size_bytes": 1921549
+    },
+    {
+      "path": "data/study.json",
+      "source": "datapackage.resources.study.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8b3f09a4ba9f392c887aec7dd64e665a98e3d990b896837591c38deeb2454583",
+      "size_bytes": 4149
+    },
+    {
+      "path": "datapackage.json",
+      "source": "datapackage",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9c4e68b2b326d3f0f59b52641eab98aba07e439b115a047ac4c31a84c67be499",
+      "size_bytes": 1275
+    },
+    {
+      "path": "schemas/4.0.0/dataset.schema.json",
+      "source": "datapackage.resources.datasets.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "036aa9e1410af9f3fbdfff4e6563b7fa22a9d3fa0b6608856c2caf4c0fe62143",
+      "size_bytes": 55965
+    },
+    {
+      "path": "schemas/4.0.0/device.schema.json",
+      "source": "datapackage.resources.devices.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4176f45cedc0c43574c5a25e2709209b9f546d41bf182a9f5660c3f3fadd9e7c",
+      "size_bytes": 4411
+    },
+    {
+      "path": "schemas/4.0.0/device_datasheet.schema.json",
+      "source": "datapackage.resources.device_datasheets.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c764b2c2e1f088eff8c3875e44c5178b470dd6c44fa69c3a059e62899647e952",
+      "size_bytes": 13178
+    },
+    {
+      "path": "schemas/4.0.0/participants.schema.json",
+      "source": "datapackage.resources.participants.schema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "da98e8d3e490f37caa17e78856762364bba8a70de587acd72859659be6afb5ad",
+      "size_bytes": 1613
+    },
+    {
+      "path": "schemas/4.0.0/study.schema.json",
+      "source": "datapackage.resources.study.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "21145ad373479cb94098eeb31e39a66387bb0309d20f5f46a96c2d8449165ee2",
+      "size_bytes": 9818
+    }
+  ]
+}
