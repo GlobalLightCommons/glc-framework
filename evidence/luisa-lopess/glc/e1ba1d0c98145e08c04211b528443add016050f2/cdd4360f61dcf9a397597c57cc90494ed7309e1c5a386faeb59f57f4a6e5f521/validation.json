@@ -1,0 +1,473 @@
+{
+  "status": "pass",
+  "repo": "luisa-lopess/glc",
+  "commit_sha": "e1ba1d0c98145e08c04211b528443add016050f2",
+  "validator_version": "0.8.1",
+  "validator_image": "ghcr.io/globallightcommons/glc-validator@sha256:1a7ae624d198c3e61623c527169ad9b9982f01bf75cd2f3b19af7e409603f1b4",
+  "timestamp_utc": "2026-12-20T19:04:24.322993+00:00",
+  "datapackage": "datapackage.json",
+  "core_schema_source": "container",
+  "profile_source": "container",
+  "warnings": [
+    {
+      "message": "Device AT1_2990 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        0,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2994 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        1,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2998 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        2,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3003 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        3,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3041 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        4,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3042 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        5,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3054 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        6,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3055 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        7,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3056 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        8,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3067 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        9,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3070 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        10,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3071 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        11,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2580 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        12,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2594 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        13,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2627 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        14,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2633 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        15,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2655 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        16,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2673 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        17,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2727 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        18,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2753 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        19,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2694 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        20,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2725 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        21,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2576 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        22,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2578 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        23,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2585 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        24,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2588 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        25,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2593 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        26,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2617 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        27,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2620 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        28,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2637 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        29,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2689 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        30,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT200774 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        31,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT200778 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        32,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT201456 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        33,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT201457 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        34,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT201462 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        35,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT201466 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        36,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT201468 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        37,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT201475 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        38,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT201480 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        39,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT201482 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        40,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT201485 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        41,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT201487 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        42,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT201490 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        43,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT201498 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        44,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT201499 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        45,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_AT201500 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        46,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "[participants] 122 declared participant IDs are not referenced by any dataset: 'P002', 'P003', 'P004', 'P005', 'P006', 'P007', 'P008', 'P009', 'P010', 'P011', 'P012', 'P013', 'P014', 'P015', 'P016', 'P017', 'P018', 'P019', 'P020', 'P021', 'P022', 'P023', 'P024', 'P025', 'P026', 'P027', 'P028', 'P029', 'P030', 'P031', 'P032', 'P033', 'P034', 'P035', 'P036', 'P037', 'P038', 'P039', 'P040', 'P041', 'P042', 'P043', 'P044', 'P045', 'P046', 'P047', 'P048', 'P049', 'P050', 'P051', 'P052', 'P053', 'P054', 'P055', 'P056', 'P057', 'P058', 'P059', 'P060', 'P061', 'P062', 'P063', 'P064', 'P065', 'P066', 'P067', 'P068', 'P069', 'P070', 'P071', 'P072', 'P073', 'P074', 'P075', 'P076', 'P077', 'P078', 'P079', 'P080', 'P081', 'P082', 'P083', 'P084', 'P085', 'P086', 'P087', 'P088', 'P089', 'P090', 'P091', 'P092', 'P093', 'P094', 'P095', 'P096', 'P097', 'P098', 'P099', 'P100', 'P101', 'P102', 'P103', 'P104', 'P105', 'P106', 'P107', 'P108', 'P109', 'P110', 'P111', 'P112', 'P113', 'P114', 'P115', 'P116', 'P117', 'P118', 'P119', 'P120', 'P121', 'P122', 'P123'",
+      "path": [
+        "participant_internal_id"
+      ],
+      "type": "unreferenced_participants"
+    }
+  ],
+  "errors": [],
+  "schema_version": "4.0.0",
+  "error_count": 0,
+  "warning_count": 48,
+  "warning_groups": [
+    {
+      "type": "uncalibrated_devices",
+      "label": "Uncalibrated devices",
+      "count": 47
+    },
+    {
+      "type": "unreferenced_participants",
+      "label": "Participants without linked datasets",
+      "count": 1
+    }
+  ],
+  "validation_scope": "metadata_and_data",
+  "coverage": {
+    "metadata": "pass",
+    "recordings": "pass",
+    "declared_file_count": 6,
+    "present_file_count": 6,
+    "dataset_count": 3,
+    "datasets_with_files": 3,
+    "datasets_without_files": 0,
+    "files": [
+      {
+        "dataset_id": "P001_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P001_DC1/P001_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P001_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P001_DC1/P001_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P001_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P001_DC2/P001_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P001_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P001_DC2/P001_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P001_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P001_DC3/P001_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P001_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P001_DC3/P001_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      }
+    ]
+  },
+  "validation_limits": "Validation checks GLC metadata requirements and, where assessed, recording structure and declared value formats. It does not independently verify scientific accuracy, recalculate summary statistics, confirm preprocessing or calibration, verify usable recording duration or contiguity, or compare declared sampling intervals with observed timestamps.",
+  "file_manifest": {
+    "path": "/data/validation_out/validated-files-manifest.json",
+    "file_count": 17,
+    "missing_count": 0,
+    "hashed_count": 17
+  }
+}
