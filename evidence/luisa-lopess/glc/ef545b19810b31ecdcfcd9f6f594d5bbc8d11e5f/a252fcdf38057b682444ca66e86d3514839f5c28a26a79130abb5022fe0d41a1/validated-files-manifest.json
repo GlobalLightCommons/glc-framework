@@ -1,0 +1,5031 @@
+{
+  "schema_version": "1.0",
+  "repo": "luisa-lopess/glc",
+  "commit_sha": "ef545b19810b31ecdcfcd9f6f594d5bbc8d11e5f",
+  "generated_at_utc": "2026-12-20T20:14:39.576043+00:00",
+  "datapackage": "datapackage.json",
+  "files": [
+    {
+      "path": "data/datasets.json",
+      "source": "datapackage.resources.datasets.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c17ce1e9190c123ac0faf59ae5e8523c2e1cc0196432237e0a27be849858640b",
+      "size_bytes": 6539920
+    },
+    {
+      "path": "data/device_datasheet.json",
+      "source": "datapackage.resources.device_datasheets.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "593866c7cd5beeee7887272676c2a1f4e49dceba69a0bbce8eee5cd53f59503f",
+      "size_bytes": 10708
+    },
+    {
+      "path": "data/devices.json",
+      "source": "datapackage.resources.devices.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2e758007cc3961ba5e50c993c24b17cfca70e2af0530fe9f22b14268e211d56e",
+      "size_bytes": 37428
+    },
+    {
+      "path": "data/participants.csv",
+      "source": "datapackage.resources.participants.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "85226640942736ede0df157f9425f0deb19e8ed743f4204600c23ab361e48d97",
+      "size_bytes": 1965
+    },
+    {
+      "path": "data/recordings/P001_DC1/P001_DC1_clean.txt",
+      "source": "datasets.P001_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "13736fc7c18b951900153ed53557a9184105b3f47b9b4ba07663020c5222fae6",
+      "size_bytes": 1251285
+    },
+    {
+      "path": "data/recordings/P001_DC1/P001_DC1_raw.txt",
+      "source": "datasets.P001_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "28a67a9a702fe5fb8cc171cc85b6ce3910229038a9b3cf35fd5b3ebcfb663af9",
+      "size_bytes": 1251285
+    },
+    {
+      "path": "data/recordings/P001_DC2/P001_DC2_clean.txt",
+      "source": "datasets.P001_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ada5fe5b248982c2ff971bfd34d022fe0bfdb60b48e170733a25065f52b16c61",
+      "size_bytes": 1683815
+    },
+    {
+      "path": "data/recordings/P001_DC2/P001_DC2_raw.txt",
+      "source": "datasets.P001_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7fc5f7d19645c3cc5e73a45b077daf1ca1355cd6ac8db18aac5adbd29f722b20",
+      "size_bytes": 1683815
+    },
+    {
+      "path": "data/recordings/P001_DC3/P001_DC3_clean.txt",
+      "source": "datasets.P001_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "517afe8f0d8fd88e67e0015f0b9eba4a3feca65537a816e7c78cca6ec25b8044",
+      "size_bytes": 1817085
+    },
+    {
+      "path": "data/recordings/P001_DC3/P001_DC3_raw.txt",
+      "source": "datasets.P001_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1a9a9eb901d8f89b68f5ec430bf7d85e72657e7a866538dd839baad485cbdc3c",
+      "size_bytes": 1921549
+    },
+    {
+      "path": "data/recordings/P002_DC1/P002_DC1_raw.txt",
+      "source": "datasets.P002_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b1a326ccccc9016860c4d675617e0c21ba7ca13b89a39a44343b9e2077797820",
+      "size_bytes": 761496
+    },
+    {
+      "path": "data/recordings/P002_DC2/P002_DC2_clean.txt",
+      "source": "datasets.P002_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ffeb84ca6c156588d9bcbe98109da363e85f32d0a27f007e872bea1ef32245d4",
+      "size_bytes": 1646543
+    },
+    {
+      "path": "data/recordings/P002_DC2/P002_DC2_raw.txt",
+      "source": "datasets.P002_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "61a79be6373fce4f81da13427862c1db990444b3142301ffdabb7ce6b8cd4640",
+      "size_bytes": 1646543
+    },
+    {
+      "path": "data/recordings/P002_DC3/P002_DC3_clean.txt",
+      "source": "datasets.P002_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9461c48e3556da44c14b7b9da9ea3e2534c07e7a171be4a21550fb902ebcc7d6",
+      "size_bytes": 1852846
+    },
+    {
+      "path": "data/recordings/P002_DC3/P002_DC3_raw.txt",
+      "source": "datasets.P002_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4c5d38263d00d5a92fe46a573fff5875161b827208294c39479e3bc232f6cda9",
+      "size_bytes": 2607838
+    },
+    {
+      "path": "data/recordings/P003_DC1/P003_DC1_clean.txt",
+      "source": "datasets.P003_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1614f688ae6de6e2bdb38fbc48f82fd48ed1a5965d5ac770aa3fd5eed649d6ce",
+      "size_bytes": 1575461
+    },
+    {
+      "path": "data/recordings/P003_DC1/P003_DC1_raw.txt",
+      "source": "datasets.P003_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "953c957248ea1306277de6ed64bbe8d9ae46007a11b08c58b4bee0207e794c6a",
+      "size_bytes": 1575461
+    },
+    {
+      "path": "data/recordings/P003_DC2/P003_DC2_clean.txt",
+      "source": "datasets.P003_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "991d475109bad68e2f7293e5d311934c34f4968df882eec3b889fadf5825d72e",
+      "size_bytes": 1706805
+    },
+    {
+      "path": "data/recordings/P003_DC2/P003_DC2_raw.txt",
+      "source": "datasets.P003_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "90aaeaeb4d63871cd2844cefeb75bd4363a05f9efa8b2cb7c5a49bfd3fb91b08",
+      "size_bytes": 1706805
+    },
+    {
+      "path": "data/recordings/P003_DC3/P003_DC3_clean.txt",
+      "source": "datasets.P003_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "711cc9e144224653172412670372338e3d347f482c0aa5c12f432d36fb349fa3",
+      "size_bytes": 1875901
+    },
+    {
+      "path": "data/recordings/P003_DC3/P003_DC3_raw.txt",
+      "source": "datasets.P003_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8dc23a08c92c1aedbe7de88eb38a2f66e58fa1804a9a1f51e53870cca9544b98",
+      "size_bytes": 1982129
+    },
+    {
+      "path": "data/recordings/P004_DC1/P004_DC1_clean.txt",
+      "source": "datasets.P004_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ab4647e0d6c6c377aab27fcd048737246271f4adc7a356f978410cd7c0f8404a",
+      "size_bytes": 1253435
+    },
+    {
+      "path": "data/recordings/P004_DC1/P004_DC1_raw.txt",
+      "source": "datasets.P004_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "486118bddb27f1653847247dee6efebfc4b0d0d84de674f5fe24e8483c608354",
+      "size_bytes": 1253435
+    },
+    {
+      "path": "data/recordings/P004_DC2/P004_DC2_clean.txt",
+      "source": "datasets.P004_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b83b3f3adaabf425b518b179a51cdbb448775820e73a194a647847ac163a5b99",
+      "size_bytes": 1710272
+    },
+    {
+      "path": "data/recordings/P004_DC2/P004_DC2_raw.txt",
+      "source": "datasets.P004_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b172366987552cbf039d3300a4f93519189e97fcf25ca080b20a5965a5de9977",
+      "size_bytes": 1710272
+    },
+    {
+      "path": "data/recordings/P004_DC3/P004_DC3_clean.txt",
+      "source": "datasets.P004_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6313aef9ded4b043f4b3bcb839b21b5f53eb0ecb7a92c7ed9d1d2c0d1870c552",
+      "size_bytes": 1847495
+    },
+    {
+      "path": "data/recordings/P004_DC3/P004_DC3_raw.txt",
+      "source": "datasets.P004_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "08e3e7c94ba0d483a55e9d98efd822945adeb8a51ea9957e8fe53a053eb476f8",
+      "size_bytes": 1958185
+    },
+    {
+      "path": "data/recordings/P005_DC1/P005_DC1_clean.txt",
+      "source": "datasets.P005_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a36bad7d173e8e1123a0f634c4ec35b484b27a0b79187f94b21f0092bcec67c4",
+      "size_bytes": 1273589
+    },
+    {
+      "path": "data/recordings/P005_DC1/P005_DC1_raw.txt",
+      "source": "datasets.P005_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "48eaaaca496391c74ade72d19db66b5876a0320eeb9cc9862cec2facd871a927",
+      "size_bytes": 1273589
+    },
+    {
+      "path": "data/recordings/P005_DC2/P005_DC2_clean.txt",
+      "source": "datasets.P005_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4c66e65b68f57be1eb8e483d9cdd0dbbaa2a145e5bd60844bd6a9a1664552077",
+      "size_bytes": 1701247
+    },
+    {
+      "path": "data/recordings/P005_DC2/P005_DC2_raw.txt",
+      "source": "datasets.P005_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "77a5ed9ff2508da73f1e7c69c26192c0b8072f5bcc62fd66ec8c705dddd6e956",
+      "size_bytes": 1701247
+    },
+    {
+      "path": "data/recordings/P005_DC3/P005_DC3_clean.txt",
+      "source": "datasets.P005_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "175b4ccc64af9e1dd4cea195727624d4ff762fd3a3257c65b6df78e755fb12e7",
+      "size_bytes": 1869463
+    },
+    {
+      "path": "data/recordings/P005_DC3/P005_DC3_raw.txt",
+      "source": "datasets.P005_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "aa451df2e2f65cc4f9027be7d3aab7f157362a19b145070e2d3a348f9f09d1ce",
+      "size_bytes": 1984308
+    },
+    {
+      "path": "data/recordings/P006_DC1/P006_DC1_clean.txt",
+      "source": "datasets.P006_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "206246de4407cabbd29190df637af7bcf15db59d53bd1ce9eaf4d36ea11da29d",
+      "size_bytes": 1277299
+    },
+    {
+      "path": "data/recordings/P006_DC1/P006_DC1_raw.txt",
+      "source": "datasets.P006_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "21a4b7fd014439806be2f6f845d00321bd1e078a5e9a53da7ef0b2825627879a",
+      "size_bytes": 1277299
+    },
+    {
+      "path": "data/recordings/P006_DC2/P006_DC2_clean.txt",
+      "source": "datasets.P006_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c73c055aa3260aeb1ebb65b6c9f77b300c9af6c8a201956e82507145f6d5c95d",
+      "size_bytes": 1748174
+    },
+    {
+      "path": "data/recordings/P006_DC2/P006_DC2_raw.txt",
+      "source": "datasets.P006_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0047abfc4fb231fbf40de04bbfbd1055532384e7f621e8270e23b80b5c641126",
+      "size_bytes": 1748174
+    },
+    {
+      "path": "data/recordings/P006_DC3/P006_DC3_clean.txt",
+      "source": "datasets.P006_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ef801f4e57d9a5487800cda64e03f004231e7ba25938f85cd47db24975618e1a",
+      "size_bytes": 1891982
+    },
+    {
+      "path": "data/recordings/P006_DC3/P006_DC3_raw.txt",
+      "source": "datasets.P006_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b0a86025a45de0749e9c54fd14cd7415c5b90ca557dd7f1a910260343767ce60",
+      "size_bytes": 1995481
+    },
+    {
+      "path": "data/recordings/P007_DC1/P007_DC1_clean.txt",
+      "source": "datasets.P007_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "08733b9f2ec9355afbfea880ba9558e9153415d7b51cbbbf59b59fe7e8ae352d",
+      "size_bytes": 1240340
+    },
+    {
+      "path": "data/recordings/P007_DC1/P007_DC1_raw.txt",
+      "source": "datasets.P007_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b03ec4d373a66dfa79980dce736a466741822ab4fbc3534d20b877369a6354df",
+      "size_bytes": 1240340
+    },
+    {
+      "path": "data/recordings/P007_DC2/P007_DC2_clean.txt",
+      "source": "datasets.P007_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "da301f9a8520bcb8c17f6bd32c996f6c2c5534da4a108a11fe264e556f5b9319",
+      "size_bytes": 1691966
+    },
+    {
+      "path": "data/recordings/P007_DC2/P007_DC2_raw.txt",
+      "source": "datasets.P007_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bf94057dbc0a0e2e9fc6a8d8aeeb48667f09c9af326730e280ea791226d2f6e5",
+      "size_bytes": 1691966
+    },
+    {
+      "path": "data/recordings/P007_DC3/P007_DC3_clean.txt",
+      "source": "datasets.P007_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7624eabc9697405eb756452d22b4dfbc4320534b19a9c908efcf0ce2306a8e94",
+      "size_bytes": 1519467
+    },
+    {
+      "path": "data/recordings/P007_DC3/P007_DC3_raw.txt",
+      "source": "datasets.P007_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b4448b85bbfe70782d6b3f66a49dbe3dda818bd3fc9a5eed7956eb3a259568b4",
+      "size_bytes": 1918704
+    },
+    {
+      "path": "data/recordings/P008_DC1/P008_DC1_clean.txt",
+      "source": "datasets.P008_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "073bfb043ec4789ac5b19a6c3a0be6db8b89baa125001a80a251cfd069fff457",
+      "size_bytes": 1257444
+    },
+    {
+      "path": "data/recordings/P008_DC1/P008_DC1_raw.txt",
+      "source": "datasets.P008_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2d7079bf6729363dd5a4cdba4d48786325266983c659eec5a331581d789a3179",
+      "size_bytes": 1257444
+    },
+    {
+      "path": "data/recordings/P008_DC2/P008_DC2_clean.txt",
+      "source": "datasets.P008_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "65667d12263396f01bee6df6e91bdb7b2531bb82328024bb1aaebef915c5ff4b",
+      "size_bytes": 1689984
+    },
+    {
+      "path": "data/recordings/P008_DC2/P008_DC2_raw.txt",
+      "source": "datasets.P008_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e65b365e3bb707eb93f64cf3fe0379bbbe89d4580d0d728252c5ed8f5ea7af70",
+      "size_bytes": 1689984
+    },
+    {
+      "path": "data/recordings/P008_DC3/P008_DC3_clean.txt",
+      "source": "datasets.P008_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fb2a8e60c1ebb7b8760cdcb3dc93b9cc44dca5487dde5082ea8a6e5140fb050c",
+      "size_bytes": 1868590
+    },
+    {
+      "path": "data/recordings/P008_DC3/P008_DC3_raw.txt",
+      "source": "datasets.P008_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8de6ea0d7b6f6a6696a18f5446a4d8fb651a4703656d98b4edefd60337c63467",
+      "size_bytes": 1983100
+    },
+    {
+      "path": "data/recordings/P009_DC1/P009_DC1_clean.txt",
+      "source": "datasets.P009_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b12f950c47a2630d0f930c8c9a9f07f534cbcf4b5819e3992245a45021f0383f",
+      "size_bytes": 1264276
+    },
+    {
+      "path": "data/recordings/P009_DC1/P009_DC1_raw.txt",
+      "source": "datasets.P009_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "32ee0860a5a9078078b93c8b601110ed35a26c0d4b94f7cea16df24759a292ed",
+      "size_bytes": 1264276
+    },
+    {
+      "path": "data/recordings/P009_DC2/P009_DC2_clean.txt",
+      "source": "datasets.P009_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1c95179a3e40e498d6e388e40a0bb3b040880ede26aad47e65f9510b9f46139f",
+      "size_bytes": 1671480
+    },
+    {
+      "path": "data/recordings/P009_DC2/P009_DC2_raw.txt",
+      "source": "datasets.P009_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "047b6ebe3648f25b78945ee0c3db43d62de91f63de53490e7f47033ec22ca6a5",
+      "size_bytes": 1671480
+    },
+    {
+      "path": "data/recordings/P009_DC3/P009_DC3_clean.txt",
+      "source": "datasets.P009_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b8184682e877d0b54f907055a9235b64b2910da75a3be880cba1087c87ea0f63",
+      "size_bytes": 1877930
+    },
+    {
+      "path": "data/recordings/P009_DC3/P009_DC3_raw.txt",
+      "source": "datasets.P009_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9384cde02d5de10666e287f3896f44e07a1014bf3e7cc8c343da5a1cd1e85e68",
+      "size_bytes": 1997611
+    },
+    {
+      "path": "data/recordings/P010_DC1/P010_DC1_clean.txt",
+      "source": "datasets.P010_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "198c5c1c01e8fe01e6ac66c50bab8c5511ffe4004f096434671027a3abe16890",
+      "size_bytes": 1281435
+    },
+    {
+      "path": "data/recordings/P010_DC1/P010_DC1_raw.txt",
+      "source": "datasets.P010_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "07fcf3c6b0a782ae4a7439fb372e7ac2b68fef1e17ed07da16c0a344a3d38298",
+      "size_bytes": 1573358
+    },
+    {
+      "path": "data/recordings/P010_DC2/P010_DC2_clean.txt",
+      "source": "datasets.P010_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "28464143ab9d17ab705a02ef1a2661ba05b260586a35d2500f3368e84f3736e0",
+      "size_bytes": 1713671
+    },
+    {
+      "path": "data/recordings/P010_DC2/P010_DC2_raw.txt",
+      "source": "datasets.P010_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0ff6b6e54f4f18cfe492e2b581253e7758cd36ee1ff3ee5e793a481f951d5fca",
+      "size_bytes": 1713562
+    },
+    {
+      "path": "data/recordings/P010_DC3/P010_DC3_clean.txt",
+      "source": "datasets.P010_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7dd8315857296b0be3cb2a28eed3fd8c4edfa9020321b9fdb172a7f985541ed4",
+      "size_bytes": 1857349
+    },
+    {
+      "path": "data/recordings/P010_DC3/P010_DC3_raw.txt",
+      "source": "datasets.P010_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "76e0eed7ecabd6d459c550e8442082b93c14149bb8abbcce5b6d688ae52a04d4",
+      "size_bytes": 1987251
+    },
+    {
+      "path": "data/recordings/P011_DC2/P011_DC2_clean.txt",
+      "source": "datasets.P011_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3f580fb3348b877849b4e1440b09a33d4a142a23cfe6790aee4f8e0c076b219b",
+      "size_bytes": 1705446
+    },
+    {
+      "path": "data/recordings/P011_DC2/P011_DC2_raw.txt",
+      "source": "datasets.P011_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d3093efe154abf5c218c81d3fd9d602f2e3c8e6dd91d455ae02aaf5b7d7a2a0e",
+      "size_bytes": 1705446
+    },
+    {
+      "path": "data/recordings/P011_DC3/P011_DC3_clean.txt",
+      "source": "datasets.P011_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ee7fb764e4c698c7f3541ebc247a006f1fb40f4ef643181176476717e064968e",
+      "size_bytes": 1862798
+    },
+    {
+      "path": "data/recordings/P011_DC3/P011_DC3_raw.txt",
+      "source": "datasets.P011_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0add276dfbf7cbdd7f3bf239007130c9b8c4c4b704795832e2223e12611e43a5",
+      "size_bytes": 1982953
+    },
+    {
+      "path": "data/recordings/P012_DC1/P012_DC1_clean.txt",
+      "source": "datasets.P012_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2849f7d404d468d5923f2fc41a6693871ad4481f667d16f496f0e9dc194c064b",
+      "size_bytes": 1271083
+    },
+    {
+      "path": "data/recordings/P012_DC1/P012_DC1_raw.txt",
+      "source": "datasets.P012_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "82bd4ccc551984d104518f55241b1e4ed34c017b0b35d0f5e9708b121a1c712a",
+      "size_bytes": 1271083
+    },
+    {
+      "path": "data/recordings/P012_DC2/P012_DC2_clean.txt",
+      "source": "datasets.P012_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "50f39e63493339c2f437cd1bee93ff3666b5cb9935960d34ddf5628e623b3881",
+      "size_bytes": 1744635
+    },
+    {
+      "path": "data/recordings/P012_DC2/P012_DC2_raw.txt",
+      "source": "datasets.P012_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c572afc66ac5067e6495f8adfe3c1aa5aa676a850087636ea50e0d3086616d05",
+      "size_bytes": 1744635
+    },
+    {
+      "path": "data/recordings/P012_DC3/P012_DC3_clean.txt",
+      "source": "datasets.P012_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ab5ba9b2215d0416edf5061fa4f82fde6189bdc54488106ce9e5fe699293e06a",
+      "size_bytes": 1916093
+    },
+    {
+      "path": "data/recordings/P013_DC1/P013_DC1_clean.txt",
+      "source": "datasets.P013_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "659ae21126bf47c92df9ccbb00cc2344fba162e1546412196dccc5474773f181",
+      "size_bytes": 1257316
+    },
+    {
+      "path": "data/recordings/P013_DC1/P013_DC1_raw.txt",
+      "source": "datasets.P013_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6d625fc243c94e81043625818c5d159e0b03e6dc528b1007ad74eeff1515d658",
+      "size_bytes": 1257316
+    },
+    {
+      "path": "data/recordings/P013_DC2/P013_DC2_clean.txt",
+      "source": "datasets.P013_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bd8f253d04482eae2dc88e9dc69be21cd87703fa3fafb48aad443f5b9ad3643b",
+      "size_bytes": 1711411
+    },
+    {
+      "path": "data/recordings/P013_DC2/P013_DC2_raw.txt",
+      "source": "datasets.P013_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "969e36ed052e1fe0f5bc8145008107223bc70617427122b14a00718954be6279",
+      "size_bytes": 1711411
+    },
+    {
+      "path": "data/recordings/P013_DC3/P013_DC3_clean.txt",
+      "source": "datasets.P013_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c53c1728cfd1d05e10d4c91e0973be7952194cb9273ad5f6cedd69ed931dc51f",
+      "size_bytes": 1890158
+    },
+    {
+      "path": "data/recordings/P013_DC3/P013_DC3_raw.txt",
+      "source": "datasets.P013_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fe10d11e2f108837694b85dcd4084e8343df3734c16225403f5dbcbaef6b52c3",
+      "size_bytes": 2019730
+    },
+    {
+      "path": "data/recordings/P014_DC1/P014_DC1_clean.txt",
+      "source": "datasets.P014_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "02ff54ec93f90950ebd38eaf700fb19e0711a61b69671ca6c3319ba01d1645aa",
+      "size_bytes": 1278947
+    },
+    {
+      "path": "data/recordings/P014_DC1/P014_DC1_raw.txt",
+      "source": "datasets.P014_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "59523228c6138e1f4a712d7113882e6d3c3b2d362cca4b2890e34587cd920144",
+      "size_bytes": 1278947
+    },
+    {
+      "path": "data/recordings/P014_DC2/P014_DC2_clean.txt",
+      "source": "datasets.P014_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1c233995be1a9b7bdc6f617ef394686a8eefefcbd195841e95581222dc7a5c99",
+      "size_bytes": 2201427
+    },
+    {
+      "path": "data/recordings/P014_DC2/P014_DC2_raw.txt",
+      "source": "datasets.P014_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a573c15d679a2bc20fd3e552c8a995b8488233d7fe4f5e8d9532f0ff669224dd",
+      "size_bytes": 2700323
+    },
+    {
+      "path": "data/recordings/P014_DC3/P014_DC3_clean.txt",
+      "source": "datasets.P014_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "47803c03eb441c06d3187909224d3e5095d47cdbf413c5d9cd606e24f2262b5d",
+      "size_bytes": 1793064
+    },
+    {
+      "path": "data/recordings/P014_DC3/P014_DC3_raw.txt",
+      "source": "datasets.P014_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3875a77d646fbba10d912618e114ee1da62b454a02a50ee5213409801ae138d6",
+      "size_bytes": 1927653
+    },
+    {
+      "path": "data/recordings/P015_DC1/P015_DC1_clean.txt",
+      "source": "datasets.P015_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0cd7dddcbbfc824e6c5d1885c01cf5193bf4ba39e8bb484bfa390fc114f6b3f1",
+      "size_bytes": 1342086
+    },
+    {
+      "path": "data/recordings/P015_DC1/P015_DC1_raw.txt",
+      "source": "datasets.P015_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e85fbfa4c28ee722e5fdb3168679c60511a635687f648a7c0eb6891d40bdc24f",
+      "size_bytes": 1342059
+    },
+    {
+      "path": "data/recordings/P015_DC2/P015_DC2_clean.txt",
+      "source": "datasets.P015_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9f68ef79ca078c0d98792fdf2b3bee3623ebb256d6d441e8ed2072dc67bddf4b",
+      "size_bytes": 1791987
+    },
+    {
+      "path": "data/recordings/P015_DC2/P015_DC2_raw.txt",
+      "source": "datasets.P015_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "369dd5f80930136a9d90980cd4f12d85ffd5a821ca453a5c2973b7f2769db541",
+      "size_bytes": 1791987
+    },
+    {
+      "path": "data/recordings/P015_DC3/P015_DC3_clean.txt",
+      "source": "datasets.P015_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e8219334daae40a7eeace0688c998501404525d7b707cbb08c95d858c42aa812",
+      "size_bytes": 1741596
+    },
+    {
+      "path": "data/recordings/P015_DC3/P015_DC3_raw.txt",
+      "source": "datasets.P015_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4872316659eaff9c2cacfaebbe7fa6e1ea14eaa3214b85abdd670ac6f91a8d7b",
+      "size_bytes": 2147506
+    },
+    {
+      "path": "data/recordings/P016_DC1/P016_DC1_clean.txt",
+      "source": "datasets.P016_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "32857f93e547f3438f3e1ef064fbe58a672dfc411ae4d95195c5d5864e04d4d5",
+      "size_bytes": 1247005
+    },
+    {
+      "path": "data/recordings/P016_DC1/P016_DC1_raw.txt",
+      "source": "datasets.P016_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "00ed2b48dd1c7b668e90ddd64982fab0c19e2368a14d675debf5b6cf4d257c22",
+      "size_bytes": 1247005
+    },
+    {
+      "path": "data/recordings/P016_DC2/P016_DC2_clean.txt",
+      "source": "datasets.P016_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "234c23ab08500cd67bcddb9109f3cb4affb7b945177b3fdda2d23731bc7f8f03",
+      "size_bytes": 1701977
+    },
+    {
+      "path": "data/recordings/P016_DC2/P016_DC2_raw.txt",
+      "source": "datasets.P016_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "17cdc512dc66fb24b83809e4b1e9325d5903d94ae7c13a2e5e2e228b4bb247e7",
+      "size_bytes": 1701977
+    },
+    {
+      "path": "data/recordings/P016_DC3/P016_DC3_clean.txt",
+      "source": "datasets.P016_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "eb1e60e012e14e83484853a41ef5ffd92d8a9420b21235a5498c0b2e605ca039",
+      "size_bytes": 1895713
+    },
+    {
+      "path": "data/recordings/P016_DC3/P016_DC3_raw.txt",
+      "source": "datasets.P016_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "06837a9ca5510dc220e75f4dca9807b89b93ff11ade3f3903fbf862bafda8cf4",
+      "size_bytes": 2269280
+    },
+    {
+      "path": "data/recordings/P017_DC1/P017_DC1_clean.txt",
+      "source": "datasets.P017_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "09de4507f05edbc6ee7fcb4f28ec9046a01a99981b3d8f638da820b56057b361",
+      "size_bytes": 1578945
+    },
+    {
+      "path": "data/recordings/P017_DC1/P017_DC1_raw.txt",
+      "source": "datasets.P017_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a65c6dcf7a926d293c51992a06e6fd8682a2d7207fd9653843ffaca4d84565d3",
+      "size_bytes": 1578945
+    },
+    {
+      "path": "data/recordings/P017_DC2/P017_DC2_clean.txt",
+      "source": "datasets.P017_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a2595965276256c7b81d27eb323a86a17f02b9981aacd1b33abe57622c8b0243",
+      "size_bytes": 1702432
+    },
+    {
+      "path": "data/recordings/P017_DC2/P017_DC2_raw.txt",
+      "source": "datasets.P017_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e8e17ac69cf8ff3c137a87d2496246770b446cb496ab3f0fc9624cd4478b6a70",
+      "size_bytes": 1702432
+    },
+    {
+      "path": "data/recordings/P017_DC3/P017_DC3_clean.txt",
+      "source": "datasets.P017_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7b309929292ea330f19848f46e4d87a63393a1031ad36cdd49157f700fd11f1b",
+      "size_bytes": 1846583
+    },
+    {
+      "path": "data/recordings/P017_DC3/P017_DC3_raw.txt",
+      "source": "datasets.P017_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "89cb0408b479bf78d620df490ec958219ae664c239f1d3c87adba825ea2a3a52",
+      "size_bytes": 2248834
+    },
+    {
+      "path": "data/recordings/P018_DC1/P018_DC1_clean.txt",
+      "source": "datasets.P018_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6c34685684f3da7b8df0cb76d46f1036eea72132d5b2825615a5aa249ebe9e0b",
+      "size_bytes": 1096761
+    },
+    {
+      "path": "data/recordings/P018_DC1/P018_DC1_raw.txt",
+      "source": "datasets.P018_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "91b6c96cf7a856edcb8c29e669e710c92b37fc2d77e40209f6491fdd93a48a88",
+      "size_bytes": 1096761
+    },
+    {
+      "path": "data/recordings/P018_DC2/P018_DC2_clean.txt",
+      "source": "datasets.P018_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "098a0b4cd036130bef4c62acd65bebd29f4559f58b3a64dfc6913100b097adc3",
+      "size_bytes": 1695686
+    },
+    {
+      "path": "data/recordings/P018_DC2/P018_DC2_raw.txt",
+      "source": "datasets.P018_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8cf832c3a57745378c38a0081e6f9bc0c65455cfe29aeffaead13dd235dfd977",
+      "size_bytes": 1695686
+    },
+    {
+      "path": "data/recordings/P018_DC3/P018_DC3_clean.txt",
+      "source": "datasets.P018_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c17a322cccbba65e76c6afdcb0d5b7e8849713f9f4298fdf4e6a8fbf629c00b7",
+      "size_bytes": 1843216
+    },
+    {
+      "path": "data/recordings/P018_DC3/P018_DC3_raw.txt",
+      "source": "datasets.P018_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "379640c562be2d3f5079ef386e34a4178ef41a4416dfd8003ba11889503ce80d",
+      "size_bytes": 2884760
+    },
+    {
+      "path": "data/recordings/P019_DC1/P019_DC1_clean.txt",
+      "source": "datasets.P019_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6956b69a19ab24e59248e2ddca4b50ec09d4f63fca08e7b9ad12c6743dc5521e",
+      "size_bytes": 1261291
+    },
+    {
+      "path": "data/recordings/P019_DC1/P019_DC1_raw.txt",
+      "source": "datasets.P019_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4a27154766f66544a0b2eb7ddd7ad0a667086936f8908b904aec1324fdfcc1c5",
+      "size_bytes": 1261291
+    },
+    {
+      "path": "data/recordings/P019_DC2/P019_DC2_clean.txt",
+      "source": "datasets.P019_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c8ed3c434b92fa989f62be2c275c10b9f3b38324448d601b438d78f2627b9724",
+      "size_bytes": 1710083
+    },
+    {
+      "path": "data/recordings/P019_DC2/P019_DC2_raw.txt",
+      "source": "datasets.P019_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8a986c944de2afce70e60e1112bb6fcdf123c64129a50e0d7e0147583c471c1b",
+      "size_bytes": 1710083
+    },
+    {
+      "path": "data/recordings/P019_DC3/P019_DC3_clean.txt",
+      "source": "datasets.P019_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "794d57013665123550c1248b6f4f7dc30124fe194e01652c37e83a28a4a58b88",
+      "size_bytes": 1873749
+    },
+    {
+      "path": "data/recordings/P019_DC3/P019_DC3_raw.txt",
+      "source": "datasets.P019_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "eb62ce79030ec0ad791359281383a1e8951ada940841ef8fa9a3b4c38085472f",
+      "size_bytes": 2258088
+    },
+    {
+      "path": "data/recordings/P020_DC1/P020_DC1_clean.txt",
+      "source": "datasets.P020_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "387ea31deedafb23c7d1d0346a4f471ab586ef90eab8be3a52238d5e13a27e65",
+      "size_bytes": 1743243
+    },
+    {
+      "path": "data/recordings/P020_DC1/P020_DC1_raw.txt",
+      "source": "datasets.P020_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5afecee2ce4d0053f8b540fe0acb4c4e4343a04951485013501a95d14b2d76a0",
+      "size_bytes": 1743243
+    },
+    {
+      "path": "data/recordings/P021_DC1/P021_DC1_clean.txt",
+      "source": "datasets.P021_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "80f6e6587eea103219a254186241bdfd019728f23de4dfcc2cf3d8fb5b2656c2",
+      "size_bytes": 1266085
+    },
+    {
+      "path": "data/recordings/P021_DC1/P021_DC1_raw.txt",
+      "source": "datasets.P021_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1e67303751acc83695b16217f21301428c62f39bc2717612242d0993a82212b6",
+      "size_bytes": 1266085
+    },
+    {
+      "path": "data/recordings/P021_DC2/P021_DC2_clean.txt",
+      "source": "datasets.P021_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "42f21c33bba8c21d1deb8d5f4a6bae069c1464f641a74d36a8ea8d72408e20dc",
+      "size_bytes": 1706613
+    },
+    {
+      "path": "data/recordings/P021_DC2/P021_DC2_raw.txt",
+      "source": "datasets.P021_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "780d0adc2f502bb117e5ffacaa7b504caf1de336256c6573566c2ce420c50e3f",
+      "size_bytes": 1706613
+    },
+    {
+      "path": "data/recordings/P021_DC3/P021_DC3_clean.txt",
+      "source": "datasets.P021_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7282d72c1cd0556f997922e3a68a9e5ce1713c711a2cee1e4c4a4a5746f81872",
+      "size_bytes": 1857056
+    },
+    {
+      "path": "data/recordings/P021_DC3/P021_DC3_raw.txt",
+      "source": "datasets.P021_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cbf21c24fd024f3b4130659d4e0d044e215184cb45c73bbd187d1df9b51b63ea",
+      "size_bytes": 2330962
+    },
+    {
+      "path": "data/recordings/P022_DC1/P022_DC1_clean.txt",
+      "source": "datasets.P022_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b4bef54f1044dcaeb11a64b16a1a14e6da7f866b6a899747366d07f72bbac0f7",
+      "size_bytes": 1264243
+    },
+    {
+      "path": "data/recordings/P022_DC1/P022_DC1_raw.txt",
+      "source": "datasets.P022_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "54e8e7336b2518a2a661acfcd331b11d88e6719a959af4755b18aff321ed45ee",
+      "size_bytes": 1264243
+    },
+    {
+      "path": "data/recordings/P022_DC2/P022_DC2_clean.txt",
+      "source": "datasets.P022_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6de24743f77dbadb2d3279fc6c2c921511761cc66b743671856bbd0f03d7a56a",
+      "size_bytes": 2459528
+    },
+    {
+      "path": "data/recordings/P022_DC3/P022_DC3_clean.txt",
+      "source": "datasets.P022_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b779d731f8092adc30e87d7fab3c79524c66400503ff8fafa798793c40548a98",
+      "size_bytes": 1857925
+    },
+    {
+      "path": "data/recordings/P022_DC3/P022_DC3_raw.txt",
+      "source": "datasets.P022_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b8e5347ae7619db9c8b4bde26fac9fb352712555bd31004498dead1a2e807f4a",
+      "size_bytes": 2329470
+    },
+    {
+      "path": "data/recordings/P023_DC1/P023_DC1_raw.txt",
+      "source": "datasets.P023_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "28557f770132a6cf39e64c9ace3a726cb6322cfc23b233c3c6d60debc47fc0d9",
+      "size_bytes": 1247525
+    },
+    {
+      "path": "data/recordings/P024_DC1/P024_DC1_clean.txt",
+      "source": "datasets.P024_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5869d4390bdbc4aa97423e0bfc3f7f9f0092e4264712a63396ec5f122c5ca7a8",
+      "size_bytes": 1263298
+    },
+    {
+      "path": "data/recordings/P024_DC1/P024_DC1_raw.txt",
+      "source": "datasets.P024_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a858d9d22996e88210822e3d644c1bf3b68c26685208b89628e5c0a1654ed343",
+      "size_bytes": 1263298
+    },
+    {
+      "path": "data/recordings/P024_DC2/P024_DC2_clean.txt",
+      "source": "datasets.P024_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f87ad38ecb56c3ef1fb2d44738515b7c4f2f9971f3ebdafe220f812b176cdf33",
+      "size_bytes": 1715097
+    },
+    {
+      "path": "data/recordings/P024_DC2/P024_DC2_raw.txt",
+      "source": "datasets.P024_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "93f2a16ed810918065fa21d3563334d41fcfe4d8122403ef4c82be231c5ca34c",
+      "size_bytes": 1715097
+    },
+    {
+      "path": "data/recordings/P024_DC3/P024_DC3_clean.txt",
+      "source": "datasets.P024_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "29ace94ea970d680fb90b70cdf55556f61af5f89ea0d31f8c4f0bdf559e8c258",
+      "size_bytes": 1861817
+    },
+    {
+      "path": "data/recordings/P024_DC3/P024_DC3_raw.txt",
+      "source": "datasets.P024_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2715bb0d28d2b251def393c52c230c893ca40aa80d601fdbe34b73bb75a9d5e9",
+      "size_bytes": 2348347
+    },
+    {
+      "path": "data/recordings/P025_DC1/P025_DC1_clean.txt",
+      "source": "datasets.P025_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c5f181d94f33d1aaf655c216bd52ab401afa05133d1ce8bdc1d3048bcc07a85c",
+      "size_bytes": 1554876
+    },
+    {
+      "path": "data/recordings/P025_DC1/P025_DC1_raw.txt",
+      "source": "datasets.P025_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fad63dd7b8f33ab93918abe606780822bc4e0494db707beb36036b54ce295873",
+      "size_bytes": 1554876
+    },
+    {
+      "path": "data/recordings/P025_DC2/P025_DC2_clean.txt",
+      "source": "datasets.P025_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fc3b22d0bd4aa0df5e531f95e67dc871cfa53b4f4ec81106b4dfefbca66f8ef5",
+      "size_bytes": 1706991
+    },
+    {
+      "path": "data/recordings/P025_DC2/P025_DC2_raw.txt",
+      "source": "datasets.P025_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cacfdd2c3418f2edbeb4dfa10baf7d9c391c6ec038b1bcd1874d20e40818e007",
+      "size_bytes": 1706991
+    },
+    {
+      "path": "data/recordings/P025_DC3/P025_DC3_clean.txt",
+      "source": "datasets.P025_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f9d3b9560b570113531a5bb576df463b43d992bdf778afd423467879123ede84",
+      "size_bytes": 1867710
+    },
+    {
+      "path": "data/recordings/P025_DC3/P025_DC3_raw.txt",
+      "source": "datasets.P025_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1a16701efed1ab7dcf8c22aec539c8b4abd90dbe9c6b31ffd93d16a195881693",
+      "size_bytes": 1867631
+    },
+    {
+      "path": "data/recordings/P026_DC1/P026_DC1_clean.txt",
+      "source": "datasets.P026_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a099e3f7ba37f22f1206caefc7430787033c838938f80a20a7c5563647293ee1",
+      "size_bytes": 1253066
+    },
+    {
+      "path": "data/recordings/P026_DC1/P026_DC1_raw.txt",
+      "source": "datasets.P026_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cb818bf552b44073e25c7ef7c22675383f165caac8fae37389f0bb1859619c45",
+      "size_bytes": 1253066
+    },
+    {
+      "path": "data/recordings/P027_DC1/P027_DC1_clean.txt",
+      "source": "datasets.P027_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bc8b3b0a8d7b0d4a8127f6388b5c4c944c629d84b3142ac65d1f4ecae7906066",
+      "size_bytes": 1259511
+    },
+    {
+      "path": "data/recordings/P027_DC1/P027_DC1_raw.txt",
+      "source": "datasets.P027_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "479b96b8c65f02417ce40f9229b7b2ec5086f706fd21181a1a842b255d6762ff",
+      "size_bytes": 1344598
+    },
+    {
+      "path": "data/recordings/P028_DC1/P028_DC1_clean.txt",
+      "source": "datasets.P028_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "06da30070e817148c00216161f45e0ed6658b337b33b22d458155722a72c0828",
+      "size_bytes": 1266935
+    },
+    {
+      "path": "data/recordings/P028_DC1/P028_DC1_raw.txt",
+      "source": "datasets.P028_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d5e959f72b54dc4ddc75b20f1b4d99d852c366d218f082bdea1b15486b5aadbe",
+      "size_bytes": 1266935
+    },
+    {
+      "path": "data/recordings/P028_DC2/P028_DC2_clean.txt",
+      "source": "datasets.P028_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3ebd1b481c4da52a914ac77d97c190f520cb17eafc11a029f65ea028c5e64ee2",
+      "size_bytes": 1580541
+    },
+    {
+      "path": "data/recordings/P028_DC2/P028_DC2_raw.txt",
+      "source": "datasets.P028_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "446bf7f599644d2c15c6452928ed197402102d731463271faa4ae97195654891",
+      "size_bytes": 1580541
+    },
+    {
+      "path": "data/recordings/P028_DC3/P028_DC3_clean.txt",
+      "source": "datasets.P028_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "11e506f4932f07ebd27b4457cb54f8afd05c9af00728b64d830740e27aaaa463",
+      "size_bytes": 1894511
+    },
+    {
+      "path": "data/recordings/P028_DC3/P028_DC3_raw.txt",
+      "source": "datasets.P028_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b915969a0ac778a5556b5e6da1a890ebc78a78aa442299bc0dc9c8fde9d5ba63",
+      "size_bytes": 2395927
+    },
+    {
+      "path": "data/recordings/P029_DC1/P029_DC1_clean.txt",
+      "source": "datasets.P029_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7ec69fb76795ecb327019e6ff3748f799d52f474a344bf6ae4db3f9a0abffe28",
+      "size_bytes": 1278570
+    },
+    {
+      "path": "data/recordings/P029_DC1/P029_DC1_raw.txt",
+      "source": "datasets.P029_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e0fc30384453d64294ee987aad355d4a9f900cf15496c6d59748e0db406b05bb",
+      "size_bytes": 1278570
+    },
+    {
+      "path": "data/recordings/P029_DC2/P029_DC2_clean.txt",
+      "source": "datasets.P029_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ade5b386b749acdf4f2c88120635fc73ab57b5fa02d8fafbb7f7c8ab7e9365b2",
+      "size_bytes": 1881367
+    },
+    {
+      "path": "data/recordings/P029_DC2/P029_DC2_raw.txt",
+      "source": "datasets.P029_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "389353b4a8b67f81a6096904ca64918a4054e70dd236d5c5e3aa9d24bc9ede22",
+      "size_bytes": 1881367
+    },
+    {
+      "path": "data/recordings/P029_DC3/P029_DC3_clean.txt",
+      "source": "datasets.P029_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8f13be2c59621eae13f55ba957b1cc03644f638650ae84e283be2ef6aa7718c7",
+      "size_bytes": 1878610
+    },
+    {
+      "path": "data/recordings/P029_DC3/P029_DC3_raw.txt",
+      "source": "datasets.P029_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fb83e4c1368bd8a854ae6326f892643c7702fc58fd1631564c78b85d6ced20d6",
+      "size_bytes": 2382529
+    },
+    {
+      "path": "data/recordings/P030_DC1/P030_DC1_clean.txt",
+      "source": "datasets.P030_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0380e6051fb3c16d85612378e4bf7c0c104952e453146992a3f5ea4ebfa04cee",
+      "size_bytes": 1251080
+    },
+    {
+      "path": "data/recordings/P030_DC1/P030_DC1_raw.txt",
+      "source": "datasets.P030_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4a62282b1a55d7d3ec4d97607dc393515828522577947463eea4864d15ee141e",
+      "size_bytes": 1251080
+    },
+    {
+      "path": "data/recordings/P031_DC1/P031_DC1_clean.txt",
+      "source": "datasets.P031_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "61c33a916089206506e0d325ec7d01c447f1e66c6d8075a0a97adc057c57d632",
+      "size_bytes": 1249489
+    },
+    {
+      "path": "data/recordings/P031_DC1/P031_DC1_raw.txt",
+      "source": "datasets.P031_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3c45040e69920539e91b31d1abe42490e3c0690dca04ebff0c0b3e508db07c31",
+      "size_bytes": 1249489
+    },
+    {
+      "path": "data/recordings/P031_DC2/P031_DC2_clean.txt",
+      "source": "datasets.P031_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e4c772100ced677eb5d8b790eb9aaf9025399b381631f09d5e7891d7ee76adb6",
+      "size_bytes": 1703565
+    },
+    {
+      "path": "data/recordings/P031_DC2/P031_DC2_raw.txt",
+      "source": "datasets.P031_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "21a3817e99be29050197ec262e37bb2e34ee67afa4421d9b11b48a2fba04502b",
+      "size_bytes": 1703565
+    },
+    {
+      "path": "data/recordings/P031_DC3/P031_DC3_clean.txt",
+      "source": "datasets.P031_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8cffb67c7c5c5cb2852f6a05a2bf3cbfd0db7b94e1fd166f213f3b9455eddf8f",
+      "size_bytes": 1849358
+    },
+    {
+      "path": "data/recordings/P031_DC3/P031_DC3_raw.txt",
+      "source": "datasets.P031_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d203fe670cff5be69b5e5a67f5967f9375ba8df8ca74ea03ec1480a7e6ab0403",
+      "size_bytes": 2463172
+    },
+    {
+      "path": "data/recordings/P032_DC1/P032_DC1_clean.txt",
+      "source": "datasets.P032_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4d0d4c748f0607cce5ced1fc04917b52bb18998a717941363ed6deb13ec783ac",
+      "size_bytes": 1270016
+    },
+    {
+      "path": "data/recordings/P032_DC1/P032_DC1_raw.txt",
+      "source": "datasets.P032_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0188dfa360a3ca3033222ba283b1b9630a33fec2f2315153ee2aba4863c711a2",
+      "size_bytes": 1270016
+    },
+    {
+      "path": "data/recordings/P032_DC2/P032_DC2_clean.txt",
+      "source": "datasets.P032_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2d944459987a9acb2a3b8be7eb3e4d98ded666fccc6aac780edff1395e46887d",
+      "size_bytes": 1709954
+    },
+    {
+      "path": "data/recordings/P032_DC2/P032_DC2_raw.txt",
+      "source": "datasets.P032_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "21ee8f547523e006a49bf8f877af60bddce55d944c560313ace49a97fa2d810f",
+      "size_bytes": 1709954
+    },
+    {
+      "path": "data/recordings/P032_DC3/P032_DC3_clean.txt",
+      "source": "datasets.P032_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c0579d2647f5657f1a1f45587cc41faff5dec2d255797113f42e6145cd992df0",
+      "size_bytes": 1886348
+    },
+    {
+      "path": "data/recordings/P032_DC3/P032_DC3_raw.txt",
+      "source": "datasets.P032_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "226cf3caf8e5c824b780cbff23b57877f62f870160acaa8d8059b18c5bce4aff",
+      "size_bytes": 2498981
+    },
+    {
+      "path": "data/recordings/P033_DC1/P033_DC1_clean.txt",
+      "source": "datasets.P033_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7a0526627708783439d4470e18956a4f0b564a100a1d39cbfc863eded6240c38",
+      "size_bytes": 1250761
+    },
+    {
+      "path": "data/recordings/P033_DC1/P033_DC1_raw.txt",
+      "source": "datasets.P033_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bd29949d917f2e36c81cda0451e9f95cc1cc9111bb1dbfb7b5f141d964dfa4dc",
+      "size_bytes": 1250761
+    },
+    {
+      "path": "data/recordings/P033_DC2/P033_DC2_clean.txt",
+      "source": "datasets.P033_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "633a19b98b7390ce047170f18c0a15dab40b8abe88ace9392e0865c33629e71e",
+      "size_bytes": 1736450
+    },
+    {
+      "path": "data/recordings/P033_DC2/P033_DC2_raw.txt",
+      "source": "datasets.P033_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "53581ee9c5528d2ff9787865803814e44eaf98e24cab6db8c4283aa7bd5312e8",
+      "size_bytes": 1850899
+    },
+    {
+      "path": "data/recordings/P033_DC3/P033_DC3_clean.txt",
+      "source": "datasets.P033_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9e442e232610bc3688f9eb17d616af2ff35f64139dd8aa5633fb09a9bc37cf19",
+      "size_bytes": 2196118
+    },
+    {
+      "path": "data/recordings/P033_DC3/P033_DC3_raw.txt",
+      "source": "datasets.P033_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ce0125b03092b26b69a7b9da55854c3c7c48aada215a62c060be2ae4259822e5",
+      "size_bytes": 2333961
+    },
+    {
+      "path": "data/recordings/P034_DC1/P034_DC1_clean.txt",
+      "source": "datasets.P034_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d3856130644ddd3ae00b0e3422d8498f75c8383370aa50382c0fda9337fee506",
+      "size_bytes": 1270300
+    },
+    {
+      "path": "data/recordings/P034_DC1/P034_DC1_raw.txt",
+      "source": "datasets.P034_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "70923f89afd57a5801274dc19a163b4933a0752e314c5d9ff0f1a46f75e2d35d",
+      "size_bytes": 1270300
+    },
+    {
+      "path": "data/recordings/P034_DC3/P034_DC3_clean.txt",
+      "source": "datasets.P034_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "165e9a081c2dfd5ad47c6e6ce342f8b4f446329854704a7a4990449c38d2a8ac",
+      "size_bytes": 1845372
+    },
+    {
+      "path": "data/recordings/P034_DC3/P034_DC3_raw.txt",
+      "source": "datasets.P034_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1610131b73267b141fb87be3c13c9011ef4d82abca03bdd3ca04c468ea559669",
+      "size_bytes": 2354033
+    },
+    {
+      "path": "data/recordings/P035_DC2/P035_DC2_clean.txt",
+      "source": "datasets.P035_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d989081e6c9c50893f7fc13d5c9fab173732c0579aed8d3c4f1d70df959937c3",
+      "size_bytes": 1693308
+    },
+    {
+      "path": "data/recordings/P035_DC2/P035_DC2_raw.txt",
+      "source": "datasets.P035_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7eb26d785b53870523f8a29b212b58b67b460d74fc5e7efd55111d7d3bfc043c",
+      "size_bytes": 1693308
+    },
+    {
+      "path": "data/recordings/P035_DC3/P035_DC3_clean.txt",
+      "source": "datasets.P035_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "eed96994ed47de15b0d5df8c8a2c673992072408cbfdf5649701f5a5d6b43d41",
+      "size_bytes": 1859824
+    },
+    {
+      "path": "data/recordings/P035_DC3/P035_DC3_raw.txt",
+      "source": "datasets.P035_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "eb9f03daa203e1e759acf486a2127fb55bfc615accef5bc21450c041c35542b6",
+      "size_bytes": 2301583
+    },
+    {
+      "path": "data/recordings/P036_DC1/P036_DC1_clean.txt",
+      "source": "datasets.P036_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9eee924e223fb81cec8548a55bc910dc94d91cef35169907daf7691223fe72ed",
+      "size_bytes": 1566847
+    },
+    {
+      "path": "data/recordings/P036_DC1/P036_DC1_raw.txt",
+      "source": "datasets.P036_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f69257b576a24c1d8ab4c4cb6c0bf8b6a9d04f15d4224381cc7153da76b5ed26",
+      "size_bytes": 1566847
+    },
+    {
+      "path": "data/recordings/P036_DC2/P036_DC2_clean.txt",
+      "source": "datasets.P036_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9fdc5e70c3037d834c40c971950281a8647ff1ac46fdf599e45727cf4dc8718a",
+      "size_bytes": 1666849
+    },
+    {
+      "path": "data/recordings/P036_DC2/P036_DC2_raw.txt",
+      "source": "datasets.P036_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1d963e8a8f2e9c0d0256d0c3e0441f03567d0c7a4afdf318959a250a2b4a5d5a",
+      "size_bytes": 1666849
+    },
+    {
+      "path": "data/recordings/P036_DC3/P036_DC3_clean.txt",
+      "source": "datasets.P036_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b0d9f3b36a5f86763c99e7e113b8eb57179a90c2ab0215c2507152c00b042208",
+      "size_bytes": 1893612
+    },
+    {
+      "path": "data/recordings/P036_DC3/P036_DC3_raw.txt",
+      "source": "datasets.P036_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f9a1858138cdade655a572ce3d2549e9edb188aa5635e681a284e44cb90b3e2c",
+      "size_bytes": 2664974
+    },
+    {
+      "path": "data/recordings/P037_DC1/P037_DC1_clean.txt",
+      "source": "datasets.P037_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c7df3044f8a6c2a801fe491d752ac6d9cae9c1b242faef7c9ee767c5670e7f0e",
+      "size_bytes": 1226412
+    },
+    {
+      "path": "data/recordings/P037_DC1/P037_DC1_raw.txt",
+      "source": "datasets.P037_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cbf5f45a6fa2d569b9168a4ff5105794a524b93e18df2a18997f7dfca22a71f9",
+      "size_bytes": 1226412
+    },
+    {
+      "path": "data/recordings/P037_DC2/P037_DC2_clean.txt",
+      "source": "datasets.P037_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bdaea9e7352b0c71db8ce4794c5dba75e9990e881c6134d80becbaa744e2526e",
+      "size_bytes": 1703735
+    },
+    {
+      "path": "data/recordings/P037_DC2/P037_DC2_raw.txt",
+      "source": "datasets.P037_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0fe77bb593e3ceec57e8bfc0f24543685433a462fe9dd7533416e7d559b1d7a9",
+      "size_bytes": 1703735
+    },
+    {
+      "path": "data/recordings/P037_DC3/P037_DC3_clean.txt",
+      "source": "datasets.P037_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9d6f6d5d8144e4b5ba615bf3e0b9d4a862eea461b99bf3ec1c8b8c4f15ce3b0a",
+      "size_bytes": 1876059
+    },
+    {
+      "path": "data/recordings/P037_DC3/P037_DC3_raw.txt",
+      "source": "datasets.P037_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "792f7d34444385eafd19ef4bbe6a898e4d2ac7035ae8751b411704eb52a8d2fa",
+      "size_bytes": 2650723
+    },
+    {
+      "path": "data/recordings/P038_DC1/P038_DC1_clean.txt",
+      "source": "datasets.P038_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e51ce2bf711accf50353b34a3f4d87560cb4b08226faf120609bc6c00a7aa120",
+      "size_bytes": 1275788
+    },
+    {
+      "path": "data/recordings/P038_DC1/P038_DC1_raw.txt",
+      "source": "datasets.P038_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cc8bf14f74bd76ff038cc49ef35a7973789dd14ffb1cf211577bed14d1783ae7",
+      "size_bytes": 1275788
+    },
+    {
+      "path": "data/recordings/P038_DC2/P038_DC2_clean.txt",
+      "source": "datasets.P038_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "83bcb8e5739a1b5ad68ef428a1d62e371b11ee01e0992149066f9fa7e23daabb",
+      "size_bytes": 1742897
+    },
+    {
+      "path": "data/recordings/P038_DC2/P038_DC2_raw.txt",
+      "source": "datasets.P038_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "71668cd53084b12ba9756bb146255f1e6e3123434d00617592d42e4c496050b9",
+      "size_bytes": 1742897
+    },
+    {
+      "path": "data/recordings/P038_DC3/P038_DC3_clean.txt",
+      "source": "datasets.P038_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ff880df9f30538664202aa6340e75fcad2834f4afcb1c6ca22f715d0f6f9458c",
+      "size_bytes": 1902634
+    },
+    {
+      "path": "data/recordings/P038_DC3/P038_DC3_raw.txt",
+      "source": "datasets.P038_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5ada3174c89cd6917c869e6b70c6a3579fcb45cbcb92f7563b5653d555fb48bf",
+      "size_bytes": 2791095
+    },
+    {
+      "path": "data/recordings/P039_DC1/P039_DC1_clean.txt",
+      "source": "datasets.P039_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f9971ce71ddbc78ec2404234103f35f75b0f2b839cf9fe0963337547d8235100",
+      "size_bytes": 1238973
+    },
+    {
+      "path": "data/recordings/P039_DC1/P039_DC1_raw.txt",
+      "source": "datasets.P039_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a3b9a50d8e521294a08df8ab79e23f240e3726d5c940d84c1d94fafefc918f55",
+      "size_bytes": 1238973
+    },
+    {
+      "path": "data/recordings/P039_DC2/P039_DC2_clean.txt",
+      "source": "datasets.P039_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "65007a9bc7de656c7106c1b4796d7afdfcfa9acda7cb23896f2969c8921cdebb",
+      "size_bytes": 1683351
+    },
+    {
+      "path": "data/recordings/P039_DC2/P039_DC2_raw.txt",
+      "source": "datasets.P039_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1b91c9499b6bf8f32131c187e149b5534cb9e372b0b75a91af3f141d522e351b",
+      "size_bytes": 1683351
+    },
+    {
+      "path": "data/recordings/P039_DC3/P039_DC3_clean.txt",
+      "source": "datasets.P039_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "639d43e74a3c53c3ff326f4927749f461fd4a1356261c968d8adc383f834c7c3",
+      "size_bytes": 1515191
+    },
+    {
+      "path": "data/recordings/P039_DC3/P039_DC3_raw.txt",
+      "source": "datasets.P039_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2b4d83c77e05374977c03879feca017e4e03978b8713b0a69baf4492104b22a8",
+      "size_bytes": 2327787
+    },
+    {
+      "path": "data/recordings/P040_DC1/P040_DC1_clean.txt",
+      "source": "datasets.P040_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "20ddacff10ab7764c65115fbeb5e42fa94fc9ee55b0e48d04c32b7ee5d80b60c",
+      "size_bytes": 1525585
+    },
+    {
+      "path": "data/recordings/P040_DC1/P040_DC1_raw.txt",
+      "source": "datasets.P040_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "440eb3d7ed1cd53d9f75d5caece2e317952938f27e689ab98a6148c426decf4e",
+      "size_bytes": 1516325
+    },
+    {
+      "path": "data/recordings/P040_DC2/P040_DC2_clean.txt",
+      "source": "datasets.P040_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "639c3b22f92df5ee916037fc7a6923938b5f7fd4c0abd5bc6e96ba688e910c83",
+      "size_bytes": 1677051
+    },
+    {
+      "path": "data/recordings/P040_DC2/P040_DC2_raw.txt",
+      "source": "datasets.P040_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b981b788cd905903928c0ef718593a8aa2511c9c5234d299b8c61ef34be15d8f",
+      "size_bytes": 1677051
+    },
+    {
+      "path": "data/recordings/P040_DC3/P040_DC3_clean.txt",
+      "source": "datasets.P040_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c0a8fbb3814827c26327a49f4225b4c1b1dc9b6d0155ae669818f8d438528ffb",
+      "size_bytes": 1651492
+    },
+    {
+      "path": "data/recordings/P040_DC3/P040_DC3_raw.txt",
+      "source": "datasets.P040_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f4324c64cc7a6720ff3e69ec37e825b40047b293b079ea5d079df8e542124b1c",
+      "size_bytes": 1871879
+    },
+    {
+      "path": "data/recordings/P041_DC1/P041_DC1_clean.txt",
+      "source": "datasets.P041_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "444cdb162ba6f3542ae4ae5bfe9bb6cc59e3295daf7cc6a48f14cc5b5f508716",
+      "size_bytes": 1579579
+    },
+    {
+      "path": "data/recordings/P041_DC1/P041_DC1_raw.txt",
+      "source": "datasets.P041_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4913e32e7ef91915d04ec83ef92f126faf092a8af2f12381b9b34a0d8b93dcf8",
+      "size_bytes": 1579579
+    },
+    {
+      "path": "data/recordings/P041_DC2/P041_DC2_clean.txt",
+      "source": "datasets.P041_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0b80c54a43495474e4637b9708004716543b15f210087f54f3dc00f34d48949a",
+      "size_bytes": 1696387
+    },
+    {
+      "path": "data/recordings/P041_DC2/P041_DC2_raw.txt",
+      "source": "datasets.P041_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b6e7900aa3737e897ed614c5c194bd6a3e84a54174c87a860aa1d033dda54e2b",
+      "size_bytes": 1696387
+    },
+    {
+      "path": "data/recordings/P041_DC3/P041_DC3_clean.txt",
+      "source": "datasets.P041_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "af4a5822e508a1ea60244a188441d8986388f1c583e1b623613038907b055717",
+      "size_bytes": 1850444
+    },
+    {
+      "path": "data/recordings/P041_DC3/P041_DC3_raw.txt",
+      "source": "datasets.P041_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4891f695920ad554fcaa28e68cdf22db139090038b341504dacf4e2e4ad552a5",
+      "size_bytes": 2766511
+    },
+    {
+      "path": "data/recordings/P042_DC1/P042_DC1_clean.txt",
+      "source": "datasets.P042_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e09cf776326616b255083897bbb6278f464ab7a3ddfb134a48aa32c908e30fab",
+      "size_bytes": 1526129
+    },
+    {
+      "path": "data/recordings/P042_DC1/P042_DC1_raw.txt",
+      "source": "datasets.P042_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f9c9d13b3bb7da23ea6e3cb485d2c51dbda6b6fc5ecd25a4319542d967da0344",
+      "size_bytes": 1526129
+    },
+    {
+      "path": "data/recordings/P042_DC2/P042_DC2_raw.txt",
+      "source": "datasets.P042_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e274777fc3be55524b393c83996a0c0457bdc7c0f9d0f71710bce507698df442",
+      "size_bytes": 1521520
+    },
+    {
+      "path": "data/recordings/P042_DC3/P042_DC3_clean.txt",
+      "source": "datasets.P042_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "76be3cb407243e1d8bbd83245b69b009ffdc18c3a680705c71f05246fe6bd5b9",
+      "size_bytes": 1697951
+    },
+    {
+      "path": "data/recordings/P042_DC3/P042_DC3_raw.txt",
+      "source": "datasets.P042_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "73f2d32fccf884ba894e7a7f40dc65cd2bf8517c9e346b415c19fddc2e7f4915",
+      "size_bytes": 2767947
+    },
+    {
+      "path": "data/recordings/P043_DC1/P043_DC1_clean.txt",
+      "source": "datasets.P043_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "43ef939053065b50a2195ef5992d8990016bfe5eb182567612b60653147a0fe2",
+      "size_bytes": 1244030
+    },
+    {
+      "path": "data/recordings/P043_DC1/P043_DC1_raw.txt",
+      "source": "datasets.P043_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a24d4f9915595bdf061915bfcf0b9d6b11345bc19a94a0a7e351f128b2e90891",
+      "size_bytes": 1244030
+    },
+    {
+      "path": "data/recordings/P043_DC2/P043_DC2_raw.txt",
+      "source": "datasets.P043_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c7ac89443f48d80741701ec1f745779ca21c4134456220689cf4682eaf148f6f",
+      "size_bytes": 1722340
+    },
+    {
+      "path": "data/recordings/P043_DC3/P043_DC3_clean.txt",
+      "source": "datasets.P043_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ba7af87be0367f2d5c73a231d99062f78179f249e64e343f8eca8a5ac9e9bdad",
+      "size_bytes": 1699015
+    },
+    {
+      "path": "data/recordings/P043_DC3/P043_DC3_raw.txt",
+      "source": "datasets.P043_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f784f337e04402d860d19afa0a4b79d4d7d0cff38ff3c17b5206e62f00944650",
+      "size_bytes": 2777335
+    },
+    {
+      "path": "data/recordings/P044_DC1/P044_DC1_clean.txt",
+      "source": "datasets.P044_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "25a13906dd611676b54ce732e6552669bc8f0b3cf70cc46b9f4322e660d51f18",
+      "size_bytes": 1253324
+    },
+    {
+      "path": "data/recordings/P044_DC1/P044_DC1_raw.txt",
+      "source": "datasets.P044_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "37197a48bfc8f2b399f5d617976c87d8911db3a828af7073d54b5372fa015433",
+      "size_bytes": 1253324
+    },
+    {
+      "path": "data/recordings/P044_DC2/P044_DC2_raw.txt",
+      "source": "datasets.P044_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "82d8a1bb4f75fdcfd099c23cdd3fe9275578fad65d203a873600413119e8062b",
+      "size_bytes": 1737030
+    },
+    {
+      "path": "data/recordings/P044_DC3/P044_DC3_clean.txt",
+      "source": "datasets.P044_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e661c949d8730a8266b7bcd553f6444a0f7888f4844ea4c62d791b0e1e14169d",
+      "size_bytes": 1639199
+    },
+    {
+      "path": "data/recordings/P044_DC3/P044_DC3_raw.txt",
+      "source": "datasets.P044_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2a7d653e1f01fe56b1b28d0263bbd6d56e825ea1a139a90640ef8a10d3e55abf",
+      "size_bytes": 1966454
+    },
+    {
+      "path": "data/recordings/P045_DC1/P045_DC1_clean.txt",
+      "source": "datasets.P045_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "abff38489f6c9cc4ec1d573ffe4b9a58e8c491a75eafe0880fa4d16a1b3f09d1",
+      "size_bytes": 1253688
+    },
+    {
+      "path": "data/recordings/P045_DC1/P045_DC1_raw.txt",
+      "source": "datasets.P045_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "889517282341429902b015ba8fa82d6e6f1c448b58733dad41a4c3b13fb3bf70",
+      "size_bytes": 1253688
+    },
+    {
+      "path": "data/recordings/P045_DC2/P045_DC2_raw.txt",
+      "source": "datasets.P045_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e916d7e636e90681b00350600661333aa8822cf577c41c0da4a796e746507475",
+      "size_bytes": 1674039
+    },
+    {
+      "path": "data/recordings/P045_DC3/P045_DC3_clean.txt",
+      "source": "datasets.P045_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b3a56516a8645a686c61ab5dad7f2ad7cacd69409051b395567d2ac942cee956",
+      "size_bytes": 1565251
+    },
+    {
+      "path": "data/recordings/P045_DC3/P045_DC3_raw.txt",
+      "source": "datasets.P045_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a1040014cdf40b5d20c377359ceb6fdef66eb5fa498a2d90e27205b8f6dcfccd",
+      "size_bytes": 2754374
+    },
+    {
+      "path": "data/recordings/P046_DC1/P046_DC1_clean.txt",
+      "source": "datasets.P046_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e9d494d3a647dd5288b3a6c472ad3bc2e48e1e00c5cefca6b6fa7793fd177f42",
+      "size_bytes": 1269056
+    },
+    {
+      "path": "data/recordings/P046_DC1/P046_DC1_raw.txt",
+      "source": "datasets.P046_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8619ff0fb9e5c709b44dff7b40dea06133b16f7e4e80d4136229b5df0300138e",
+      "size_bytes": 1269056
+    },
+    {
+      "path": "data/recordings/P046_DC2/P046_DC2_raw.txt",
+      "source": "datasets.P046_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "74d03f0e7117a5c038a1772a9a05cb5e2d6ee9cc5a21e162fe278dc02af5236a",
+      "size_bytes": 1728886
+    },
+    {
+      "path": "data/recordings/P046_DC3/P046_DC3_clean.txt",
+      "source": "datasets.P046_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bd0733da4789ed1717d01162ccbffc667ceed1e49b56187876b478311b0b62f1",
+      "size_bytes": 1590310
+    },
+    {
+      "path": "data/recordings/P046_DC3/P046_DC3_raw.txt",
+      "source": "datasets.P046_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e6d12aa98b2985ab9f530460c5e33fc7e84c0cd3bd27421b7ee35a14b0e9ea81",
+      "size_bytes": 1768867
+    },
+    {
+      "path": "data/recordings/P047_DC1/P047_DC1_clean.txt",
+      "source": "datasets.P047_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "26dd746f1b6fafa91a7893bdeb7a221025a7f07406d90449d6169d3fcead20ae",
+      "size_bytes": 1236978
+    },
+    {
+      "path": "data/recordings/P047_DC1/P047_DC1_raw.txt",
+      "source": "datasets.P047_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "642a7988c1e23a65a9069da5c4f0a36a3eb4c04119461c165e6e8b624882809e",
+      "size_bytes": 1236978
+    },
+    {
+      "path": "data/recordings/P047_DC2/P047_DC2_raw.txt",
+      "source": "datasets.P047_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9d87faf4c42fbe231c2b1c6a5fc719b504dc6b2a7b80e50b962878cf968a2061",
+      "size_bytes": 1844547
+    },
+    {
+      "path": "data/recordings/P047_DC3/P047_DC3_clean.txt",
+      "source": "datasets.P047_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c8b65585f3826b7bc40a07830fae3ef04ec6002275df0f1784be2ea93efe4b6b",
+      "size_bytes": 1671136
+    },
+    {
+      "path": "data/recordings/P047_DC3/P047_DC3_raw.txt",
+      "source": "datasets.P047_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a4058c80b958e34824d9d1f32394a95e9b9d47ab98256f8d85e01ffc355b0ff7",
+      "size_bytes": 2761566
+    },
+    {
+      "path": "data/recordings/P048_DC1/P048_DC1_clean.txt",
+      "source": "datasets.P048_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "008fa57b7ab96a36a6ce1e49717103833f8f071a9ee68ed56829243ba51bc415",
+      "size_bytes": 1289512
+    },
+    {
+      "path": "data/recordings/P048_DC1/P048_DC1_raw.txt",
+      "source": "datasets.P048_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bb8f0366440ccb939cc651b74b8e056905bbc6ca82d3c4040b6d3a374379405b",
+      "size_bytes": 1289512
+    },
+    {
+      "path": "data/recordings/P048_DC2/P048_DC2_raw.txt",
+      "source": "datasets.P048_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e82c826f8c8387b995dc24f33ede2832c4157f1832e0a1e829e5a8a73558a08c",
+      "size_bytes": 1750981
+    },
+    {
+      "path": "data/recordings/P048_DC3/P048_DC3_clean.txt",
+      "source": "datasets.P048_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b1940dc1f13c140c5728d1e82f1c1f415b3a6f1c91dfbe099a9a66a59f6692a7",
+      "size_bytes": 1750703
+    },
+    {
+      "path": "data/recordings/P048_DC3/P048_DC3_raw.txt",
+      "source": "datasets.P048_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b391a28440349d690895a5f73d29e3a3d78dd1edf9bd88172e4b89a8ed0b569b",
+      "size_bytes": 2828448
+    },
+    {
+      "path": "data/recordings/P049_DC1/P049_DC1_clean.txt",
+      "source": "datasets.P049_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c7ad9a26e241435d30bdf864a204d9c43d5e388fe14c7b96a0bc6c13f993805e",
+      "size_bytes": 1263780
+    },
+    {
+      "path": "data/recordings/P049_DC1/P049_DC1_raw.txt",
+      "source": "datasets.P049_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "eb963b4a316386dfeefe51f3997ddfc22ccccc64c82aed4f70ce42a4764901cd",
+      "size_bytes": 1263780
+    },
+    {
+      "path": "data/recordings/P049_DC2/P049_DC2_raw.txt",
+      "source": "datasets.P049_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3b73d65a18dbec96cf65946a845ebd7b0bd95df9696cb78394e1086bd6fae48c",
+      "size_bytes": 1603387
+    },
+    {
+      "path": "data/recordings/P049_DC3/P049_DC3_clean.txt",
+      "source": "datasets.P049_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e04917e8e111cb8ecf41f64553e418c711ec393331a882585426dbfb877fc1b4",
+      "size_bytes": 1690740
+    },
+    {
+      "path": "data/recordings/P049_DC3/P049_DC3_raw.txt",
+      "source": "datasets.P049_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "db40a3ff8f267ff2028e9f975dd0a70e43fcb65ad77dd02a8123d5ffa6938805",
+      "size_bytes": 1872870
+    },
+    {
+      "path": "data/recordings/P050_DC1/P050_DC1_clean.txt",
+      "source": "datasets.P050_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "01e146d8f14510ede32bdd989ebc0844000e0afa3ef7fdefacace10120fcac82",
+      "size_bytes": 1280941
+    },
+    {
+      "path": "data/recordings/P050_DC1/P050_DC1_raw.txt",
+      "source": "datasets.P050_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1ef36b9c7803ff583b83ca0e83a651ef0a4fbdf9982dc941abc0e286919462c3",
+      "size_bytes": 1280941
+    },
+    {
+      "path": "data/recordings/P050_DC3/P050_DC3_clean.txt",
+      "source": "datasets.P050_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ef6812122300cd82bbb9c46de264a90c087ecc1c92d98e85c13fffd23f687cf1",
+      "size_bytes": 1897930
+    },
+    {
+      "path": "data/recordings/P050_DC3/P050_DC3_raw.txt",
+      "source": "datasets.P050_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ededd0f9335d944533e1e44bce962258bf8cec68c5e8e6da4b52f8f433aab60d",
+      "size_bytes": 3059219
+    },
+    {
+      "path": "data/recordings/P051_DC1/P051_DC1_clean.txt",
+      "source": "datasets.P051_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "07f244e74a3bf4a624e6722f7dde56483e9717fd97ae35a22a105447454554b2",
+      "size_bytes": 1272995
+    },
+    {
+      "path": "data/recordings/P051_DC1/P051_DC1_raw.txt",
+      "source": "datasets.P051_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5b62a65d37a878edeb16e160034a4179202adc06eca904599a44e5684aa2aa6d",
+      "size_bytes": 1272995
+    },
+    {
+      "path": "data/recordings/P051_DC2/P051_DC2_raw.txt",
+      "source": "datasets.P051_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "78eaa328fa98e0e2d66c389f3cac016827ce2bf35236cc321b7f0cff23e833b2",
+      "size_bytes": 1665991
+    },
+    {
+      "path": "data/recordings/P051_DC3/P051_DC3_clean.txt",
+      "source": "datasets.P051_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8db0575a5d2b8e59b4fb632eeecbf7050062cc84acbc4a6a4f9083e38a69423d",
+      "size_bytes": 1896752
+    },
+    {
+      "path": "data/recordings/P051_DC3/P051_DC3_raw.txt",
+      "source": "datasets.P051_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f72849167c686dd566fc1dcb70edac9471b58e2c72f0f314dfbd9625f9eddc8c",
+      "size_bytes": 3062138
+    },
+    {
+      "path": "data/recordings/P052_DC1/P052_DC1_raw.txt",
+      "source": "datasets.P052_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2b4d17105d918f45bb8256027f1c67d27d42aedc756febe957be2f2c26eba9bb",
+      "size_bytes": 1217528
+    },
+    {
+      "path": "data/recordings/P053_DC1/P053_DC1_raw.txt",
+      "source": "datasets.P053_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c0b39f23ffab7ae2903328806ddc1da2c923a252954901c1edc967caa7af6758",
+      "size_bytes": 1192039
+    },
+    {
+      "path": "data/recordings/P053_DC2/P053_DC2_raw.txt",
+      "source": "datasets.P053_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "509d83f0190c0ab6d421796c93fcba852f784f7998ffa507d0ab752cd2dbc9a3",
+      "size_bytes": 1742686
+    },
+    {
+      "path": "data/recordings/P053_DC3/P053_DC3_clean.txt",
+      "source": "datasets.P053_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5e22125abf499ad6389af18bd3f59c43b555fea48104545f6c5a8533c11898f8",
+      "size_bytes": 1740286
+    },
+    {
+      "path": "data/recordings/P053_DC3/P053_DC3_raw.txt",
+      "source": "datasets.P053_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fd9753ca80eaddf737897908e4ddf946b3657df5ea0036470bf17bf276d76323",
+      "size_bytes": 2834083
+    },
+    {
+      "path": "data/recordings/P054_DC1/P054_DC1_clean.txt",
+      "source": "datasets.P054_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ee965bf903f2a3161f48f19a921d9ede7d28a49945d8ffb6d38a02b3036696b0",
+      "size_bytes": 1262356
+    },
+    {
+      "path": "data/recordings/P054_DC1/P054_DC1_raw.txt",
+      "source": "datasets.P054_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2dafc23bd6feb58c45a39eac72cdc67cf5b611552f94b65351c8847458b9635a",
+      "size_bytes": 1262356
+    },
+    {
+      "path": "data/recordings/P054_DC2/P054_DC2_raw.txt",
+      "source": "datasets.P054_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9b1c33cc1eaa1bfc381a78ef72db95b71b2532eff96d103948b3502607535b5b",
+      "size_bytes": 1715007
+    },
+    {
+      "path": "data/recordings/P054_DC3/P054_DC3_clean.txt",
+      "source": "datasets.P054_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "230cc343f524a1f36cbd12e04e8836e91d7cf8de480d4c5996f01de5d2918586",
+      "size_bytes": 1730204
+    },
+    {
+      "path": "data/recordings/P054_DC3/P054_DC3_raw.txt",
+      "source": "datasets.P054_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4ccb5a4f363e8ae1caacdd82bce1bfc721d4089bdb8fc17a60310c4a6d48590c",
+      "size_bytes": 2827358
+    },
+    {
+      "path": "data/recordings/P055_DC1/P055_DC1_raw.txt",
+      "source": "datasets.P055_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a2de5bd654ed10f49164433657caecce168bad83172ed567baa8ebf8051f7a88",
+      "size_bytes": 1195241
+    },
+    {
+      "path": "data/recordings/P055_DC3/P055_DC3_clean.txt",
+      "source": "datasets.P055_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9bb2ef3e3268700b7577513f8136dd863a48fe83c889cc7e4874afbb00582305",
+      "size_bytes": 1694038
+    },
+    {
+      "path": "data/recordings/P055_DC3/P055_DC3_raw.txt",
+      "source": "datasets.P055_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b9f319da84294dad2cb003d9b657cc5cc01e6a68f31ddc32e2414a2eea4966f1",
+      "size_bytes": 2584615
+    },
+    {
+      "path": "data/recordings/P056_DC1/P056_DC1_raw.txt",
+      "source": "datasets.P056_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2918518965d3960d59219961bffcff97d186245bdbae227a4b55338ac57f7796",
+      "size_bytes": 1258301
+    },
+    {
+      "path": "data/recordings/P057_DC1/P057_DC1_clean.txt",
+      "source": "datasets.P057_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9b66464f12919373dd3e22d08e22cfb762e1f90a3205a79c1fffe25132915745",
+      "size_bytes": 1249020
+    },
+    {
+      "path": "data/recordings/P057_DC1/P057_DC1_raw.txt",
+      "source": "datasets.P057_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6335685abc9857309820dc668642634ddf66f52082e13d6ca8169948a21bb01f",
+      "size_bytes": 1249020
+    },
+    {
+      "path": "data/recordings/P057_DC2/P057_DC2_raw.txt",
+      "source": "datasets.P057_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9a42eafe2a2d0b9da94eb7b28e415975d80aef4d854c94855b04a6358837d4db",
+      "size_bytes": 1724665
+    },
+    {
+      "path": "data/recordings/P057_DC3/P057_DC3_clean.txt",
+      "source": "datasets.P057_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f9feeb6978575f849d274b649284520b1eb78bd2037d36c3cf16d5c8b9bf92f0",
+      "size_bytes": 1718664
+    },
+    {
+      "path": "data/recordings/P057_DC3/P057_DC3_raw.txt",
+      "source": "datasets.P057_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "183b893886d7cec565c2bf680360a59536641b9f22b73ed261525896735e449d",
+      "size_bytes": 2883614
+    },
+    {
+      "path": "data/recordings/P058_DC1/P058_DC1_clean.txt",
+      "source": "datasets.P058_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c011e1802573ed899ad53cc1d188ecee19d21e9483601223e8a6899ab5894166",
+      "size_bytes": 1249114
+    },
+    {
+      "path": "data/recordings/P058_DC1/P058_DC1_raw.txt",
+      "source": "datasets.P058_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d15da9630c25b4bef9e01ab8ef800dcf5f9e904f1b255559f4f7db935f154f1f",
+      "size_bytes": 1249114
+    },
+    {
+      "path": "data/recordings/P058_DC2/P058_DC2_raw.txt",
+      "source": "datasets.P058_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5e4616b4cfb340a802075cde2fdf8bfc149a68108dac600dcecc69fe390dfb25",
+      "size_bytes": 1736983
+    },
+    {
+      "path": "data/recordings/P058_DC3/P058_DC3_clean.txt",
+      "source": "datasets.P058_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "729a6934ef1a5ebdce789c8f38214fb12a11c48d06ad4d2ce98572f8dfa2b2e1",
+      "size_bytes": 1728308
+    },
+    {
+      "path": "data/recordings/P058_DC3/P058_DC3_raw.txt",
+      "source": "datasets.P058_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "25079aee33cbffa42d8c31c0614c7460b057cff19def90c602294b0d12b03371",
+      "size_bytes": 2897618
+    },
+    {
+      "path": "data/recordings/P059_DC1/P059_DC1_clean.txt",
+      "source": "datasets.P059_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6594a34bff09776ad25b4a71cee8cec4fd1d4afd08d690685b66b4d83628f57d",
+      "size_bytes": 1261507
+    },
+    {
+      "path": "data/recordings/P059_DC1/P059_DC1_raw.txt",
+      "source": "datasets.P059_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5922a3909ad027b83099240ccd1f94983b0cb01416721b44f4f44c595ab07621",
+      "size_bytes": 1261507
+    },
+    {
+      "path": "data/recordings/P059_DC2/P059_DC2_raw.txt",
+      "source": "datasets.P059_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "be72f17f19f856585190f70765680d4f85227484161a6fbf53de3f81338fee77",
+      "size_bytes": 1720809
+    },
+    {
+      "path": "data/recordings/P059_DC3/P059_DC3_clean.txt",
+      "source": "datasets.P059_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "957227caf1d1c23988c187042e44025f413c34b31720a514995f1c9c0f6f6af6",
+      "size_bytes": 1639559
+    },
+    {
+      "path": "data/recordings/P059_DC3/P059_DC3_raw.txt",
+      "source": "datasets.P059_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "76eb47e89e365b5ad932e3187fd291070f69446b01b9c580912936efaa0b0bfc",
+      "size_bytes": 2932449
+    },
+    {
+      "path": "data/recordings/P060_DC1/P060_DC1_clean.txt",
+      "source": "datasets.P060_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b582366881575d6c7e52874e46718fff60a32eed5d1468ac5f846147fc871be5",
+      "size_bytes": 1207911
+    },
+    {
+      "path": "data/recordings/P060_DC1/P060_DC1_raw.txt",
+      "source": "datasets.P060_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5c700dd3fab5bda050d07a4e43f8de17a6ba6241f7ffc8bf51aaea9a507dbe81",
+      "size_bytes": 1207911
+    },
+    {
+      "path": "data/recordings/P060_DC2/P060_DC2_raw.txt",
+      "source": "datasets.P060_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1f2d4e79fed939e80a63c1828688e471bbcfa31f5efd6fa13ecb47efd96c956d",
+      "size_bytes": 1742392
+    },
+    {
+      "path": "data/recordings/P060_DC3/P060_DC3_clean.txt",
+      "source": "datasets.P060_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8505df3bb03105cf6eacaaf189a38f420720401fcd81fe3df8a06429d602c69a",
+      "size_bytes": 1627520
+    },
+    {
+      "path": "data/recordings/P060_DC3/P060_DC3_raw.txt",
+      "source": "datasets.P060_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "837c819659b2b59722586b3b1e41a406dfc7b66aee7fa41043912997e3c32f1a",
+      "size_bytes": 1810638
+    },
+    {
+      "path": "data/recordings/P061_DC1/P061_DC1_clean.txt",
+      "source": "datasets.P061_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "311032c361f127ae1e2983085aa19dd000619e534acf5183ccce17bd8633b033",
+      "size_bytes": 1261941
+    },
+    {
+      "path": "data/recordings/P061_DC1/P061_DC1_raw.txt",
+      "source": "datasets.P061_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "eea4bc3ec5d98f9361fcc583cc0435a39926ae92e23b36e766aac8ef25b055a1",
+      "size_bytes": 1261941
+    },
+    {
+      "path": "data/recordings/P061_DC2/P061_DC2_raw.txt",
+      "source": "datasets.P061_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3428672a1b77102850134a53532acad73eac780b6ca939c2bc55f957a85dd1d9",
+      "size_bytes": 1743985
+    },
+    {
+      "path": "data/recordings/P061_DC3/P061_DC3_clean.txt",
+      "source": "datasets.P061_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "39232eaea1514a1528ffee8cad372d87c3a17e6ad4975b06d9cf1f8d268b9005",
+      "size_bytes": 1702777
+    },
+    {
+      "path": "data/recordings/P061_DC3/P061_DC3_raw.txt",
+      "source": "datasets.P061_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3e6ae4f54f4d14eb0017948e128eaa52e303e4dfdc33ef16ad473dac7f876a5a",
+      "size_bytes": 1852501
+    },
+    {
+      "path": "data/recordings/P062_DC1/P062_DC1_clean.txt",
+      "source": "datasets.P062_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "74ecf864576183949628d3a4df1fd7d3586e8892002ac241d8f4884f8707e444",
+      "size_bytes": 1266357
+    },
+    {
+      "path": "data/recordings/P062_DC1/P062_DC1_raw.txt",
+      "source": "datasets.P062_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b04c702b7c5177ea12223fbd29b65713879d1c69a6f9b5d9e93f2314cf059dfa",
+      "size_bytes": 1266357
+    },
+    {
+      "path": "data/recordings/P062_DC2/P062_DC2_raw.txt",
+      "source": "datasets.P062_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c6604f3ee2fd421bdd7136a401123f00012edf97861dd8fb465a09dfb835dc0b",
+      "size_bytes": 1750695
+    },
+    {
+      "path": "data/recordings/P062_DC3/P062_DC3_clean.txt",
+      "source": "datasets.P062_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c9e3c8110655c5dbb1b0253b89dfc09cabcecabca728ce839fb9ba7c686f05f9",
+      "size_bytes": 1712618
+    },
+    {
+      "path": "data/recordings/P062_DC3/P062_DC3_raw.txt",
+      "source": "datasets.P062_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "66945c7948a3b899e27569f567aee80a42681f83764509f54335b00ff330178a",
+      "size_bytes": 1862059
+    },
+    {
+      "path": "data/recordings/P063_DC1/P063_DC1_clean.txt",
+      "source": "datasets.P063_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5eaab349f00788a308616e70d3ed9b47e794d3ab075f3205ad7fc596e25f9053",
+      "size_bytes": 1414233
+    },
+    {
+      "path": "data/recordings/P063_DC1/P063_DC1_raw.txt",
+      "source": "datasets.P063_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "66a7b029c194c05f0ab828393786ed0765eeb4a228bdf0c9471588eeff76c381",
+      "size_bytes": 1427739
+    },
+    {
+      "path": "data/recordings/P063_DC2/P063_DC2_raw.txt",
+      "source": "datasets.P063_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bc0cb4c1448168f505fa27b322656c92d5635c3c727dceec6cf761c37d6ab2e6",
+      "size_bytes": 1741102
+    },
+    {
+      "path": "data/recordings/P063_DC3/P063_DC3_clean.txt",
+      "source": "datasets.P063_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6972b2e0ea1f86f9956c31f0b44637061cb6b06208401646e117b376d7b679e7",
+      "size_bytes": 1998596
+    },
+    {
+      "path": "data/recordings/P063_DC3/P063_DC3_raw.txt",
+      "source": "datasets.P063_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b024e03eb455ffdd33e17493bce10b54074978d191c81e2b2bf0b624051660b6",
+      "size_bytes": 1998479
+    },
+    {
+      "path": "data/recordings/P064_DC1/P064_DC1_clean.txt",
+      "source": "datasets.P064_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "95a3e97e8da65d6f7044646b2f0c0712c15581cece1ceb955e83cff270b21cce",
+      "size_bytes": 1262984
+    },
+    {
+      "path": "data/recordings/P064_DC1/P064_DC1_raw.txt",
+      "source": "datasets.P064_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3bf0f047a5da20159deadc8df950c23d44a346e7c969525e8de16ac0a06d5f13",
+      "size_bytes": 1262984
+    },
+    {
+      "path": "data/recordings/P064_DC2/P064_DC2_clean.txt",
+      "source": "datasets.P064_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7ff844ce7cf76fb85732b0c8f26d93c58243be3593de55fd6e166237fabfd014",
+      "size_bytes": 1728045
+    },
+    {
+      "path": "data/recordings/P064_DC2/P064_DC2_raw.txt",
+      "source": "datasets.P064_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "064d740b7b1952c0fd86d8cf7326f2085efb837df9d5f259d7a756a03f046f6f",
+      "size_bytes": 1728045
+    },
+    {
+      "path": "data/recordings/P064_DC3/P064_DC3_clean.txt",
+      "source": "datasets.P064_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "87598212d5222ebaa6925c66db685b0456b0c545cf770987e3df580d1a00b0f7",
+      "size_bytes": 1916348
+    },
+    {
+      "path": "data/recordings/P064_DC3/P064_DC3_raw.txt",
+      "source": "datasets.P064_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "23a108f8f4f0d35248dc25067ed4d431e23e3ac4bc70ed134f112963f69cb822",
+      "size_bytes": 3078517
+    },
+    {
+      "path": "data/recordings/P065_DC1/P065_DC1_clean.txt",
+      "source": "datasets.P065_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a8fbd3ab51b3c2bd42c2eecde84b254ffe5ec241e802ec9cdfaa1ceb7de73b58",
+      "size_bytes": 1257571
+    },
+    {
+      "path": "data/recordings/P065_DC1/P065_DC1_raw.txt",
+      "source": "datasets.P065_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d716b17fdbbcc3a4f23d1f5bb4bd228c63dffcf46e5d5111d197a02d00bde853",
+      "size_bytes": 1257571
+    },
+    {
+      "path": "data/recordings/P066_DC2/P066_DC2_clean.txt",
+      "source": "datasets.P066_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "53a87466cd53e339fae2a2cfb00b402d7ea24761d67cd4251d378d747402e312",
+      "size_bytes": 1502314
+    },
+    {
+      "path": "data/recordings/P066_DC2/P066_DC2_raw.txt",
+      "source": "datasets.P066_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "407720d2d5097af0a70d2816faaab53fdac801c1d8acd6eb199eef7c8360c0f2",
+      "size_bytes": 1934532
+    },
+    {
+      "path": "data/recordings/P067_DC1/P067_DC1_clean.txt",
+      "source": "datasets.P067_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4f94e428c76deee825c90d783116236b2987cfd1969db749a61cba713bd04ea0",
+      "size_bytes": 1117479
+    },
+    {
+      "path": "data/recordings/P067_DC1/P067_DC1_raw.txt",
+      "source": "datasets.P067_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4b168d1adc71449f959904993e0fb924d3f9bcbbe28990aa6633ff2064f6fe39",
+      "size_bytes": 1279631
+    },
+    {
+      "path": "data/recordings/P067_DC2/P067_DC2_raw.txt",
+      "source": "datasets.P067_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "367fdd9981de8244dc47df74d5a4ffb71803b712b952732514229cdc3da79645",
+      "size_bytes": 1512431
+    },
+    {
+      "path": "data/recordings/P067_DC3/P067_DC3_clean.txt",
+      "source": "datasets.P067_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "eee52d8ec2efc02ae94125670d73b2986db16ede8521cb50bd6ed9dc381a55c8",
+      "size_bytes": 1819377
+    },
+    {
+      "path": "data/recordings/P067_DC3/P067_DC3_raw.txt",
+      "source": "datasets.P067_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "245319e859c8320a64f600b3408c311b49d38f9626e81d911763e7f8dd2a09a1",
+      "size_bytes": 1819378
+    },
+    {
+      "path": "data/recordings/P068_DC1/P068_DC1_clean.txt",
+      "source": "datasets.P068_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bbb9b2585e73b0aca0f7efe2faf4ff2cec92eac55986c71c92ceee2c0a824ef1",
+      "size_bytes": 1673025
+    },
+    {
+      "path": "data/recordings/P068_DC1/P068_DC1_raw.txt",
+      "source": "datasets.P068_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d14459a8b8066b1276bbaf65f49ac0bbcbd706ef291e0be813a4fa569b2bbbe7",
+      "size_bytes": 1892518
+    },
+    {
+      "path": "data/recordings/P068_DC2/P068_DC2_raw.txt",
+      "source": "datasets.P068_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "df956ed5a9a3eb8871ec2061b33ef9329725b2635c13fadfef6b1c6ec82051aa",
+      "size_bytes": 1535695
+    },
+    {
+      "path": "data/recordings/P068_DC3/P068_DC3_clean.txt",
+      "source": "datasets.P068_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a465389f1dbd5b97161aa08fb93c89795724417b4489e61287832c3c508d14f6",
+      "size_bytes": 1867201
+    },
+    {
+      "path": "data/recordings/P068_DC3/P068_DC3_raw.txt",
+      "source": "datasets.P068_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f4c85e6f40fd2545ce12bc276aee7d3029a9eca86a3db760968e19c385b731fb",
+      "size_bytes": 1867201
+    },
+    {
+      "path": "data/recordings/P069_DC1/P069_DC1_clean.txt",
+      "source": "datasets.P069_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "db00d7e49ce7afaa63c81e43cc1d1894b3f2b9bd1bcc84363552099223268a84",
+      "size_bytes": 1670086
+    },
+    {
+      "path": "data/recordings/P069_DC1/P069_DC1_raw.txt",
+      "source": "datasets.P069_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "80ad6ca4eca623fea9f056a2ab38d3b0eb4c9b745c97a9a4cc3db4c407043fae",
+      "size_bytes": 1878187
+    },
+    {
+      "path": "data/recordings/P069_DC2/P069_DC2_raw.txt",
+      "source": "datasets.P069_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4e271af27cf41cdaa2f5078e554d1d40ac48dcc77290e1321b59efd8844a3a2f",
+      "size_bytes": 1532911
+    },
+    {
+      "path": "data/recordings/P069_DC3/P069_DC3_clean.txt",
+      "source": "datasets.P069_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4f885ae5176ad6160702940da785c9fdd67f216f8125ba7c833c218e486949ef",
+      "size_bytes": 1687098
+    },
+    {
+      "path": "data/recordings/P069_DC3/P069_DC3_raw.txt",
+      "source": "datasets.P069_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "88e753df91dcec31afbd1ec8815c3560cf03b00148d7c9ad9bf833ac9ef82279",
+      "size_bytes": 1687098
+    },
+    {
+      "path": "data/recordings/P071_DC1/P071_DC1_clean.txt",
+      "source": "datasets.P071_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "01ee8a600335fbda28d07ed16f945f7d28002530d4f00326cc51027f554a8567",
+      "size_bytes": 1674900
+    },
+    {
+      "path": "data/recordings/P071_DC1/P071_DC1_raw.txt",
+      "source": "datasets.P071_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "593947ee84cd49bbe207eec6008492459496d322f14a912bf87277af8305c210",
+      "size_bytes": 1844125
+    },
+    {
+      "path": "data/recordings/P072_DC1/P072_DC1_clean.txt",
+      "source": "datasets.P072_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "548fdf170be5cd0e866bcccd2a1793150be17db6158b9fe70c80a7f81b913d5c",
+      "size_bytes": 1506410
+    },
+    {
+      "path": "data/recordings/P072_DC1/P072_DC1_raw.txt",
+      "source": "datasets.P072_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "eda87f7e8c95428aa54d938e056aefcc640478dafefe09a2ece27fd91a68a638",
+      "size_bytes": 1671868
+    },
+    {
+      "path": "data/recordings/P073_DC1/P073_DC1_clean.txt",
+      "source": "datasets.P073_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ac7e5065eae994228c73b9b4b0cd2fd84a3e82250479dde4dbe76a68a5579746",
+      "size_bytes": 1664454
+    },
+    {
+      "path": "data/recordings/P073_DC1/P073_DC1_raw.txt",
+      "source": "datasets.P073_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8c19fa06854bf9a6c35759bfe9bad0aa2495513af2ff3a2dfafa17cbe1ef8d76",
+      "size_bytes": 1880256
+    },
+    {
+      "path": "data/recordings/P073_DC2/P073_DC2_raw.txt",
+      "source": "datasets.P073_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "97f0eff3f17e9847d9412a7f8c60b8c7755a1d9d9e8a4eb980acd5a2ce2b8761",
+      "size_bytes": 1558138
+    },
+    {
+      "path": "data/recordings/P073_DC3/P073_DC3_clean.txt",
+      "source": "datasets.P073_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9a3780bf3747e4089b151c6ebcc70d14948d13f1a45264c4f531ec5c6c76fd6e",
+      "size_bytes": 1879445
+    },
+    {
+      "path": "data/recordings/P073_DC3/P073_DC3_raw.txt",
+      "source": "datasets.P073_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f0d9e6baedc696f10135d04ba74048a940db19099a34763d397b7aec992e4f37",
+      "size_bytes": 1879445
+    },
+    {
+      "path": "data/recordings/P074_DC1/P074_DC1_clean.txt",
+      "source": "datasets.P074_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cb34fd40e6952ddc63bdeea4d312d3505f9d94b3d1c539446589a7a46d0ef15b",
+      "size_bytes": 1669749
+    },
+    {
+      "path": "data/recordings/P074_DC1/P074_DC1_raw.txt",
+      "source": "datasets.P074_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b3a71169f4c1885cec4d537846bff05e2fdcb950439822e450ee20dcebb18105",
+      "size_bytes": 1885088
+    },
+    {
+      "path": "data/recordings/P074_DC2/P074_DC2_raw.txt",
+      "source": "datasets.P074_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "183e30d5bf4c9640c163b036b6992c001472b4a765feb09f78798cf5041cff4d",
+      "size_bytes": 1585801
+    },
+    {
+      "path": "data/recordings/P074_DC3/P074_DC3_clean.txt",
+      "source": "datasets.P074_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "71fc5f5021c6c5afdd55e2a2bc55aca6eb3ee58463ed778f633e35c2440e1c81",
+      "size_bytes": 1878820
+    },
+    {
+      "path": "data/recordings/P074_DC3/P074_DC3_raw.txt",
+      "source": "datasets.P074_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "60740876fd41f2bd687812f1b349f1a1f7beb47acea964cd1503bbd87b406a9b",
+      "size_bytes": 1878820
+    },
+    {
+      "path": "data/recordings/P075_DC1/P075_DC1_clean.txt",
+      "source": "datasets.P075_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b47d0d47c9e6eec5e944fab48ebe012b6981f25c887badca934b6e5b8e672b70",
+      "size_bytes": 1667508
+    },
+    {
+      "path": "data/recordings/P075_DC1/P075_DC1_raw.txt",
+      "source": "datasets.P075_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b1649ee03d7286a11b849ee38675f362f8ea2a7beac230dbe10782ab18a620f6",
+      "size_bytes": 1885153
+    },
+    {
+      "path": "data/recordings/P075_DC2/P075_DC2_raw.txt",
+      "source": "datasets.P075_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5dcaed858cb957b42d09ec613e006240baa384e5747e08754179fdbf207bafbf",
+      "size_bytes": 1504061
+    },
+    {
+      "path": "data/recordings/P075_DC3/P075_DC3_clean.txt",
+      "source": "datasets.P075_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ad0888d89c046507cb22190d63a1824bcab77e5fc15ef216c581624e70aae2f5",
+      "size_bytes": 1860844
+    },
+    {
+      "path": "data/recordings/P075_DC3/P075_DC3_raw.txt",
+      "source": "datasets.P075_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9a630f931272d762edaf5a177b5f20a49033fbd0b3fa5d1d11ca602b62a9ce20",
+      "size_bytes": 1860844
+    },
+    {
+      "path": "data/recordings/P076_DC1/P076_DC1_clean.txt",
+      "source": "datasets.P076_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3d631fa7af3ceecca5ec412466fdd20f24ea5952cb86bfac29a97f1efa1b9cca",
+      "size_bytes": 1654711
+    },
+    {
+      "path": "data/recordings/P076_DC1/P076_DC1_raw.txt",
+      "source": "datasets.P076_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fc506e46b356e305ac33a467acd67772a26ab09ed82156e0589fff618ae02544",
+      "size_bytes": 1812551
+    },
+    {
+      "path": "data/recordings/P076_DC2/P076_DC2_raw.txt",
+      "source": "datasets.P076_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "77c5f621ac99f4e70b81c46c414814789cf8abdd77c8771ca778ca3c4e84d034",
+      "size_bytes": 1488237
+    },
+    {
+      "path": "data/recordings/P076_DC3/P076_DC3_clean.txt",
+      "source": "datasets.P076_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1535481232cf552faada2b51f9e20cd78a1eb45db1f6854deda881607124cd5d",
+      "size_bytes": 1831603
+    },
+    {
+      "path": "data/recordings/P076_DC3/P076_DC3_raw.txt",
+      "source": "datasets.P076_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2c12117eda73643f1acb43a8679f64a6a7d5c3689f55e984ffe120881836eac6",
+      "size_bytes": 1831603
+    },
+    {
+      "path": "data/recordings/P078_DC1/P078_DC1_clean.txt",
+      "source": "datasets.P078_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5506232bbeb5c83883b30eb62414e183c55cc664abea201e7c49e6c11188609d",
+      "size_bytes": 1664454
+    },
+    {
+      "path": "data/recordings/P078_DC1/P078_DC1_raw.txt",
+      "source": "datasets.P078_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "101995fa53eff3fd7e00d8f96951015d000564e96a888f5cfb908b1891b3d6a9",
+      "size_bytes": 1664454
+    },
+    {
+      "path": "data/recordings/P079_DC1/P079_DC1_clean.txt",
+      "source": "datasets.P079_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "16862c66719d32984c3d009d65747938f1ec803b55a3f1085f3d2152a092cbd7",
+      "size_bytes": 1670437
+    },
+    {
+      "path": "data/recordings/P079_DC1/P079_DC1_raw.txt",
+      "source": "datasets.P079_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d42c4064e911f225c485ab8db1f846e475bc1c6ba017e95d10eb6156e76c4c93",
+      "size_bytes": 1874820
+    },
+    {
+      "path": "data/recordings/P079_DC2/P079_DC2_raw.txt",
+      "source": "datasets.P079_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3644b49c8ea667dc5cfb9971071d5aea5b3f2ea8182c5dd6805174cc9eaef048",
+      "size_bytes": 1560648
+    },
+    {
+      "path": "data/recordings/P079_DC3/P079_DC3_clean.txt",
+      "source": "datasets.P079_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ebfe7d5fad064a634d20c34d220d8a995a7f652d1f55479cc8110253ca9655cb",
+      "size_bytes": 1852399
+    },
+    {
+      "path": "data/recordings/P079_DC3/P079_DC3_raw.txt",
+      "source": "datasets.P079_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "dcc0e4bd93af71d518a2290d2c9934edfaa9d0c7a26a68bf8f2eb3f4feda2231",
+      "size_bytes": 1852399
+    },
+    {
+      "path": "data/recordings/P080_DC1/P080_DC1_clean.txt",
+      "source": "datasets.P080_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b8ada36dfba613cd42fd0f392e63df9c805cb12b39ab3f00aaffb861f2d63d8c",
+      "size_bytes": 1683220
+    },
+    {
+      "path": "data/recordings/P080_DC1/P080_DC1_raw.txt",
+      "source": "datasets.P080_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "65ca10984d758e3f238cd270bb55e4402c53a938d8295dca5eace4652f8d273c",
+      "size_bytes": 1893677
+    },
+    {
+      "path": "data/recordings/P080_DC2/P080_DC2_raw.txt",
+      "source": "datasets.P080_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e5fd00c71b72a90f80034d0265f1475559ac76b570383dd252b2c310e0839870",
+      "size_bytes": 1577269
+    },
+    {
+      "path": "data/recordings/P080_DC3/P080_DC3_clean.txt",
+      "source": "datasets.P080_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3f985bb099f5e6461fd40391f9dd84caf6318e920ba954a9bdf1c06a55325f47",
+      "size_bytes": 1889804
+    },
+    {
+      "path": "data/recordings/P080_DC3/P080_DC3_raw.txt",
+      "source": "datasets.P080_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "220ee89f0e1999acf4d95b4452c9b79816b0b550164fc7a978fc4972e02976bd",
+      "size_bytes": 1889804
+    },
+    {
+      "path": "data/recordings/P081_DC1/P081_DC1_clean.txt",
+      "source": "datasets.P081_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4ee1c8f974a46fa76bd2b9244181bf547df49544fdfde3f1ae232833c390fd59",
+      "size_bytes": 1651941
+    },
+    {
+      "path": "data/recordings/P081_DC1/P081_DC1_raw.txt",
+      "source": "datasets.P081_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f8eb9dca4cf0c5f68b17f917f1bc8793b0996ad8e76e8b9bbaff3ceb8656a876",
+      "size_bytes": 1760868
+    },
+    {
+      "path": "data/recordings/P081_DC2/P081_DC2_raw.txt",
+      "source": "datasets.P081_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7fa90f69cfe8032503bdf1a508080980cee6ce937b692ed4d848c6af22817e65",
+      "size_bytes": 1501443
+    },
+    {
+      "path": "data/recordings/P081_DC3/P081_DC3_clean.txt",
+      "source": "datasets.P081_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b690884750d1a6f043140b9b3e0fc3a2debe72d511a8ec4973aa42825809ad3b",
+      "size_bytes": 1824316
+    },
+    {
+      "path": "data/recordings/P081_DC3/P081_DC3_raw.txt",
+      "source": "datasets.P081_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "af3244c258d7a358392e35b6e8fce40ac1c112b30abda381ff2c633e504c1974",
+      "size_bytes": 1824316
+    },
+    {
+      "path": "data/recordings/P082_DC1/P082_DC1_clean.txt",
+      "source": "datasets.P082_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0544c2c183ea8f52518d74422a86d601ea59df63002d6610bbb302dce52cbf52",
+      "size_bytes": 1659992
+    },
+    {
+      "path": "data/recordings/P082_DC1/P082_DC1_raw.txt",
+      "source": "datasets.P082_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bd8f5b6e90c42c5fb5fba5b75371f219bbf07fa324f4b60ee537e3bf003a1289",
+      "size_bytes": 1867807
+    },
+    {
+      "path": "data/recordings/P084_DC1/P084_DC1_clean.txt",
+      "source": "datasets.P084_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "55ef8ecad06281400b2870805339a604b43ceb1f32fca75003d770ca9737775a",
+      "size_bytes": 1666787
+    },
+    {
+      "path": "data/recordings/P084_DC1/P084_DC1_raw.txt",
+      "source": "datasets.P084_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a67549dd58bb1a981e15636fa386188fdff3d4bac90c3a03158ab5bd96e9d481",
+      "size_bytes": 1841239
+    },
+    {
+      "path": "data/recordings/P084_DC2/P084_DC2_raw.txt",
+      "source": "datasets.P084_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f8eb2bd93636a109193ca8381dd5466c47721f8eb8e381cdb0a0b2153e674d94",
+      "size_bytes": 1516329
+    },
+    {
+      "path": "data/recordings/P084_DC3/P084_DC3_clean.txt",
+      "source": "datasets.P084_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "57c14d96ea6c2b4840c7712f4d03e4522854a24db194da586e94b3d02fd7e7c9",
+      "size_bytes": 1829417
+    },
+    {
+      "path": "data/recordings/P084_DC3/P084_DC3_raw.txt",
+      "source": "datasets.P084_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0af7cd93c3e375eac1659077b2bc2770d1a159b45ea9f33d30b9f9ec0669afa4",
+      "size_bytes": 1848320
+    },
+    {
+      "path": "data/recordings/P085_DC1/P085_DC1_clean.txt",
+      "source": "datasets.P085_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d00308762d19ab4b0f31c7a7bb89fc291633345bc82f4b27cb72ae12fc2e204e",
+      "size_bytes": 1666719
+    },
+    {
+      "path": "data/recordings/P085_DC1/P085_DC1_raw.txt",
+      "source": "datasets.P085_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7bb047acc87e45ef4da2007a3cbb1fa8119d86eee225bc8752b4734bb6917a1c",
+      "size_bytes": 1884612
+    },
+    {
+      "path": "data/recordings/P085_DC2/P085_DC2_raw.txt",
+      "source": "datasets.P085_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "684ad0e80cc03adb60ef68e8bd0bd71fd0df5eec044ddd9230295ba6616c2d92",
+      "size_bytes": 1540288
+    },
+    {
+      "path": "data/recordings/P085_DC3/P085_DC3_clean.txt",
+      "source": "datasets.P085_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a8f3e03c39422e0ea1ad42253cc24cf1a61b38fa2bc8ddb8957018608566b7d4",
+      "size_bytes": 1853904
+    },
+    {
+      "path": "data/recordings/P085_DC3/P085_DC3_raw.txt",
+      "source": "datasets.P085_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "70cfc7546cbbd0b58e04a6b17c1a17ff818b744db5a300032b3f1359faf900f9",
+      "size_bytes": 1853904
+    },
+    {
+      "path": "data/recordings/P086_DC1/P086_DC1_clean.txt",
+      "source": "datasets.P086_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7d010d07980dd94875155ba0ff44603b352bd88cec0fbadd481f12e8b3b59a9c",
+      "size_bytes": 1667902
+    },
+    {
+      "path": "data/recordings/P086_DC1/P086_DC1_raw.txt",
+      "source": "datasets.P086_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2f6807a35bc514f7e28fb4f339f61515b0eea8c161a093d36696515f8e2aa570",
+      "size_bytes": 1886422
+    },
+    {
+      "path": "data/recordings/P086_DC2/P086_DC2_raw.txt",
+      "source": "datasets.P086_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5be3b91711c6064197e0cb5891f334fd07b45b89c0d42750f6d2701b484ce5b5",
+      "size_bytes": 1581243
+    },
+    {
+      "path": "data/recordings/P086_DC3/P086_DC3_clean.txt",
+      "source": "datasets.P086_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7f63f72b9b4e4c138e337c1498096dad677886fde6f2ab959429815337d2bc54",
+      "size_bytes": 1891065
+    },
+    {
+      "path": "data/recordings/P086_DC3/P086_DC3_raw.txt",
+      "source": "datasets.P086_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6c558238b314f24ff818ce0b148ab93c5b80e156c9007790822c45e2df364616",
+      "size_bytes": 1891065
+    },
+    {
+      "path": "data/recordings/P087_DC1/P087_DC1_clean.txt",
+      "source": "datasets.P087_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0b5f958c90d1f7ceaaa78f2451fddd52d8c2d4464e0ba3f7f740753bc336222b",
+      "size_bytes": 1379984
+    },
+    {
+      "path": "data/recordings/P087_DC1/P087_DC1_raw.txt",
+      "source": "datasets.P087_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "42d313862d2fb442e870bcb7c6f88fb5a0e2fcedf506e351d7957a390b32175e",
+      "size_bytes": 1686538
+    },
+    {
+      "path": "data/recordings/P087_DC2/P087_DC2_raw.txt",
+      "source": "datasets.P087_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9bcec7c4b5ee9eb644f6c23f0838228ebb3e792b52e6e4cd1c1e18d2d400ca1d",
+      "size_bytes": 1520495
+    },
+    {
+      "path": "data/recordings/P087_DC3/P087_DC3_clean.txt",
+      "source": "datasets.P087_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1a2bc2f0ab90d39ae0a09d7de69425abd1ade74bf00ad1ca749cf525ba0ad605",
+      "size_bytes": 1853967
+    },
+    {
+      "path": "data/recordings/P087_DC3/P087_DC3_raw.txt",
+      "source": "datasets.P087_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "46cb39e90871dafe4f9f5cccc3a0774e438921f04e605e9e0609c0492e32cc85",
+      "size_bytes": 1853968
+    },
+    {
+      "path": "data/recordings/P088_DC1/P088_DC1_clean.txt",
+      "source": "datasets.P088_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1cd3520f61ccf51b58001e2326a4868d7ebbc0b7c557f723ccc0867242548968",
+      "size_bytes": 1678101
+    },
+    {
+      "path": "data/recordings/P088_DC1/P088_DC1_raw.txt",
+      "source": "datasets.P088_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1273a93f9e974fb0778b7c611857b16843af61b0db4a7ea54886537f071054b6",
+      "size_bytes": 1891520
+    },
+    {
+      "path": "data/recordings/P088_DC2/P088_DC2_raw.txt",
+      "source": "datasets.P088_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "697a3f7d18c9e30c6bfc2741fba59016e1374cc3eebfdb1f64c92d63267c15d7",
+      "size_bytes": 1569655
+    },
+    {
+      "path": "data/recordings/P088_DC3/P088_DC3_clean.txt",
+      "source": "datasets.P088_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c17e06e1dd87189e1495df26e56b4aa5bed743dfa1a895586249c9038473e42f",
+      "size_bytes": 1848766
+    },
+    {
+      "path": "data/recordings/P088_DC3/P088_DC3_raw.txt",
+      "source": "datasets.P088_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d9e4876df106c6df3228eac0213444eea09fdebe7cbed9356f5b1c8a8b96b906",
+      "size_bytes": 1848766
+    },
+    {
+      "path": "data/recordings/P089_DC1/P089_DC1_clean.txt",
+      "source": "datasets.P089_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "70da4d1686e2ea2afd6158ed75404313703affb5cb7d8b49fb28e4765d6ce4b9",
+      "size_bytes": 1116818
+    },
+    {
+      "path": "data/recordings/P089_DC1/P089_DC1_raw.txt",
+      "source": "datasets.P089_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2e1871e0989369ac70b04d021f7c3431edbb478bb40b6950dbcdc17e5224f78d",
+      "size_bytes": 1265471
+    },
+    {
+      "path": "data/recordings/P089_DC2/P089_DC2_raw.txt",
+      "source": "datasets.P089_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7103583e6bca1fdebf91c4c01f5fbb458694a45090ad133430658a2c5695584d",
+      "size_bytes": 1575003
+    },
+    {
+      "path": "data/recordings/P089_DC3/P089_DC3_clean.txt",
+      "source": "datasets.P089_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a7902452ccb8191353503c30305ddb12a9f9ef7b4abe87f32a58ec71c2dee191",
+      "size_bytes": 1853790
+    },
+    {
+      "path": "data/recordings/P089_DC3/P089_DC3_raw.txt",
+      "source": "datasets.P089_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "37744efcc2739f715946eb7235d82af5886fbdf0f158fe4172d2cbc1167b8e66",
+      "size_bytes": 1853790
+    },
+    {
+      "path": "data/recordings/P090_DC1/P090_DC1_clean.txt",
+      "source": "datasets.P090_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "47e70330cd11a1629570f58cf65e9afce986a0104d41f90e97451d79b0a9bc28",
+      "size_bytes": 1676424
+    },
+    {
+      "path": "data/recordings/P090_DC1/P090_DC1_raw.txt",
+      "source": "datasets.P090_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a74ae337920471ddbd589c182d78a8a25466428b1597c994f3758c1662a818da",
+      "size_bytes": 1879772
+    },
+    {
+      "path": "data/recordings/P090_DC2/P090_DC2_raw.txt",
+      "source": "datasets.P090_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fc0f8d32a65090cbab3382894fd4777e4ea00671655e133d85812b808bf5eb9f",
+      "size_bytes": 1575447
+    },
+    {
+      "path": "data/recordings/P090_DC3/P090_DC3_clean.txt",
+      "source": "datasets.P090_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7d9300a27803dead0af3f17ca34c57cbc0f388e60785ff224c00e6cff10bc17f",
+      "size_bytes": 1876997
+    },
+    {
+      "path": "data/recordings/P090_DC3/P090_DC3_raw.txt",
+      "source": "datasets.P090_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0e58d7b200b2739ceafaa7a09ca6f8394e3f1fcf2d4952cd1d54f262fe04bcf8",
+      "size_bytes": 1876997
+    },
+    {
+      "path": "data/recordings/P091_DC1/P091_DC1_clean.txt",
+      "source": "datasets.P091_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "573385ef1dbd55cc9328bd8e889539b63bfdaf89498d170a47bdd615cd2f15cc",
+      "size_bytes": 1652778
+    },
+    {
+      "path": "data/recordings/P091_DC1/P091_DC1_raw.txt",
+      "source": "datasets.P091_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d32f6b83503aa1300c5a87b97678926794684588e851b97141be0641095ca40d",
+      "size_bytes": 1831450
+    },
+    {
+      "path": "data/recordings/P091_DC2/P091_DC2_raw.txt",
+      "source": "datasets.P091_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3fa98152931e8eae23d2f378415b942c055211dc740d88f0ed17138e9e66d3a3",
+      "size_bytes": 1503698
+    },
+    {
+      "path": "data/recordings/P091_DC3/P091_DC3_clean.txt",
+      "source": "datasets.P091_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f964da0044580d7a0095a10950babc2255c04004e3185b78cc1a1311f1f672d1",
+      "size_bytes": 1797130
+    },
+    {
+      "path": "data/recordings/P091_DC3/P091_DC3_raw.txt",
+      "source": "datasets.P091_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0def865fcad5594f7989eae57d9d484361ccf73ee0e43bc9f042cdcd05030a15",
+      "size_bytes": 1797130
+    },
+    {
+      "path": "data/recordings/P092_DC1/P092_DC1_clean.txt",
+      "source": "datasets.P092_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b6cc0aabae1655954b038655e85c65607d756dffb03d9eb6f4fa02b2e0685c85",
+      "size_bytes": 1658170
+    },
+    {
+      "path": "data/recordings/P092_DC1/P092_DC1_raw.txt",
+      "source": "datasets.P092_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1b5094eb0e1d50cb0f663421da0e623953db77b4fd01fd196b3d597e2ea6b410",
+      "size_bytes": 1835374
+    },
+    {
+      "path": "data/recordings/P092_DC2/P092_DC2_raw.txt",
+      "source": "datasets.P092_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e619fd0611155c86809a06634bce6eac40e6e6b817545a99ca854a8095455a84",
+      "size_bytes": 1542580
+    },
+    {
+      "path": "data/recordings/P092_DC3/P092_DC3_clean.txt",
+      "source": "datasets.P092_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "917a711312e881a34a2d129dc02ac91f1e176cac00704de63d67cf74846cb0bf",
+      "size_bytes": 1861834
+    },
+    {
+      "path": "data/recordings/P092_DC3/P092_DC3_raw.txt",
+      "source": "datasets.P092_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fab0634dc4a9037a4639be799c3b2b320275aa8ee1149e745fac77d3a15d3ceb",
+      "size_bytes": 1861834
+    },
+    {
+      "path": "data/recordings/P093_DC1/P093_DC1_clean.txt",
+      "source": "datasets.P093_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cf5eaf25b7da67a2a9d5e2aaf6ccf4b792d31e9096f893a36617a1b4174c23d4",
+      "size_bytes": 1681370
+    },
+    {
+      "path": "data/recordings/P093_DC1/P093_DC1_raw.txt",
+      "source": "datasets.P093_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "da3341d185a0ca988e19e0b280f15ad5525c96f2f0a55ea355dbdd809b32a7db",
+      "size_bytes": 1882831
+    },
+    {
+      "path": "data/recordings/P093_DC2/P093_DC2_raw.txt",
+      "source": "datasets.P093_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9f547974d90b80b8dd395b3a9f05464f3cd0e9fae3a984caf79574414d30f82e",
+      "size_bytes": 1574647
+    },
+    {
+      "path": "data/recordings/P093_DC3/P093_DC3_clean.txt",
+      "source": "datasets.P093_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e299330e9ee54ec68f2c77a12ce0daefe61a5cc15135548f882e17eb072b1aac",
+      "size_bytes": 1867342
+    },
+    {
+      "path": "data/recordings/P093_DC3/P093_DC3_raw.txt",
+      "source": "datasets.P093_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7446cd636ecc417b36075c91255522333a7a100e99b6783cdfa7dd0d5ab8eec0",
+      "size_bytes": 1867342
+    },
+    {
+      "path": "data/recordings/P094_DC1/P094_DC1_clean.txt",
+      "source": "datasets.P094_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "92c2d2a243903f95fe7ee43f77735ba7f70d701680aeee5e941875dfdbb2a51d",
+      "size_bytes": 1652244
+    },
+    {
+      "path": "data/recordings/P094_DC1/P094_DC1_raw.txt",
+      "source": "datasets.P094_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ea22e93a8edd6f3b48c6999faabe94ae2f8acd36a576049b46fa0be6e924a309",
+      "size_bytes": 1860624
+    },
+    {
+      "path": "data/recordings/P094_DC2/P094_DC2_raw.txt",
+      "source": "datasets.P094_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1f6926419184fbdb74432fbf2f1890d75491342aae33f31ec1646eee332e0318",
+      "size_bytes": 1551955
+    },
+    {
+      "path": "data/recordings/P094_DC3/P094_DC3_clean.txt",
+      "source": "datasets.P094_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6e7f4dcd25d2f5e63f7c31635b4490f160ac48b6bcacb0d5dd180378a3cf41a7",
+      "size_bytes": 1857168
+    },
+    {
+      "path": "data/recordings/P094_DC3/P094_DC3_raw.txt",
+      "source": "datasets.P094_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8399e3419bd1e14b87352db18888b4b069063aa683ea9de2c66dee2b9ef33acb",
+      "size_bytes": 1857168
+    },
+    {
+      "path": "data/recordings/P095_DC1/P095_DC1_raw.txt",
+      "source": "datasets.P095_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d79f717e3503a364ae41e38b061cee2158fd9a248909105eeef60fc3dc912023",
+      "size_bytes": 2752337
+    },
+    {
+      "path": "data/recordings/P096_DC1/P096_DC1_clean.txt",
+      "source": "datasets.P096_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5c2b4dd8f59e257ac9567649d93653c2702db03a1fed0f31e32e147eef98533e",
+      "size_bytes": 1659472
+    },
+    {
+      "path": "data/recordings/P096_DC1/P096_DC1_raw.txt",
+      "source": "datasets.P096_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "84c2975eee5291677f8e9da11e3a56b01095abcd06a065efefb396087f1d31ff",
+      "size_bytes": 1869270
+    },
+    {
+      "path": "data/recordings/P097_DC1/P097_DC1_clean.txt",
+      "source": "datasets.P097_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f5a672633d7e29625b2c49c2dcf5a37e95a9a74e5ccebec7e57d168fd6909e92",
+      "size_bytes": 1668378
+    },
+    {
+      "path": "data/recordings/P097_DC1/P097_DC1_raw.txt",
+      "source": "datasets.P097_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5f98f7db5892b2cca3130c2524c63ecd49f28046eae3fcfb0968965d9dee3410",
+      "size_bytes": 1864000
+    },
+    {
+      "path": "data/recordings/P097_DC2/P097_DC2_raw.txt",
+      "source": "datasets.P097_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9d069c6b9a27f2f325dcaf8188f8c3ea59e2261beffb5bd5ee8d18cbb112b88c",
+      "size_bytes": 1560688
+    },
+    {
+      "path": "data/recordings/P097_DC3/P097_DC3_clean.txt",
+      "source": "datasets.P097_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c0d10c596f1a90bb2c606555accc5d04116988bb0f65bea9e843a855942aa693",
+      "size_bytes": 1890034
+    },
+    {
+      "path": "data/recordings/P097_DC3/P097_DC3_raw.txt",
+      "source": "datasets.P097_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d3a7ec753afd15feba4be416b6a7e1b770a7a2210e479aa1b628e9749c83691e",
+      "size_bytes": 1890034
+    },
+    {
+      "path": "data/recordings/P098_DC1/P098_DC1_clean.txt",
+      "source": "datasets.P098_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4b78b281164d739bc071168a37cd77df85e34477def89160c26e78608b5c764e",
+      "size_bytes": 1668250
+    },
+    {
+      "path": "data/recordings/P098_DC1/P098_DC1_raw.txt",
+      "source": "datasets.P098_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8e1a217b5524b1c8e4617b614993cfff774c83a6db96993b3306f52a36cd5193",
+      "size_bytes": 1852422
+    },
+    {
+      "path": "data/recordings/P098_DC2/P098_DC2_raw.txt",
+      "source": "datasets.P098_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "527cba3650c9a884ed416d9810ba14efe4b20e8cee56c36080b33a2ded09b53b",
+      "size_bytes": 1532361
+    },
+    {
+      "path": "data/recordings/P099_DC1/P099_DC1_clean.txt",
+      "source": "datasets.P099_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c2629ea8bd64453a1a7644ee3966df28ce614c12d61dd540baeb7c756cd9401a",
+      "size_bytes": 1671569
+    },
+    {
+      "path": "data/recordings/P099_DC1/P099_DC1_raw.txt",
+      "source": "datasets.P099_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9e397b42d299869b3c689217354d7ce4c3f42ed8ac6b5d4de1972c2e37785e7f",
+      "size_bytes": 1866321
+    },
+    {
+      "path": "data/recordings/P099_DC2/P099_DC2_raw.txt",
+      "source": "datasets.P099_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "62de0ef1fcfb62e7b36cc1e5357fd06714d9b25f2712c5acb608cc15e6656bf7",
+      "size_bytes": 1499988
+    },
+    {
+      "path": "data/recordings/P099_DC3/P099_DC3_clean.txt",
+      "source": "datasets.P099_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "34615af76594818862dcb117887d02236c22be557582c27401e86f496c3a0e5f",
+      "size_bytes": 1818286
+    },
+    {
+      "path": "data/recordings/P099_DC3/P099_DC3_raw.txt",
+      "source": "datasets.P099_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "96aeff7bc57d25201b5a8d91b2941d78a8645310a8d61b28d336124fae598474",
+      "size_bytes": 1818286
+    },
+    {
+      "path": "data/recordings/P100_DC1/P100_DC1_clean.txt",
+      "source": "datasets.P100_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "194c515e41313b02034fcda1d3383bc632a5907adb5c849690d63f798baed221",
+      "size_bytes": 1677354
+    },
+    {
+      "path": "data/recordings/P100_DC1/P100_DC1_raw.txt",
+      "source": "datasets.P100_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1c7c846b46da963cd57eacd1a3aaae26bd7932842aa7761d738d4c439cd13ea1",
+      "size_bytes": 1890156
+    },
+    {
+      "path": "data/recordings/P101_DC1/P101_DC1_clean.txt",
+      "source": "datasets.P101_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6b26432e3a6fb96292ad579ceff7e9b6ea787901cf86c4f393a3200b976d14aa",
+      "size_bytes": 1660780
+    },
+    {
+      "path": "data/recordings/P101_DC1/P101_DC1_raw.txt",
+      "source": "datasets.P101_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "864b25d959136cdb5bf69c9ad0b0002c6fabe2ce2094c3d0039f85080e29bf3b",
+      "size_bytes": 1860174
+    },
+    {
+      "path": "data/recordings/P101_DC2/P101_DC2_raw.txt",
+      "source": "datasets.P101_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4d6bce23d6c04d7fd3c8778f147b52b2f5bcacb813a1b5e68471e04aa9833d4e",
+      "size_bytes": 1567821
+    },
+    {
+      "path": "data/recordings/P101_DC3/P101_DC3_clean.txt",
+      "source": "datasets.P101_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "43aa400d29f64624ca8628039b69befac4a005d7a397ecbfe563663aeada5ded",
+      "size_bytes": 1901766
+    },
+    {
+      "path": "data/recordings/P101_DC3/P101_DC3_raw.txt",
+      "source": "datasets.P101_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1eaca5f7769db75bc4cdbe6457c4c0d9ff070c0227376d70ddf2641b274144f3",
+      "size_bytes": 1901766
+    },
+    {
+      "path": "data/recordings/P102_DC1/P102_DC1_clean.txt",
+      "source": "datasets.P102_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0636035f4c4e674421d599c6103f8272387e0db42714b8b21f96b883f95ef400",
+      "size_bytes": 1897285
+    },
+    {
+      "path": "data/recordings/P102_DC1/P102_DC1_raw.txt",
+      "source": "datasets.P102_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d91770f1e5426c7b95636edb6f1fe43feca7c3c2da9fd12bf272201250b0ce6c",
+      "size_bytes": 1897285
+    },
+    {
+      "path": "data/recordings/P102_DC2/P102_DC2_raw.txt",
+      "source": "datasets.P102_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6d9b3fb066b1ac6f72b2183cc6f1cd27aca72728fe873755aaca6d48571d696c",
+      "size_bytes": 1582718
+    },
+    {
+      "path": "data/recordings/P102_DC3/P102_DC3_clean.txt",
+      "source": "datasets.P102_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f859e5378b155f34a02eb9c34b9f81d5c65f66de8977099cab151a497b3bb187",
+      "size_bytes": 1900876
+    },
+    {
+      "path": "data/recordings/P102_DC3/P102_DC3_raw.txt",
+      "source": "datasets.P102_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d699b1a36329637fac4ba38ee02e10a54dbf3bff641f6512db396f2f9c29ecf0",
+      "size_bytes": 1900844
+    },
+    {
+      "path": "data/recordings/P103_DC1/P103_DC1_clean.txt",
+      "source": "datasets.P103_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "463c6020b1fbb24438d96991e8363b87a91c5bfbeb8233de6ef7611dd2c5d771",
+      "size_bytes": 1873133
+    },
+    {
+      "path": "data/recordings/P103_DC1/P103_DC1_raw.txt",
+      "source": "datasets.P103_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0f5fd70190a1d5ad6dc684a1968839b31076e60df82c5a8f5b6546b3ae87e2fb",
+      "size_bytes": 1873133
+    },
+    {
+      "path": "data/recordings/P103_DC2/P103_DC2_raw.txt",
+      "source": "datasets.P103_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "dd7d001bc86cefa8d47c2e999f129c2a12d8a4b6038808d078ba37eea35fe0c8",
+      "size_bytes": 1379489
+    },
+    {
+      "path": "data/recordings/P103_DC3/P103_DC3_clean.txt",
+      "source": "datasets.P103_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e1cd4a825c3e12c030703e25ecbf90f8fcd497be6b48bf4c3d43dc8b18ed211b",
+      "size_bytes": 1881195
+    },
+    {
+      "path": "data/recordings/P103_DC3/P103_DC3_raw.txt",
+      "source": "datasets.P103_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d8d880189b32cd660fc4e2d919201eccc0ddc7d6f19ecdff7fd1df69d564a2f5",
+      "size_bytes": 1881195
+    },
+    {
+      "path": "data/recordings/P104_DC1/P104_DC1_clean.txt",
+      "source": "datasets.P104_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b4b935903ac51d2721750943a02cadfc9cb661b2e8f048a2fef7641b8753dfd3",
+      "size_bytes": 1887570
+    },
+    {
+      "path": "data/recordings/P104_DC1/P104_DC1_raw.txt",
+      "source": "datasets.P104_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f60e1db9604bfaa2ea93e9ab53a9de9025c1123f70f1a464604c4869b4186df8",
+      "size_bytes": 1887570
+    },
+    {
+      "path": "data/recordings/P104_DC3/P104_DC3_clean.txt",
+      "source": "datasets.P104_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "647895729726a035b33857f06917c6df57ed10e81016fd7afb1b143764895d63",
+      "size_bytes": 1883945
+    },
+    {
+      "path": "data/recordings/P104_DC3/P104_DC3_raw.txt",
+      "source": "datasets.P104_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "93f894c73dbbe31e77e5e47afdcc2ffbd9975b4fda324941c24c4417168948b0",
+      "size_bytes": 1883945
+    },
+    {
+      "path": "data/recordings/P105_DC1/P105_DC1_clean.txt",
+      "source": "datasets.P105_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9c7342ba5797eb9b42543cd010a9bc3f76c12fcef6efc44174caeef6692115ac",
+      "size_bytes": 1914539
+    },
+    {
+      "path": "data/recordings/P105_DC1/P105_DC1_raw.txt",
+      "source": "datasets.P105_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "f0849b597934a205c94fa08f872ea8bf3c7b50bf8b833a42679023ce60906af8",
+      "size_bytes": 1914539
+    },
+    {
+      "path": "data/recordings/P105_DC2/P105_DC2_raw.txt",
+      "source": "datasets.P105_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b6b65435333adabb4078a4c891bded49822e16d4948ddadb450e26e40548bc71",
+      "size_bytes": 1554030
+    },
+    {
+      "path": "data/recordings/P105_DC3/P105_DC3_clean.txt",
+      "source": "datasets.P105_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "31a9d2d7b00ecde6d1297d47173c39bf66179c958436e263ce4314e9ebdc3447",
+      "size_bytes": 1915615
+    },
+    {
+      "path": "data/recordings/P105_DC3/P105_DC3_raw.txt",
+      "source": "datasets.P105_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "865d0eb323588830e30d6403db89979b920ba69029576065f069ca49c215b50e",
+      "size_bytes": 1915615
+    },
+    {
+      "path": "data/recordings/P106_DC1/P106_DC1_clean.txt",
+      "source": "datasets.P106_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "63d065ca2030a22bd0b0ea1f1c1e6f71c6cbf511bbb261c216cca5f2ca5650a9",
+      "size_bytes": 1886974
+    },
+    {
+      "path": "data/recordings/P106_DC1/P106_DC1_raw.txt",
+      "source": "datasets.P106_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "436823d094c451a8ba31cc409a0fda1d7a79f0694862c1dd92c48d99e37f8baf",
+      "size_bytes": 1886974
+    },
+    {
+      "path": "data/recordings/P106_DC2/P106_DC2_raw.txt",
+      "source": "datasets.P106_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2f55c9f681637cac51a1f53c4d876e4cfd8671dc830e8b1dca531df3cf36a409",
+      "size_bytes": 1569399
+    },
+    {
+      "path": "data/recordings/P106_DC3/P106_DC3_clean.txt",
+      "source": "datasets.P106_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7b25249be01e8c8b06fbcf9a92fbd53246989d1bdbd22a514d8966791912cf57",
+      "size_bytes": 1862398
+    },
+    {
+      "path": "data/recordings/P106_DC3/P106_DC3_raw.txt",
+      "source": "datasets.P106_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "caf8b78507657582de407efc0562f382b29fa9f693c0c2e64617d53c1f477162",
+      "size_bytes": 1862398
+    },
+    {
+      "path": "data/recordings/P107_DC1/P107_DC1_clean.txt",
+      "source": "datasets.P107_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "ce012d59eaea7545092d1a178f1d251ef490ad1a1b068c7c3fdad940f99575ec",
+      "size_bytes": 1847998
+    },
+    {
+      "path": "data/recordings/P107_DC1/P107_DC1_raw.txt",
+      "source": "datasets.P107_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fdde77d619fab286c7eeb069c54f37a887c9d86f58eba63bb48108001ea29fcf",
+      "size_bytes": 1847998
+    },
+    {
+      "path": "data/recordings/P108_DC1/P108_DC1_clean.txt",
+      "source": "datasets.P108_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1ef90fbe64c6f4cff9727b10123347414ed23eb7e475af213e6d52a04401dc5a",
+      "size_bytes": 1893622
+    },
+    {
+      "path": "data/recordings/P108_DC1/P108_DC1_raw.txt",
+      "source": "datasets.P108_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "76bf8b77c91c3acf63be694d8634c713e3383a1114753372e9aa1b14236db8ac",
+      "size_bytes": 1893622
+    },
+    {
+      "path": "data/recordings/P108_DC2/P108_DC2_raw.txt",
+      "source": "datasets.P108_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "88b9d4e2071fc70a02ce6ef7544895eb68538c19ceb97dc2140c830fc08381eb",
+      "size_bytes": 1553969
+    },
+    {
+      "path": "data/recordings/P108_DC3/P108_DC3_clean.txt",
+      "source": "datasets.P108_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c8bf061dbb070ddb75d7f60b8bd475fc03503f63468f984fc8bf24c4492252ea",
+      "size_bytes": 1812611
+    },
+    {
+      "path": "data/recordings/P108_DC3/P108_DC3_raw.txt",
+      "source": "datasets.P108_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "19dbe938ced4adea879e18504acbb99f07dc7b008e6d9c01a9a3cb35003c29a2",
+      "size_bytes": 1812611
+    },
+    {
+      "path": "data/recordings/P109_DC1/P109_DC1_clean.txt",
+      "source": "datasets.P109_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9b47101c64c517f2b0b2cc77720792063e626e4191a0d110526d8a685e62e7c5",
+      "size_bytes": 1903673
+    },
+    {
+      "path": "data/recordings/P109_DC1/P109_DC1_raw.txt",
+      "source": "datasets.P109_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8aec4583e97f82cf42e434a1a4b5c1c8675162846c2e0a3eba6fc16133b08032",
+      "size_bytes": 1903674
+    },
+    {
+      "path": "data/recordings/P109_DC2/P109_DC2_raw.txt",
+      "source": "datasets.P109_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "83d8294dc8299375444c33ebee5022dc7dfc294f9556d2f602383c4ab321daee",
+      "size_bytes": 1561094
+    },
+    {
+      "path": "data/recordings/P109_DC3/P109_DC3_clean.txt",
+      "source": "datasets.P109_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "96eda2f1963485ddfbc96b85a2122a295bc46620b3eec89061961a080109c24b",
+      "size_bytes": 1890578
+    },
+    {
+      "path": "data/recordings/P109_DC3/P109_DC3_raw.txt",
+      "source": "datasets.P109_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "63c9b6f4e95cbca9c42e88a841f0bf2fac6bd0cdc1e019fdd20e131075eea199",
+      "size_bytes": 1890578
+    },
+    {
+      "path": "data/recordings/P110_DC1/P110_DC1_clean.txt",
+      "source": "datasets.P110_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "465e85691eac6e8261df3d511c8ad4ffbd929224ebb8b0b94544d76ca90f9c58",
+      "size_bytes": 1883694
+    },
+    {
+      "path": "data/recordings/P110_DC1/P110_DC1_raw.txt",
+      "source": "datasets.P110_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a74649d49e0fb3549daaea7d2de6c09b40340be3df4c49c7ad7bce2044a1ce2b",
+      "size_bytes": 1883694
+    },
+    {
+      "path": "data/recordings/P111_DC1/P111_DC1_clean.txt",
+      "source": "datasets.P111_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "df0f2e048b8eef2d527c361e14874ce047c2bce005a29a19a6c41060312ce4fc",
+      "size_bytes": 1876292
+    },
+    {
+      "path": "data/recordings/P111_DC1/P111_DC1_raw.txt",
+      "source": "datasets.P111_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e7911fcbc80753a00072fbc9cd343ff270468db73138913f190d4da8c2fd1a55",
+      "size_bytes": 1876292
+    },
+    {
+      "path": "data/recordings/P111_DC2/P111_DC2_raw.txt",
+      "source": "datasets.P111_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5eabc1250399547e9a00f36c48cda12f973f2c3bee66dbf8413cb93bc3ad6f9f",
+      "size_bytes": 1554350
+    },
+    {
+      "path": "data/recordings/P111_DC3/P111_DC3_clean.txt",
+      "source": "datasets.P111_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b1f90398e430acee0641d44a53e1cf9c462464a353eb2d364a7633bdd484ecab",
+      "size_bytes": 1903577
+    },
+    {
+      "path": "data/recordings/P111_DC3/P111_DC3_raw.txt",
+      "source": "datasets.P111_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "17b2fbe13e82bf618a7f35348c296824b07a9adda5b3dac7e28c846d54a739d7",
+      "size_bytes": 1903577
+    },
+    {
+      "path": "data/recordings/P112_DC1/P112_DC1_clean.txt",
+      "source": "datasets.P112_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "bd5e9e82d32f8787807ba9c9d23fd78c772ceed8257e02416f0e0d286e04acba",
+      "size_bytes": 1911452
+    },
+    {
+      "path": "data/recordings/P112_DC1/P112_DC1_raw.txt",
+      "source": "datasets.P112_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "fdaedf0f9ddeb5707429fb9ea442a4e872b158529ef95a7bd68ba220e14315f8",
+      "size_bytes": 1911452
+    },
+    {
+      "path": "data/recordings/P112_DC2/P112_DC2_raw.txt",
+      "source": "datasets.P112_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "43aced9f91a29e16ba7ba0177e06bd1104c0df4efe24e2e57638097eee767244",
+      "size_bytes": 1559663
+    },
+    {
+      "path": "data/recordings/P112_DC3/P112_DC3_clean.txt",
+      "source": "datasets.P112_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "de7d1674d429fb44e7a5b84bc93bebab0eef304fe8a2263f231d71c6dba8e601",
+      "size_bytes": 1889944
+    },
+    {
+      "path": "data/recordings/P112_DC3/P112_DC3_raw.txt",
+      "source": "datasets.P112_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "32e5eafa2a549bbf465bce3cc01d2d9441264a97f3fb5bfdb3ead8bceb317e42",
+      "size_bytes": 1889945
+    },
+    {
+      "path": "data/recordings/P113_DC1/P113_DC1_clean.txt",
+      "source": "datasets.P113_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d7f9d943fbfdf1874feabdc2efc966ac5530255114ee64874bd8924e813bf7bd",
+      "size_bytes": 1772758
+    },
+    {
+      "path": "data/recordings/P113_DC1/P113_DC1_raw.txt",
+      "source": "datasets.P113_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7daaf2560d97c9023274612c3961eb0fed37f0b7a20830666cb583863e5f60b7",
+      "size_bytes": 1772760
+    },
+    {
+      "path": "data/recordings/P113_DC2/P113_DC2_raw.txt",
+      "source": "datasets.P113_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4006d7ab06af26b10a93bd2f900f412ae69a6d4e100797814dea16d2a7c0b198",
+      "size_bytes": 1587326
+    },
+    {
+      "path": "data/recordings/P113_DC3/P113_DC3_clean.txt",
+      "source": "datasets.P113_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cf47f396aa40b24c35887d6d408ca76fb871335148a056ca59772193f02b7f32",
+      "size_bytes": 1869276
+    },
+    {
+      "path": "data/recordings/P114_DC1/P114_DC1_clean.txt",
+      "source": "datasets.P114_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e3c7b4eedb415c80f8e73acd8408e5a872ac76d376afa51884f0657687d296bb",
+      "size_bytes": 1722881
+    },
+    {
+      "path": "data/recordings/P114_DC1/P114_DC1_raw.txt",
+      "source": "datasets.P114_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "44cc58c43aa3459f58c1ba770438810c0390268d3ea213a89e1c40e342a6c5ea",
+      "size_bytes": 1722881
+    },
+    {
+      "path": "data/recordings/P114_DC2/P114_DC2_raw.txt",
+      "source": "datasets.P114_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a56d9fb08fbdd0a80dbff9346c2b4c3b508b3365eee6224649f98afa16f8a3b1",
+      "size_bytes": 1525121
+    },
+    {
+      "path": "data/recordings/P114_DC3/P114_DC3_clean.txt",
+      "source": "datasets.P114_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1a0e642a17ec009d0c085ef286a56c0f547b321fc63a8eb343a29247c47a59b8",
+      "size_bytes": 1870941
+    },
+    {
+      "path": "data/recordings/P114_DC3/P114_DC3_raw.txt",
+      "source": "datasets.P114_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "14db88bcfb689153e5c2cadb4a909dc2c802cca1bca240ef22be4054f94e09c5",
+      "size_bytes": 1870941
+    },
+    {
+      "path": "data/recordings/P115_DC1/P115_DC1_clean.txt",
+      "source": "datasets.P115_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "b0d7a4512a1ca69defcbf0363fc636d60904c2fdf4bd97b4fe7a8a991fc477d6",
+      "size_bytes": 1748485
+    },
+    {
+      "path": "data/recordings/P115_DC1/P115_DC1_raw.txt",
+      "source": "datasets.P115_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "aa23c3ef2cd686b032ece19cb247c5499944fd67675bb1b39f46525617f9ca44",
+      "size_bytes": 1748485
+    },
+    {
+      "path": "data/recordings/P115_DC2/P115_DC2_raw.txt",
+      "source": "datasets.P115_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "e29fab2a67869f8e14737badceeb363e450b1f7c1fc3098ed7b32e51afc93a78",
+      "size_bytes": 1571515
+    },
+    {
+      "path": "data/recordings/P115_DC3/P115_DC3_clean.txt",
+      "source": "datasets.P115_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "0f9b1517118fb3549e9fa6860061ffd02181ecc040cf8609ba834deed52fd853",
+      "size_bytes": 1617698
+    },
+    {
+      "path": "data/recordings/P115_DC3/P115_DC3_raw.txt",
+      "source": "datasets.P115_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "989a5cb3133c605c2baf68b9e474ef3c359879cb5cea8ff6f9e6032faa154336",
+      "size_bytes": 1617698
+    },
+    {
+      "path": "data/recordings/P116_DC1/P116_DC1_clean.txt",
+      "source": "datasets.P116_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3f42f51530d534ac9b186b3140daae1dac0b859b3975c3268b36f0bd9a7144c4",
+      "size_bytes": 1706404
+    },
+    {
+      "path": "data/recordings/P116_DC1/P116_DC1_raw.txt",
+      "source": "datasets.P116_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8a59888b53d8974ccebe2818ff305db471f7fe3d6af1146037c2e71e9f37105d",
+      "size_bytes": 1706404
+    },
+    {
+      "path": "data/recordings/P116_DC2/P116_DC2_raw.txt",
+      "source": "datasets.P116_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8936bde1c81bb03ef2e0de929c341ef2ee88b11ab69e90317d5d9c8bdc334ff8",
+      "size_bytes": 918707
+    },
+    {
+      "path": "data/recordings/P117_DC3/P117_DC3_clean.txt",
+      "source": "datasets.P117_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "368a32cc207e0e84f89ba1da51005dae192e6a8fc7fede59b15adcaa4ab3e598",
+      "size_bytes": 1901282
+    },
+    {
+      "path": "data/recordings/P117_DC3/P117_DC3_raw.txt",
+      "source": "datasets.P117_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9a346d4170170d2a5b1f65acf67e6b1a0b9751703d6ca8c184024f061d17de63",
+      "size_bytes": 1901282
+    },
+    {
+      "path": "data/recordings/P118_DC1/P118_DC1_clean.txt",
+      "source": "datasets.P118_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2a2fe546deae142dea90a0e22dc1c79cba4d5a4f51f761b226bac4ca616a19f9",
+      "size_bytes": 1723966
+    },
+    {
+      "path": "data/recordings/P118_DC1/P118_DC1_raw.txt",
+      "source": "datasets.P118_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "de98c824d9e010945100184ae607bbb0cb1965305f6389ad4aceedee59279488",
+      "size_bytes": 1723966
+    },
+    {
+      "path": "data/recordings/P118_DC2/P118_DC2_raw.txt",
+      "source": "datasets.P118_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5620a172afd0a9715e84c65dc27e02f7fd747cf5795c3dcb8d8e74eb8a60a27e",
+      "size_bytes": 1564218
+    },
+    {
+      "path": "data/recordings/P118_DC3/P118_DC3_clean.txt",
+      "source": "datasets.P118_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "1373162a4e8f09c2c10afa60b9d4ec8247a35e3dcfeaa9a179f56608c8f01545",
+      "size_bytes": 1596914
+    },
+    {
+      "path": "data/recordings/P119_DC1/P119_DC1_clean.txt",
+      "source": "datasets.P119_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "5407f79f52a0df3b13a3445bd63ed7d9a8c9ebfeef8d9645730d87b6c403fa45",
+      "size_bytes": 1727224
+    },
+    {
+      "path": "data/recordings/P119_DC1/P119_DC1_raw.txt",
+      "source": "datasets.P119_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "7a0079cd3a7aebe2a80851010aa240e4138cd31da2654a33a7a7ac6e80303b89",
+      "size_bytes": 1727224
+    },
+    {
+      "path": "data/recordings/P120_DC2/P120_DC2_raw.txt",
+      "source": "datasets.P120_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "d9eb398bd9fcc8b362c2b5889bee53b9b1a85762ad4df9de27a1f52c8a1ac7cb",
+      "size_bytes": 1392322
+    },
+    {
+      "path": "data/recordings/P121_DC1/P121_DC1_clean.txt",
+      "source": "datasets.P121_DC1.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4d36d0b5846c9360485d7eb20b9a792e1d2bc2ae7c8b4804a0925d7e8790ce62",
+      "size_bytes": 1148637
+    },
+    {
+      "path": "data/recordings/P121_DC1/P121_DC1_raw.txt",
+      "source": "datasets.P121_DC1.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "25e5426e6906cb39f9f9631aba84921b4222a21f92f8b6f6bb55b2deb61593f3",
+      "size_bytes": 1754057
+    },
+    {
+      "path": "data/recordings/P121_DC2/P121_DC2_raw.txt",
+      "source": "datasets.P121_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "eee2f6f8e2d390b16367548ebc4ac0f775edc7ec184e099fef0b387b8edc14d1",
+      "size_bytes": 1562055
+    },
+    {
+      "path": "data/recordings/P121_DC3/P121_DC3_clean.txt",
+      "source": "datasets.P121_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "cb56c7a62fe1ecad52d1fdfb4d6fb9031593fe1c996e880095d5b10c95416061",
+      "size_bytes": 1902304
+    },
+    {
+      "path": "data/recordings/P121_DC3/P121_DC3_raw.txt",
+      "source": "datasets.P121_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "faf5e4224707438d51462b03b4df3faac55c5b81f569c24d2063c6fb2802813f",
+      "size_bytes": 1902304
+    },
+    {
+      "path": "data/recordings/P122_DC2/P122_DC2_clean.txt",
+      "source": "datasets.P122_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9c54a4a46ae13b41c9c5f7205410b3d318e88824f7869b0e0c5996158ebc0ebc",
+      "size_bytes": 1678017
+    },
+    {
+      "path": "data/recordings/P122_DC2/P122_DC2_raw.txt",
+      "source": "datasets.P122_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2831351f693e8700106f4bbc47ea78e9795d754cb02da6d84b01f5f54737d518",
+      "size_bytes": 1678017
+    },
+    {
+      "path": "data/recordings/P122_DC3/P122_DC3_clean.txt",
+      "source": "datasets.P122_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "a8b7a06501025e27368d77bf70396ae80ee47aae618ddc3f68a7244d1181c50d",
+      "size_bytes": 1865479
+    },
+    {
+      "path": "data/recordings/P122_DC3/P122_DC3_raw.txt",
+      "source": "datasets.P122_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "2ba7bbe0d6698626aabb7a7d1b772e15d87f42b6cf5ca6805756754cb17ba578",
+      "size_bytes": 2778219
+    },
+    {
+      "path": "data/recordings/P123_DC2/P123_DC2_clean.txt",
+      "source": "datasets.P123_DC2.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "804c425833e6d9691af2ad6a73bab5b1e31ef74431cffd28668a2af479aad342",
+      "size_bytes": 1716369
+    },
+    {
+      "path": "data/recordings/P123_DC2/P123_DC2_raw.txt",
+      "source": "datasets.P123_DC2.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "78c20861287c4bc0b6dd278d10b321228273f1321839f5ee5a5cda196ba3bd3d",
+      "size_bytes": 1716369
+    },
+    {
+      "path": "data/recordings/P123_DC3/P123_DC3_clean.txt",
+      "source": "datasets.P123_DC3.dataset_file[2].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "3ce04f6939265ba459e1595c860d98cfdd707d5ff68f055c1f4727849f69045e",
+      "size_bytes": 1892878
+    },
+    {
+      "path": "data/recordings/P123_DC3/P123_DC3_raw.txt",
+      "source": "datasets.P123_DC3.dataset_file[1].dataset_file_names",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "6a5dfb30cfaf414f95cd914c3d9b8c4c6ec69c4c426c0da0f447129febb9fa7b",
+      "size_bytes": 2802039
+    },
+    {
+      "path": "data/study.json",
+      "source": "datapackage.resources.study.path",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "8b3f09a4ba9f392c887aec7dd64e665a98e3d990b896837591c38deeb2454583",
+      "size_bytes": 4149
+    },
+    {
+      "path": "datapackage.json",
+      "source": "datapackage",
+      "required": true,
+      "exists": true,
+      "is_file": true,
+      "sha256": "9c4e68b2b326d3f0f59b52641eab98aba07e439b115a047ac4c31a84c67be499",
+      "size_bytes": 1275
+    },
+    {
+      "path": "schemas/4.0.0/dataset.schema.json",
+      "source": "datapackage.resources.datasets.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "036aa9e1410af9f3fbdfff4e6563b7fa22a9d3fa0b6608856c2caf4c0fe62143",
+      "size_bytes": 55965
+    },
+    {
+      "path": "schemas/4.0.0/device.schema.json",
+      "source": "datapackage.resources.devices.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "4176f45cedc0c43574c5a25e2709209b9f546d41bf182a9f5660c3f3fadd9e7c",
+      "size_bytes": 4411
+    },
+    {
+      "path": "schemas/4.0.0/device_datasheet.schema.json",
+      "source": "datapackage.resources.device_datasheets.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "c764b2c2e1f088eff8c3875e44c5178b470dd6c44fa69c3a059e62899647e952",
+      "size_bytes": 13178
+    },
+    {
+      "path": "schemas/4.0.0/participants.schema.json",
+      "source": "datapackage.resources.participants.schema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "da98e8d3e490f37caa17e78856762364bba8a70de587acd72859659be6afb5ad",
+      "size_bytes": 1613
+    },
+    {
+      "path": "schemas/4.0.0/study.schema.json",
+      "source": "datapackage.resources.study.jsonSchema",
+      "required": false,
+      "exists": true,
+      "is_file": true,
+      "sha256": "21145ad373479cb94098eeb31e39a66387bb0309d20f5f46a96c2d8449165ee2",
+      "size_bytes": 9818
+    }
+  ]
+}

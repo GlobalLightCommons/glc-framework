@@ -1,0 +1,4724 @@
+{
+  "status": "pass",
+  "repo": "luisa-lopess/glc",
+  "commit_sha": "ef545b19810b31ecdcfcd9f6f594d5bbc8d11e5f",
+  "validator_version": "0.8.1",
+  "validator_image": "ghcr.io/globallightcommons/glc-validator@sha256:1a7ae624d198c3e61623c527169ad9b9982f01bf75cd2f3b19af7e409603f1b4",
+  "timestamp_utc": "2026-12-20T20:08:46.274363+00:00",
+  "datapackage": "datapackage.json",
+  "core_schema_source": "container",
+  "profile_source": "container",
+  "warnings": [
+    {
+      "message": "Device AT1_2527 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        0,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2564 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        1,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2566 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        2,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2568 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        3,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2574 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        4,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2576 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        5,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2578 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        6,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2579 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        7,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2580 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        8,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2582 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        9,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2585 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        10,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2588 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        11,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2593 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        12,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2594 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        13,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2601 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        14,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2602 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        15,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2610 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        16,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2611 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        17,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2617 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        18,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2618 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        19,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2620 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        20,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2621 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        21,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2623 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        22,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2624 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        23,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2627 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        24,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2629 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        25,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2633 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        26,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2637 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        27,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2651 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        28,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2655 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        29,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2673 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        30,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2676 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        31,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2679 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        32,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2680 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        33,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2689 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        34,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2694 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        35,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2698 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        36,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2706 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        37,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2711 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        38,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2716 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        39,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2719 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        40,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2723 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        41,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2725 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        42,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2727 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        43,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2729 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        44,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2753 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        45,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2756 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        46,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2990 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        47,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2994 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        48,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_2998 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        49,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3003 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        50,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3041 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        51,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3042 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        52,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3054 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        53,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3055 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        54,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3056 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        55,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3067 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        56,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3070 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        57,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT1_3071 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        58,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_1456 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        59,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_1457 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        60,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_1462 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        61,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_1466 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        62,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_1468 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        63,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_1475 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        64,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_1480 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        65,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_1482 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        66,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_1485 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        67,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_1487 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        68,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_1490 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        69,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_1498 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        70,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_1499 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        71,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_1500 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        72,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_0774 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        73,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "Device AT2_0778 is declared uncalibrated. No applicable calibration date was supplied. Under GLC policy, this includes devices whose calibration records are unavailable. Consider this limitation when assessing measurement accuracy.",
+      "path": [
+        74,
+        "device_calibration_date"
+      ],
+      "type": "uncalibrated_devices"
+    },
+    {
+      "message": "[participants] 3 declared participant IDs are not referenced by any dataset: 'P070', 'P077', 'P083'",
+      "path": [
+        "participant_internal_id"
+      ],
+      "type": "unreferenced_participants"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' has 1 data row(s) with fewer cells than the 22-column header; missing trailing cells were treated as empty. Rows: [12631]",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_names",
+        0
+      ],
+      "type": "row_width"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'MS' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        2
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'EVENT' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        3
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'TEMPERATURE' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        4
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'EXT TEMPERATURE' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        5
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'ORIENTATION' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        6
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'PIM' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        7
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'PIMn' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        8
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'TAT' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        9
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'TATn' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        10
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'ZCM' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        11
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'ZCMn' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        12
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'LIGHT' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        13
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'AMB LIGHT' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        14
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'RED LIGHT' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        15
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'GREEN LIGHT' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        16
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'BLUE LIGHT' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        17
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'IR LIGHT' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        18
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'UVA LIGHT' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        19
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'UVB LIGHT' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        20
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' column 'STATE' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        21
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' Column 'DATE' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        0
+      ],
+      "type": "empty_values"
+    },
+    {
+      "message": "[dataset P015_DC1 file 1] File 'data/recordings/P015_DC1/P015_DC1_raw.txt' Column 'TIME' contains 1/12603 empty values",
+      "path": [
+        "dataset_file",
+        0,
+        "dataset_file_variables",
+        1
+      ],
+      "type": "empty_values"
+    }
+  ],
+  "errors": [],
+  "schema_version": "4.0.0",
+  "error_count": 0,
+  "warning_count": 99,
+  "warning_groups": [
+    {
+      "type": "uncalibrated_devices",
+      "label": "Uncalibrated devices",
+      "count": 75
+    },
+    {
+      "type": "unreferenced_participants",
+      "label": "Participants without linked datasets",
+      "count": 1
+    },
+    {
+      "type": "row_width",
+      "label": "Rows with extra or missing cells",
+      "count": 1
+    },
+    {
+      "type": "empty_values",
+      "label": "Empty values",
+      "count": 22
+    }
+  ],
+  "validation_scope": "metadata_and_data",
+  "coverage": {
+    "metadata": "pass",
+    "recordings": "pass",
+    "declared_file_count": 547,
+    "present_file_count": 547,
+    "dataset_count": 308,
+    "datasets_with_files": 308,
+    "datasets_without_files": 0,
+    "files": [
+      {
+        "dataset_id": "P001_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P001_DC1/P001_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P001_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P001_DC1/P001_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P001_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P001_DC2/P001_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P001_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P001_DC2/P001_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P001_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P001_DC3/P001_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P001_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P001_DC3/P001_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P002_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P002_DC1/P002_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P002_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P002_DC2/P002_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P002_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P002_DC2/P002_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P002_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P002_DC3/P002_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P002_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P002_DC3/P002_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P003_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P003_DC1/P003_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P003_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P003_DC1/P003_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P003_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P003_DC2/P003_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P003_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P003_DC2/P003_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P003_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P003_DC3/P003_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P003_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P003_DC3/P003_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P004_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P004_DC1/P004_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P004_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P004_DC1/P004_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P004_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P004_DC2/P004_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P004_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P004_DC2/P004_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P004_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P004_DC3/P004_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P004_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P004_DC3/P004_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P005_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P005_DC1/P005_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P005_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P005_DC1/P005_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P005_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P005_DC2/P005_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P005_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P005_DC2/P005_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P005_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P005_DC3/P005_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P005_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P005_DC3/P005_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P006_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P006_DC1/P006_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P006_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P006_DC1/P006_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P006_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P006_DC2/P006_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P006_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P006_DC2/P006_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P006_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P006_DC3/P006_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P006_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P006_DC3/P006_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P007_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P007_DC1/P007_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P007_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P007_DC1/P007_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P007_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P007_DC2/P007_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P007_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P007_DC2/P007_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P007_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P007_DC3/P007_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P007_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P007_DC3/P007_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P008_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P008_DC1/P008_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P008_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P008_DC1/P008_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P008_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P008_DC2/P008_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P008_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P008_DC2/P008_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P008_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P008_DC3/P008_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P008_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P008_DC3/P008_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P009_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P009_DC1/P009_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P009_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P009_DC1/P009_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P009_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P009_DC2/P009_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P009_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P009_DC2/P009_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P009_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P009_DC3/P009_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P009_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P009_DC3/P009_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P010_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P010_DC1/P010_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P010_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P010_DC1/P010_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P010_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P010_DC2/P010_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P010_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P010_DC2/P010_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P010_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P010_DC3/P010_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P010_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P010_DC3/P010_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P011_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P011_DC2/P011_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P011_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P011_DC2/P011_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P011_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P011_DC3/P011_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P011_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P011_DC3/P011_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P012_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P012_DC1/P012_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P012_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P012_DC1/P012_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P012_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P012_DC2/P012_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P012_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P012_DC2/P012_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P012_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P012_DC3/P012_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P013_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P013_DC1/P013_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P013_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P013_DC1/P013_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P013_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P013_DC2/P013_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P013_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P013_DC2/P013_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P013_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P013_DC3/P013_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P013_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P013_DC3/P013_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P014_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P014_DC1/P014_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P014_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P014_DC1/P014_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P014_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P014_DC2/P014_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P014_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P014_DC2/P014_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P014_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P014_DC3/P014_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P014_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P014_DC3/P014_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P015_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P015_DC1/P015_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P015_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P015_DC1/P015_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P015_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P015_DC2/P015_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P015_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P015_DC2/P015_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P015_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P015_DC3/P015_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P015_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P015_DC3/P015_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P016_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P016_DC1/P016_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P016_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P016_DC1/P016_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P016_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P016_DC2/P016_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P016_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P016_DC2/P016_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P016_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P016_DC3/P016_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P016_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P016_DC3/P016_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P017_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P017_DC1/P017_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P017_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P017_DC1/P017_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P017_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P017_DC2/P017_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P017_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P017_DC2/P017_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P017_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P017_DC3/P017_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P017_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P017_DC3/P017_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P018_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P018_DC1/P018_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P018_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P018_DC1/P018_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P018_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P018_DC2/P018_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P018_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P018_DC2/P018_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P018_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P018_DC3/P018_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P018_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P018_DC3/P018_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P019_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P019_DC1/P019_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P019_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P019_DC1/P019_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P019_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P019_DC2/P019_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P019_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P019_DC2/P019_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P019_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P019_DC3/P019_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P019_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P019_DC3/P019_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P020_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P020_DC1/P020_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P020_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P020_DC1/P020_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P021_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P021_DC1/P021_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P021_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P021_DC1/P021_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P021_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P021_DC2/P021_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P021_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P021_DC2/P021_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P021_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P021_DC3/P021_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P021_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P021_DC3/P021_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P022_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P022_DC1/P022_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P022_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P022_DC1/P022_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P022_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P022_DC2/P022_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P022_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P022_DC3/P022_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P022_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P022_DC3/P022_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P023_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P023_DC1/P023_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P024_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P024_DC1/P024_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P024_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P024_DC1/P024_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P024_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P024_DC2/P024_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P024_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P024_DC2/P024_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P024_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P024_DC3/P024_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P024_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P024_DC3/P024_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P025_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P025_DC1/P025_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P025_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P025_DC1/P025_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P025_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P025_DC2/P025_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P025_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P025_DC2/P025_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P025_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P025_DC3/P025_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P025_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P025_DC3/P025_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P026_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P026_DC1/P026_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P026_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P026_DC1/P026_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P027_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P027_DC1/P027_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P027_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P027_DC1/P027_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P028_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P028_DC1/P028_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P028_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P028_DC1/P028_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P028_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P028_DC2/P028_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P028_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P028_DC2/P028_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P028_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P028_DC3/P028_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P028_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P028_DC3/P028_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P029_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P029_DC1/P029_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P029_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P029_DC1/P029_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P029_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P029_DC2/P029_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P029_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P029_DC2/P029_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P029_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P029_DC3/P029_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P029_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P029_DC3/P029_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P030_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P030_DC1/P030_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P030_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P030_DC1/P030_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P031_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P031_DC1/P031_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P031_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P031_DC1/P031_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P031_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P031_DC2/P031_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P031_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P031_DC2/P031_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P031_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P031_DC3/P031_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P031_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P031_DC3/P031_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P032_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P032_DC1/P032_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P032_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P032_DC1/P032_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P032_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P032_DC2/P032_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P032_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P032_DC2/P032_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P032_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P032_DC3/P032_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P032_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P032_DC3/P032_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P033_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P033_DC1/P033_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P033_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P033_DC1/P033_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P033_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P033_DC2/P033_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P033_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P033_DC2/P033_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P033_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P033_DC3/P033_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P033_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P033_DC3/P033_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P034_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P034_DC1/P034_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P034_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P034_DC1/P034_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P034_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P034_DC3/P034_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P034_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P034_DC3/P034_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P035_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P035_DC2/P035_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P035_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P035_DC2/P035_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P035_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P035_DC3/P035_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P035_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P035_DC3/P035_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P036_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P036_DC1/P036_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P036_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P036_DC1/P036_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P036_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P036_DC2/P036_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P036_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P036_DC2/P036_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P036_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P036_DC3/P036_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P036_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P036_DC3/P036_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P037_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P037_DC1/P037_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P037_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P037_DC1/P037_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P037_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P037_DC2/P037_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P037_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P037_DC2/P037_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P037_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P037_DC3/P037_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P037_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P037_DC3/P037_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P038_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P038_DC1/P038_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P038_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P038_DC1/P038_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P038_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P038_DC2/P038_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P038_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P038_DC2/P038_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P038_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P038_DC3/P038_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P038_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P038_DC3/P038_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P039_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P039_DC1/P039_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P039_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P039_DC1/P039_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P039_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P039_DC2/P039_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P039_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P039_DC2/P039_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P039_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P039_DC3/P039_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P039_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P039_DC3/P039_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P040_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P040_DC1/P040_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P040_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P040_DC1/P040_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P040_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P040_DC2/P040_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P040_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P040_DC2/P040_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P040_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P040_DC3/P040_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P040_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P040_DC3/P040_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P041_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P041_DC1/P041_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P041_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P041_DC1/P041_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P041_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P041_DC2/P041_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P041_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P041_DC2/P041_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P041_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P041_DC3/P041_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P041_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P041_DC3/P041_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P042_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P042_DC1/P042_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P042_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P042_DC1/P042_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P042_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P042_DC2/P042_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P042_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P042_DC3/P042_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P042_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P042_DC3/P042_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P043_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P043_DC1/P043_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P043_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P043_DC1/P043_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P043_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P043_DC2/P043_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P043_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P043_DC3/P043_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P043_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P043_DC3/P043_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P044_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P044_DC1/P044_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P044_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P044_DC1/P044_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P044_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P044_DC2/P044_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P044_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P044_DC3/P044_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P044_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P044_DC3/P044_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P045_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P045_DC1/P045_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P045_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P045_DC1/P045_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P045_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P045_DC2/P045_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P045_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P045_DC3/P045_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P045_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P045_DC3/P045_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P046_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P046_DC1/P046_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P046_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P046_DC1/P046_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P046_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P046_DC2/P046_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P046_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P046_DC3/P046_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P046_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P046_DC3/P046_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P047_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P047_DC1/P047_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P047_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P047_DC1/P047_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P047_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P047_DC2/P047_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P047_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P047_DC3/P047_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P047_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P047_DC3/P047_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P048_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P048_DC1/P048_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P048_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P048_DC1/P048_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P048_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P048_DC2/P048_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P048_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P048_DC3/P048_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P048_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P048_DC3/P048_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P049_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P049_DC1/P049_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P049_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P049_DC1/P049_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P049_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P049_DC2/P049_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P049_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P049_DC3/P049_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P049_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P049_DC3/P049_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P050_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P050_DC1/P050_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P050_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P050_DC1/P050_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P050_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P050_DC3/P050_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P050_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P050_DC3/P050_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P051_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P051_DC1/P051_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P051_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P051_DC1/P051_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P051_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P051_DC2/P051_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P051_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P051_DC3/P051_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P051_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P051_DC3/P051_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P052_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P052_DC1/P052_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P053_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P053_DC1/P053_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P053_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P053_DC2/P053_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P053_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P053_DC3/P053_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P053_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P053_DC3/P053_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P054_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P054_DC1/P054_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P054_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P054_DC1/P054_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P054_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P054_DC2/P054_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P054_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P054_DC3/P054_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P054_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P054_DC3/P054_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P055_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P055_DC1/P055_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P055_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P055_DC3/P055_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P055_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P055_DC3/P055_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P056_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P056_DC1/P056_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P057_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P057_DC1/P057_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P057_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P057_DC1/P057_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P057_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P057_DC2/P057_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P057_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P057_DC3/P057_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P057_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P057_DC3/P057_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P058_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P058_DC1/P058_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P058_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P058_DC1/P058_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P058_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P058_DC2/P058_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P058_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P058_DC3/P058_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P058_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P058_DC3/P058_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P059_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P059_DC1/P059_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P059_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P059_DC1/P059_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P059_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P059_DC2/P059_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P059_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P059_DC3/P059_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P059_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P059_DC3/P059_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P060_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P060_DC1/P060_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P060_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P060_DC1/P060_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P060_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P060_DC2/P060_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P060_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P060_DC3/P060_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P060_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P060_DC3/P060_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P061_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P061_DC1/P061_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P061_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P061_DC1/P061_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P061_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P061_DC2/P061_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P061_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P061_DC3/P061_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P061_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P061_DC3/P061_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P062_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P062_DC1/P062_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P062_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P062_DC1/P062_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P062_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P062_DC2/P062_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P062_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P062_DC3/P062_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P062_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P062_DC3/P062_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P063_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P063_DC1/P063_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P063_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P063_DC1/P063_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P063_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P063_DC2/P063_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P063_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P063_DC3/P063_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P063_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P063_DC3/P063_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P064_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P064_DC1/P064_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P064_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P064_DC1/P064_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P064_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P064_DC2/P064_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P064_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P064_DC2/P064_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P064_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P064_DC3/P064_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P064_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P064_DC3/P064_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P065_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P065_DC1/P065_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P065_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P065_DC1/P065_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P066_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P066_DC2/P066_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P066_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P066_DC2/P066_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P067_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P067_DC1/P067_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P067_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P067_DC1/P067_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P067_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P067_DC2/P067_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P067_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P067_DC3/P067_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P067_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P067_DC3/P067_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P068_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P068_DC1/P068_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P068_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P068_DC1/P068_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P068_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P068_DC2/P068_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P068_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P068_DC3/P068_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P068_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P068_DC3/P068_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P069_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P069_DC1/P069_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P069_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P069_DC1/P069_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P069_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P069_DC2/P069_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P069_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P069_DC3/P069_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P069_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P069_DC3/P069_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P071_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P071_DC1/P071_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P071_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P071_DC1/P071_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P072_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P072_DC1/P072_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P072_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P072_DC1/P072_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P073_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P073_DC1/P073_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P073_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P073_DC1/P073_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P073_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P073_DC2/P073_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P073_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P073_DC3/P073_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P073_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P073_DC3/P073_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P074_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P074_DC1/P074_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P074_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P074_DC1/P074_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P074_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P074_DC2/P074_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P074_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P074_DC3/P074_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P074_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P074_DC3/P074_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P075_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P075_DC1/P075_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P075_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P075_DC1/P075_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P075_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P075_DC2/P075_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P075_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P075_DC3/P075_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P075_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P075_DC3/P075_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P076_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P076_DC1/P076_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P076_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P076_DC1/P076_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P076_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P076_DC2/P076_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P076_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P076_DC3/P076_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P076_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P076_DC3/P076_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P078_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P078_DC1/P078_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P078_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P078_DC1/P078_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P079_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P079_DC1/P079_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P079_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P079_DC1/P079_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P079_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P079_DC2/P079_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P079_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P079_DC3/P079_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P079_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P079_DC3/P079_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P080_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P080_DC1/P080_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P080_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P080_DC1/P080_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P080_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P080_DC2/P080_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P080_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P080_DC3/P080_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P080_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P080_DC3/P080_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P081_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P081_DC1/P081_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P081_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P081_DC1/P081_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P081_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P081_DC2/P081_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P081_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P081_DC3/P081_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P081_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P081_DC3/P081_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P082_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P082_DC1/P082_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P082_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P082_DC1/P082_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P084_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P084_DC1/P084_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P084_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P084_DC1/P084_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P084_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P084_DC2/P084_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P084_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P084_DC3/P084_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P084_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P084_DC3/P084_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P085_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P085_DC1/P085_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P085_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P085_DC1/P085_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P085_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P085_DC2/P085_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P085_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P085_DC3/P085_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P085_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P085_DC3/P085_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P086_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P086_DC1/P086_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P086_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P086_DC1/P086_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P086_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P086_DC2/P086_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P086_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P086_DC3/P086_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P086_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P086_DC3/P086_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P087_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P087_DC1/P087_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P087_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P087_DC1/P087_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P087_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P087_DC2/P087_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P087_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P087_DC3/P087_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P087_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P087_DC3/P087_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P088_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P088_DC1/P088_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P088_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P088_DC1/P088_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P088_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P088_DC2/P088_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P088_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P088_DC3/P088_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P088_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P088_DC3/P088_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P089_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P089_DC1/P089_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P089_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P089_DC1/P089_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P089_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P089_DC2/P089_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P089_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P089_DC3/P089_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P089_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P089_DC3/P089_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P090_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P090_DC1/P090_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P090_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P090_DC1/P090_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P090_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P090_DC2/P090_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P090_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P090_DC3/P090_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P090_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P090_DC3/P090_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P091_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P091_DC1/P091_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P091_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P091_DC1/P091_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P091_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P091_DC2/P091_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P091_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P091_DC3/P091_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P091_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P091_DC3/P091_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P092_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P092_DC1/P092_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P092_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P092_DC1/P092_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P092_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P092_DC2/P092_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P092_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P092_DC3/P092_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P092_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P092_DC3/P092_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P093_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P093_DC1/P093_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P093_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P093_DC1/P093_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P093_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P093_DC2/P093_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P093_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P093_DC3/P093_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P093_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P093_DC3/P093_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P094_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P094_DC1/P094_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P094_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P094_DC1/P094_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P094_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P094_DC2/P094_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P094_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P094_DC3/P094_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P094_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P094_DC3/P094_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P095_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P095_DC1/P095_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P096_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P096_DC1/P096_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P096_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P096_DC1/P096_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P097_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P097_DC1/P097_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P097_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P097_DC1/P097_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P097_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P097_DC2/P097_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P097_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P097_DC3/P097_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P097_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P097_DC3/P097_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P098_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P098_DC1/P098_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P098_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P098_DC1/P098_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P098_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P098_DC2/P098_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P099_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P099_DC1/P099_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P099_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P099_DC1/P099_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P099_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P099_DC2/P099_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P099_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P099_DC3/P099_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P099_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P099_DC3/P099_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P100_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P100_DC1/P100_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P100_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P100_DC1/P100_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P101_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P101_DC1/P101_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P101_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P101_DC1/P101_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P101_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P101_DC2/P101_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P101_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P101_DC3/P101_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P101_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P101_DC3/P101_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P102_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P102_DC1/P102_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P102_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P102_DC1/P102_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P102_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P102_DC2/P102_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P102_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P102_DC3/P102_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P102_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P102_DC3/P102_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P103_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P103_DC1/P103_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P103_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P103_DC1/P103_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P103_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P103_DC2/P103_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P103_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P103_DC3/P103_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P103_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P103_DC3/P103_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P104_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P104_DC1/P104_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P104_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P104_DC1/P104_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P104_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P104_DC3/P104_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P104_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P104_DC3/P104_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P105_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P105_DC1/P105_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P105_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P105_DC1/P105_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P105_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P105_DC2/P105_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P105_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P105_DC3/P105_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P105_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P105_DC3/P105_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P106_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P106_DC1/P106_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P106_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P106_DC1/P106_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P106_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P106_DC2/P106_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P106_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P106_DC3/P106_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P106_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P106_DC3/P106_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P107_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P107_DC1/P107_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P107_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P107_DC1/P107_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P108_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P108_DC1/P108_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P108_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P108_DC1/P108_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P108_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P108_DC2/P108_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P108_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P108_DC3/P108_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P108_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P108_DC3/P108_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P109_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P109_DC1/P109_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P109_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P109_DC1/P109_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P109_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P109_DC2/P109_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P109_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P109_DC3/P109_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P109_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P109_DC3/P109_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P110_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P110_DC1/P110_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P110_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P110_DC1/P110_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P111_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P111_DC1/P111_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P111_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P111_DC1/P111_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P111_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P111_DC2/P111_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P111_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P111_DC3/P111_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P111_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P111_DC3/P111_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P112_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P112_DC1/P112_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P112_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P112_DC1/P112_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P112_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P112_DC2/P112_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P112_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P112_DC3/P112_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P112_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P112_DC3/P112_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P113_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P113_DC1/P113_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P113_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P113_DC1/P113_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P113_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P113_DC2/P113_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P113_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P113_DC3/P113_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P114_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P114_DC1/P114_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P114_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P114_DC1/P114_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P114_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P114_DC2/P114_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P114_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P114_DC3/P114_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P114_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P114_DC3/P114_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P115_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P115_DC1/P115_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P115_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P115_DC1/P115_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P115_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P115_DC2/P115_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P115_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P115_DC3/P115_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P115_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P115_DC3/P115_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P116_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P116_DC1/P116_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P116_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P116_DC1/P116_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P116_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P116_DC2/P116_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P117_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P117_DC3/P117_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P117_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P117_DC3/P117_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P118_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P118_DC1/P118_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P118_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P118_DC1/P118_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P118_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P118_DC2/P118_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P118_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P118_DC3/P118_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P119_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P119_DC1/P119_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P119_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P119_DC1/P119_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P120_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P120_DC2/P120_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P121_DC1",
+        "file_group": 1,
+        "path": "data/recordings/P121_DC1/P121_DC1_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P121_DC1",
+        "file_group": 2,
+        "path": "data/recordings/P121_DC1/P121_DC1_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P121_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P121_DC2/P121_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P121_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P121_DC3/P121_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P121_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P121_DC3/P121_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P122_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P122_DC2/P122_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P122_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P122_DC2/P122_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P122_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P122_DC3/P122_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P122_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P122_DC3/P122_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P123_DC2",
+        "file_group": 1,
+        "path": "data/recordings/P123_DC2/P123_DC2_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P123_DC2",
+        "file_group": 2,
+        "path": "data/recordings/P123_DC2/P123_DC2_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P123_DC3",
+        "file_group": 1,
+        "path": "data/recordings/P123_DC3/P123_DC3_raw.txt",
+        "present": true,
+        "outcome": "pass"
+      },
+      {
+        "dataset_id": "P123_DC3",
+        "file_group": 2,
+        "path": "data/recordings/P123_DC3/P123_DC3_clean.txt",
+        "present": true,
+        "outcome": "pass"
+      }
+    ]
+  },
+  "validation_limits": "Validation checks GLC metadata requirements and, where assessed, recording structure and declared value formats. It does not independently verify scientific accuracy, recalculate summary statistics, confirm preprocessing or calibration, verify usable recording duration or contiguity, or compare declared sampling intervals with observed timestamps.",
+  "file_manifest": {
+    "path": "/data/validation_out/validated-files-manifest.json",
+    "file_count": 558,
+    "missing_count": 0,
+    "hashed_count": 558
+  }
+}
